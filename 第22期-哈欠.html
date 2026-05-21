@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yawning · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 22 期</div>
+  <div class="main-title">The Nature of Yawning</div>
+  <div class="main-sub">打哈欠的本质</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    你以为是困了，其实是大脑太热了。<br>
+    心理学学生比工程学学生更容易被传染——因为共情能力更强。<br>
+    读到这里你打哈欠了吗？那不是困，是大脑在散热。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 打哈欠的谜团</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">A</span> While <span class="hl-en">fatigue</span>, <span class="hl-en">drowsiness</span> or boredom easily bring on yawns, scientists are discovering there is more to yawning than most people think.</div>
+    <div class="bilingual-cn"><span class="hl-cn">疲劳</span>、<span class="hl-cn">困倦</span>或无聊很容易引发哈欠，但科学家发现打哈欠的含义比大多数人想的更多。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">"Contagious yawning" is the increase in <span class="hl-en">likelihood</span> that you will yawn after watching or hearing someone else yawn, but not much is known about the <span class="hl-en">underlying</span> causes.</div>
+    <div class="bilingual-cn">"传染性哈欠"是指在看到或听到别人打哈欠后自己打哈欠的<span class="hl-cn">可能性</span>增加，但人们对背后的<span class="hl-cn">深层</span>原因知之甚少。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 大脑冷却理论</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">B</span> It is commonly believed that people yawn as a result of being sleepy or because they need oxygen. However, the latest research shows that a yawn can help cool the brain and help it work more effectively.</div>
+    <div class="bilingual-cn">人们普遍认为打哈欠是因为困了或需要氧气。但最新研究表明，哈欠可以帮助冷却大脑、使其更有效地工作。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This is quite different from the popular belief that yawning <span class="hl-en">promotes</span> sleep and is a <span class="hl-en">sign</span> of tiredness.</div>
+    <div class="bilingual-cn">这与"哈欠促进睡眠、是疲劳的标志"的普遍看法完全不同。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Dr Gallup's experiments showed that raising or lowering oxygen and carbon-dioxide levels did <span class="hl-en">not</span> produce that <span class="hl-en">reaction</span>. Participants were shown videos of people laughing and yawning, and researchers counted how many times they <span class="hl-en">responded</span>.</div>
+    <div class="bilingual-cn">加洛普博士的实验表明，升高或降低血液中的氧气和二氧化碳水平并不会产生那种反应。参与者观看别人大笑和打哈欠的视频，研究人员统计他们<span class="hl-cn">回应</span>的次数。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Those who breathed through the nose were less likely to yawn. The same effect was found among those who held a cool pack to their forehead, whereas those with a warm pack yawned more.</div>
+    <div class="bilingual-cn">用鼻子呼吸的人不太容易打哈欠。在前额放置冷敷包的人也有同样的效果，而放置热敷包的人打哈欠更多。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Since yawning occurs when brain temperature rises, sending cool blood to the brain serves to maintain <span class="hl-en">optimal</span> levels of mental <span class="hl-en">efficiency</span>.</div>
+    <div class="bilingual-cn">由于哈欠发生在大脑温度升高时，向大脑输送冷却血液有助于维持最佳的心理<span class="hl-cn">效率</span>水平。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 动物也会打哈欠</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">C</span> Yawning is <span class="hl-en">universal</span> to humans and many animals. Cats, dogs and fish yawn just like humans do, but they yawn <span class="hl-en">spontaneously</span>.</div>
+    <div class="bilingual-cn">打哈欠在人类和许多动物中是<span class="hl-cn">普遍</span>的。猫、狗和鱼也会像人一样打哈欠，但它们都是<span class="hl-cn">自发</span>的。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Only humans and <span class="hl-en">chimpanzees</span> have shown definite contagious yawning. Though much of yawning is due to <span class="hl-en">suggestibility</span>, sometimes people do not need to actually see a person yawn: hearing someone yawning or even reading about yawning can cause the same <span class="hl-en">reaction</span>.</div>
+    <div class="bilingual-cn">只有人类和<span class="hl-cn">黑猩猩</span>表现出明确的传染性哈欠。虽然哈欠很大程度上是由于<span class="hl-cn">暗示感受性</span>，但有时人们不需要真的看到别人打哈欠：听到甚至读到关于打哈欠的内容都会引起同样的<span class="hl-cn">反应</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 哈欠与共情</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">D</span> Contagious yawning goes beyond mere suggestibility. Recent studies show that contagious yawning is related to our <span class="hl-en">predisposition</span> toward <span class="hl-en">empathy</span>—the ability to connect with others' emotional states.</div>
+    <div class="bilingual-cn">传染性哈欠不仅仅是暗示感受性。最新研究表明，传染性哈欠与我们产生<span class="hl-cn">共情</span>的<span class="hl-cn">倾向</span>有关——即与他人情感状态建立连接的能力。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Researchers at Leeds University selected 40 psychology students and 40 engineering students. Psychology students are more likely to feel empathy, while engineering students are thought to be concerned with objects and science.</div>
+    <div class="bilingual-cn">利兹大学的研究人员选择了40名心理学学生和40名工程学学生。心理学学生更可能产生共情，而工程学学生被认为关注物体和科学。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Each student waited in a room with an assistant who yawned ten times. The psychology students yawned contagiously an average of 5.5 times; the engineering students yawned an average of 1.5 times.</div>
+    <div class="bilingual-cn">每个学生与一名打了十次哈欠的助手在房间里等待。心理学学生平均被传染打哈欠5.5次；工程学学生平均1.5次。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Strangely enough, women—generally viewed as more emotionally <span class="hl-en">attuned</span>—did not score any higher than men.</div>
+    <div class="bilingual-cn">奇怪的是，通常被认为情感上更<span class="hl-cn">协调</span>的女性，得分并不比男性高。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 自闭症研究</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">E</span> Atsushi Senju, a <span class="hl-en">cognitive</span> researcher at the University of London, sought to answer that question. People with autism are considered to be <span class="hl-en">impaired</span> emotionally: they have trouble feeling empathy.</div>
+    <div class="bilingual-cn">伦敦大学的<span class="hl-cn">认知</span>研究者千住敦志试图回答这个问题。自闭症患者在情感上被认为有<span class="hl-cn">障碍</span>：他们很难感受共情。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Senju placed 49 children in a room with a television. Twenty-four had been <span class="hl-en">diagnosed</span> with autism; the other 25 were non-autistic. The children were shown clips of people yawning.</div>
+    <div class="bilingual-cn">千住将49名儿童安置在有电视的房间里。24名被<span class="hl-cn">诊断</span>为自闭症，另外25名非自闭症。孩子们观看了人们打哈欠的短片。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">While the kids with autism showed the same lack of reaction to both kinds of <span class="hl-en">clips</span>, the non-autistic kids yawned more after the clips of people yawning.</div>
+    <div class="bilingual-cn">自闭症儿童对两种<span class="hl-cn">短片</span>表现出同样的无反应，而非自闭症儿童在看到人们打哈欠的短片后哈欠更多。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 进化论解释</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">F</span> There have also been studies suggesting that yawning may have developed as a way of keeping a group of animals <span class="hl-en">alert</span> and <span class="hl-en">bonding</span> members into a more <span class="hl-en">unified</span> one.</div>
+    <div class="bilingual-cn">还有研究表明，打哈欠可能是作为一种保持群体<span class="hl-cn">警觉</span>和将成员<span class="hl-cn">凝聚</span>成一个更<span class="hl-cn">统一</span>整体的方式而发展起来的。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">If an animal is <span class="hl-en">drowsy</span> or bored, it may not be as alert as it should be. Its yawning says, "I need some <span class="hl-en">rest</span>; you stay awake." Therefore, a contagious yawn could be an <span class="hl-en">instinctual</span> reaction to a signal when <span class="hl-en">danger</span> comes.</div>
+    <div class="bilingual-cn">如果动物<span class="hl-cn">困倦</span>或无聊，它可能不够警觉。它的哈欠在说："我需要<span class="hl-cn">休息</span>，你保持清醒。"因此，传染性哈欠可能是在<span class="hl-cn">危险</span>来临时对本能的<span class="hl-cn">本能</span>反应。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Thus, the theory provides evidence that yawning comes from the <span class="hl-en">evolution</span> of early humans who needed to be ready to physically <span class="hl-en">exert</span> themselves at any given moment.</div>
+    <div class="bilingual-cn">因此，该理论提供了证据：打哈欠来自早期人类的<span class="hl-cn">进化</span>，他们需要在任何时刻准备<span class="hl-cn">用力</span>。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">contagious <span class="ipa">/kənˈteɪdʒəs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 传染性的</p>
+  <div class="word-use">
+    "'<strong>Contagious</strong> yawning' is the increase in likelihood that you will yawn after watching someone else yawn."<br>
+    <span class="cn">"传染性哈欠"是指看到别人打哈欠后自己打哈欠的可能性增加。</span>
+  </div>
+  <p>con（一起）+ tag（接触）+ ious = 接触传播的。原用于疾病（contagious disease 传染病），现在也用于行为/情绪的传染——笑容、哈欠、情绪都可以 contagious。名词 contagion（传染）。注意 contagious 和 infectious 的区别：contagious 通常通过接触传播，infectious 通过空气/病原体传播。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">spreading from person to person → "Her laughter was contagious—soon everyone was laughing."</p>
+  </div>
+  <div class="gen-quote">还有什么东西是 contagious？笑容？坏心情？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">empathy <span class="ipa">/ˈempəθi/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 共情、同理心</p>
+  <div class="word-use">
+    "Contagious yawning is related to our predisposition toward <strong>empathy</strong>—the ability to connect with others' emotional states."<br>
+    <span class="cn">传染性哈欠与我们产生共情的倾向有关——即与他人情感状态建立连接的能力。</span>
+  </div>
+  <p>em（进入）+ pathy（感受）= 进入别人的感受。共情 = 能理解别人的感受（我理解你难过），不同于 sympathy 同情（我为你难过）。文章发现：共情能力越强的人，越容易被别人的哈欠传染。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">understanding how others feel → "She showed great empathy when her friend was sad."</p>
+  </div>
+  <div class="gen-quote">你觉得 empathy 和 sympathy 有什么区别？你会对朋友 show empathy 吗？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">suggestibility <span class="ipa">/səˌdʒestəˈbɪləti/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 暗示感受性</p>
+  <div class="word-use">
+    "Though much of yawning is due to <strong>suggestibility</strong>, sometimes people do not need to actually see a person yawn."<br>
+    <span class="cn">虽然哈欠很大程度上是由于暗示感受性，但有时人们不需要真的看到别人打哈欠。</span>
+  </div>
+  <p>suggest（暗示）+ ability（能力）= 容易受暗示影响的程度。suggestibility 是文中一个关键的概念转折：哈欠传染不只是因为"看到就模仿"，还有更深层的 empathy 原因。形容词 suggestible（易受暗示的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">being easily influenced → "Under hypnosis, people have high suggestibility."</p>
+  </div>
+  <div class="gen-quote">你觉得自己 suggestibility 高吗？比如看完恐怖片容易害怕？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">spontaneous <span class="ipa">/spɒnˈteɪniəs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 自发的、自然的</p>
+  <div class="word-use">
+    "Cats, dogs and fish yawn just like humans do, but they yawn <strong>spontaneously</strong>."<br>
+    <span class="cn">猫、狗和鱼也会像人一样打哈欠，但它们都是自发的。</span>
+  </div>
+  <p>sponte（自愿）+ aneous = 自然而然发生的，不需要外界刺激。动物打哈欠是 spontaneous（自发的），但人类和黑猩猩的哈欠可以是 contagious（被传染的）——这就是关键区别。反义词 deliberate（故意的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">naturally happening → "The audience broke into spontaneous applause."</p>
+  </div>
+  <div class="gen-quote">你做过最 spontaneous 的事是什么？比如突然决定去旅行？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">evolution <span class="ipa">/ˌiːvəˈluːʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 进化</p>
+  <div class="word-use">
+    "The theory provides evidence that yawning comes from the <strong>evolution</strong> of early humans who needed to be ready to physically exert themselves."<br>
+    <span class="cn">该理论提供了证据：打哈欠来自早期人类的进化，他们需要在任何时刻准备用力。</span>
+  </div>
+  <p>e（向外）+ volve（转/卷）+ ution = 展开/发展。evolution 是生物学核心概念：物种随时间变化。文中用进化论解释哈欠——它帮助早期人类群体保持警觉以应对危险。动词 evolve（进化）。形容词 evolutionary（进化的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">slow change over time → "The evolution of the smartphone happened in just 20 years."</p>
+  </div>
+  <div class="gen-quote">你觉得智能手机的 evolution 用了多久？从诺基亚到 iPhone？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">哈欠的几种类型</div>
+
+  <p>这篇文章区分了不同类型的哈欠：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">fatigue / drowsiness</strong> — 疲劳/困倦：常见的触发因素</p>
+    <p><strong style="color:#5a7a4a;">spontaneous</strong> — 自发的：动物和人都有的</p>
+    <p><strong style="color:#5a7a4a;">contagious</strong> — 传染性的：被别人的哈欠诱发</p>
+    <p><strong style="color:#5a7a4a;">suggestibility</strong> — 暗示感受性：读到/想到哈欠也会打</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">tired feeling / natural / catching from others / triggered by thinking about it</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">三种解释理论</div>
+
+  <p>文章提出了三种对哈欠的解释，每组理论的关键词：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">生理理论（B段）</strong> — optimal / efficiency / cool the brain</p>
+    <p><strong style="color:#5a7a4a;">心理理论（D-E段）</strong> — empathy / predisposition / emotional / attuned</p>
+    <p><strong style="color:#5a7a4a;">进化理论（F段）</strong> — alert / bonding / unified / evolution / instinctual</p>
+  </div>
+
+  <p>三种理论不矛盾，而是从不同层面解释同一个现象——就像"你为什么笑"可以有生理的、心理的、社交的解释一样。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">body reason / feeling reason / ancient reason</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · While... easily bring on..., scientists are discovering there is more to... than...</h4>
+    <p><strong>原文：</strong>"While fatigue, drowsiness or boredom easily bring on yawns, scientists are discovering there is more to yawning than most people think."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> While + 常见原因 + 常见结果 + 主语 + 发现 + there is more to + 事物 + than + 常识</p>
+    <p>While 引出让步：虽然疲劳/困倦/无聊会引发哈欠，但科学家发现更多。 "there is more to... than..." = "……比……更多"。这是一个很好的"认知升级"句式——先承认常识，再告诉你还有更深层的东西。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "While good grades easily bring praise from parents, educators are discovering there is more to learning than test scores."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · It is commonly believed that... However, the latest research shows that...</h4>
+    <p><strong>原文：</strong>"It is commonly believed that people yawn as a result of being sleepy or because they need oxygen. However, the latest research shows that a yawn can help cool the brain."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is commonly believed that + 旧观点 + However + 最新研究 + 新发现</p>
+    <p>这是一个经典学术写作结构：先陈述 common belief（普遍看法），再用 however 转折引出最新研究的颠覆性发现（大脑冷却而非促进睡眠）。整篇文章的结构就是通过不断推翻 common belief 来推进论述。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is commonly believed that breakfast is the most important meal of the day. However, the latest research shows that intermittent fasting can have similar benefits."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · Those who... were less likely to... whereas those who... more</h4>
+    <p><strong>原文：</strong>"Those who breathed through the nose rather than the mouth were less likely to yawn... whereas those who held a warm pack yawned more while watching the video."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Those who + 条件A + were less likely to + 结果 + whereas + those who + 条件B + 相反结果</p>
+    <p>用 "those who... whereas those who..." 并列对比两个对照组的结果。鼻呼吸→少打哈欠，热敷→多打哈欠。对比结构很清晰地证明了"冷却大脑减少哈欠"的假设。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Those who exercised in the morning were less likely to feel tired during the day, whereas those who exercised at night reported better sleep quality."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · Generally viewed as..., ... did not score any higher than...</h4>
+    <p><strong>原文：</strong>"Strangely enough, women—generally viewed as more emotionally attuned—did not score any higher than men."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Strangely enough + 群体B — generally viewed as + 特征 — + did not score any higher than + 群体A</p>
+    <p>插入结构 "generally viewed as" 先给读者一个预设（通常认为女性情感更敏锐），然后 unexpectedly 推翻它（但女性得分不比男性高）。"strangely enough" 放在句首，直接告诉读者"这里有个反直觉的发现"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Strangely enough, older employees—generally viewed as less adaptable to new technology—did not score any lower than younger ones on the digital skills test."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · Therefore... could be an instinctual reaction to a signal that...</h4>
+    <p><strong>原文：</strong>"Therefore, a contagious yawn could be an instinctual reaction to a signal from one member of the herd reminding the others to stay alert when danger comes."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Therefore + 现象 + could be + 解释 + 目的 + when + 条件</p>
+    <p>按照进化论的解释，哈欠是群体内部的信号系统。句子的结构也很清晰：现象（contagious yawn）+ 解释（instinctual reaction）+ 信号来源（one member）+ 目的（reminding others to stay alert）+ 触发条件（when danger comes）。"could be" 表示这是一个推测性的结论。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Therefore, a sudden silence in the forest could be an instinctual reaction to a signal from one animal warning the others to freeze when a predator approaches."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–5 · 段落匹配</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">NB You may use any letter more than once.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Humans' imaginations can cause yawning.
+    <div class="trace"><strong>答案：C</strong> C段："hearing someone yawning or even reading about yawning can cause the same reaction"<br></div>
+    <div class="explain"><strong>讲解：</strong>imaginations = 不需要实际看到，听到或读到也会引发反应。C段讨论了 suggestibility（暗示感受性）——读到哈欠都会打。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Research shows that yawning is closely related to occupations.
+    <div class="trace"><strong>答案：D</strong> D段：心理学学生 vs 工程学学生，打哈欠次数差异显著。<br></div>
+    <div class="explain"><strong>讲解：</strong>occupations = 职业/专业。心理学专业的人将来要关注他人（empathy 较强），工程学专业关注数字和系统。这个"职业倾向"与哈欠传染率相关。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> An overview of the latest research on yawning.
+    <div class="trace"><strong>答案：A</strong> A段：介绍科学家正在发现比人们想的更多，提及传染性哈欠和各大学的研究。<br></div>
+    <div class="explain"><strong>讲解：</strong>overview of the latest research = "scientists are discovering there is more to yawning than most people think"以及"scientists at... have done some exploration"。A段是整篇文章的研究总览，介绍了当前的研究现状和参与机构。B段是具体的"大脑冷却"理论，不是 overview。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Yawning is used to regulate brain temperature.
+    <div class="trace"><strong>答案：B</strong> B段："a yawn can help cool the brain" / "sending cool blood to the brain"<br></div>
+    <div class="explain"><strong>讲解：</strong>regulate brain temperature = 调节大脑温度。B段的实验证明：冷敷→少打哈欠，热敷→多打哈欠，鼻呼吸→冷却血液→少打哈欠。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Scientists discovered some evidence disproving the earlier understanding of yawning.
+    <div class="trace"><strong>答案：B</strong> B段："raising or lowering oxygen and carbon-dioxide levels did not produce that reaction"<br></div>
+    <div class="explain"><strong>讲解：</strong>disproving the earlier understanding = 推翻了以前的看法。以前的看法：哈欠是因为缺氧。实验证明改变氧气/二氧化碳水平不会影响哈欠——所以缺氧理论被推翻。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 6–9 · 匹配大学</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Match with: A. University at Albany / B. University of Leeds / C. University of London</p>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> There is no gender difference in the cause of yawning.
+    <div class="trace"><strong>答案：B</strong> University of Leeds：D段 "women… did not score any higher than men"<br></div>
+    <div class="explain"><strong>讲解：</strong>no gender difference = women did not score higher than men。利兹大学的研究发现女性在共情测试和哈欠反应上并不比男性高，与普遍看法不同。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> People with certain disorders are less likely to be affected by other people yawning.
+    <div class="trace"><strong>答案：C</strong> University of London：E段 千住教授的研究——自闭症儿童对打哈欠短片无反应。<br></div>
+    <div class="explain"><strong>讲解：</strong>certain disorders = autism spectrum disorder。less likely to be affected = showed the same lack of reaction to both clips。伦敦大学的研究支持了"共情能力低下=不受哈欠传染"的假设。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Yawning is associated with the way people breathe.
+    <div class="trace"><strong>答案：A</strong> University at Albany：B段 "those who breathed through the nose were less likely to yawn"<br></div>
+    <div class="explain"><strong>讲解：</strong>associated with the way people breathe = 与呼吸方式有关。奥尔巴尼大学的研究发现用鼻子呼吸的人更少打哈欠，因为鼻子呼吸能冷却流向大脑的血液。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> People who are trained to feel empathy for others are more likely to yawn than those who are untrained.
+    <div class="trace"><strong>答案：B</strong> University of Leeds：D段 心理学学生（训练共情） vs 工程学学生<br></div>
+    <div class="explain"><strong>讲解：</strong>trained to feel empathy = 心理学学生的专业训练。心理学学生平均打5.5次哈欠，工程学学生1.5次。这里的"trained"是指专业学习带来的倾向，而非刻意训练。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 10–13 · 摘要填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> yawning is used for _______ individuals into a tighter social unit.
+    <div class="trace"><strong>原文对应：</strong>F段："<strong>bonding</strong> members of a group into a more unified one"<br>
+    <strong>答案：bonding</strong></div>
+    <div class="explain"><strong>讲解：</strong>used for = developed as a way of。into a tighter social unit = into a more unified one（更统一的整体）。bonding（凝聚）是名词/动名词，描述了哈欠在群体中的团结功能。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> increase alertness in case _______ is close.
+    <div class="trace"><strong>原文对应：</strong>F段："stay alert when <strong>danger</strong> comes"<br>
+    <strong>答案：danger</strong></div>
+    <div class="explain"><strong>讲解：</strong>in case = when。is close = comes（接近/来临）。哈欠作为群体内部的警报信号。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> a member needs some _______ and requires others to stay aware.
+    <div class="trace"><strong>原文对应：</strong>F段："I need some <strong>rest</strong>; you stay awake"<br>
+    <strong>答案：rest</strong></div>
+    <div class="explain"><strong>讲解：</strong>needs some rest = 需要休息。哈欠传递的信息是"我累了需要休息，你保持警觉"——轮班守望。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> a simple _______ system in early humans.
+    <div class="trace"><strong>原文对应：</strong>F段："keeping a group of animals <strong>alert</strong>"<br>
+    <strong>答案：alert</strong></div>
+    <div class="explain"><strong>讲解：</strong>a simple alert system = 一个简单的警觉系统。F段说哈欠可能是作为一种让群体保持警觉（keeping a group alert）的方式而进化来的。哈欠在群体中充当了"你需要休息，我保持警觉"的信号系统。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">哈欠的类型</div>
+  <table class="vocab-table">
+    <tr><td class="en">fatigue <span class="ipa">/fəˈtiːɡ/</span> <span class="pos">n.</span></td><td class="cn">疲劳</td></tr>
+    <tr><td class="en">drowsiness <span class="ipa">/ˈdraʊzinəs/</span> <span class="pos">n.</span></td><td class="cn">困倦</td></tr>
+    <tr><td class="en">contagious <span class="ipa">/kənˈteɪdʒəs/</span> <span class="pos">adj.</span></td><td class="cn">传染性的</td></tr>
+    <tr><td class="en">likelihood <span class="ipa">/ˈlaɪklihʊd/</span> <span class="pos">n.</span></td><td class="cn">可能性</td></tr>
+    <tr><td class="en">underlying <span class="ipa">/ˌʌndəˈlaɪɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">深层的</td></tr>
+    <tr><td class="en">reaction <span class="ipa">/riˈækʃn/</span> <span class="pos">n.</span></td><td class="cn">反应</td></tr>
+    <tr><td class="en">responded <span class="ipa">/rɪˈspɒndɪd/</span> <span class="pos">v.</span></td><td class="cn">回应</td></tr>
+    <tr><td class="en">spontaneous <span class="ipa">/spɒnˈteɪniəs/</span> <span class="pos">adj.</span></td><td class="cn">自发的</td></tr>
+    <tr><td class="en">suggestibility <span class="ipa">/səˌdʒestəˈbɪləti/</span> <span class="pos">n.</span></td><td class="cn">暗示感受性</span></td></tr>
+  </table>
+
+  <div class="vocab-group">生理机制</div>
+  <table class="vocab-table">
+    <tr><td class="en">promotes <span class="ipa">/prəˈməʊts/</span> <span class="pos">v.</span></td><td class="cn">促进</td></tr>
+    <tr><td class="en">optimal <span class="ipa">/ˈɒptɪməl/</span> <span class="pos">adj.</span></td><td class="cn">最佳的</td></tr>
+    <tr><td class="en">efficiency <span class="ipa">/ɪˈfɪʃnsi/</span> <span class="pos">n.</span></td><td class="cn">效率</td></tr>
+  </table>
+
+  <div class="vocab-group">心理与共情</div>
+  <table class="vocab-table">
+    <tr><td class="en">predisposition <span class="ipa">/ˌpriːdɪspəˈzɪʃn/</span> <span class="pos">n.</span></td><td class="cn">倾向</td></tr>
+    <tr><td class="en">empathy <span class="ipa">/ˈempəθi/</span> <span class="pos">n.</span></td><td class="cn">共情</td></tr>
+    <tr><td class="en">attuned <span class="ipa">/əˈtjuːnd/</span> <span class="pos">adj.</span></td><td class="cn">协调的、敏锐的</td></tr>
+    <tr><td class="en">cognitive <span class="ipa">/ˈkɒɡnətɪv/</span> <span class="pos">adj.</span></td><td class="cn">认知的</td></tr>
+    <tr><td class="en">impaired <span class="ipa">/ɪmˈpeəd/</span> <span class="pos">adj.</span></td><td class="cn">受损的</td></tr>
+    <tr><td class="en">diagnosed <span class="ipa">/ˈdaɪəɡnəʊzd/</span> <span class="pos">v.</span></td><td class="cn">诊断</td></tr>
+  </table>
+
+  <div class="vocab-group">动物与进化</div>
+  <table class="vocab-table">
+    <tr><td class="en">universal <span class="ipa">/ˌjuːnɪˈvɜːsl/</span> <span class="pos">adj.</span></td><td class="cn">普遍的</td></tr>
+    <tr><td class="en">chimpanzees <span class="ipa">/ˌtʃɪmpænˈziːz/</span> <span class="pos">n.</span></td><td class="cn">黑猩猩</td></tr>
+    <tr><td class="en">alert <span class="ipa">/əˈlɜːt/</span> <span class="pos">adj.</span></td><td class="cn">警觉的</td></tr>
+    <tr><td class="en">bonding <span class="ipa">/ˈbɒndɪŋ/</span> <span class="pos">n.</span></td><td class="cn">凝聚</td></tr>
+    <tr><td class="en">unified <span class="ipa">/ˈjuːnɪfaɪd/</span> <span class="pos">adj.</span></td><td class="cn">统一的</td></tr>
+    <tr><td class="en">drowsy <span class="ipa">/ˈdraʊzi/</span> <span class="pos">adj.</span></td><td class="cn">困倦的</td></tr>
+    <tr><td class="en">instinctual <span class="ipa">/ɪnˈstɪŋktʃuəl/</span> <span class="pos">adj.</span></td><td class="cn">本能的</td></tr>
+    <tr><td class="en">danger <span class="ipa">/ˈdeɪndʒə(r)/</span> <span class="pos">n.</span></td><td class="cn">危险</td></tr>
+    <tr><td class="en">evolution <span class="ipa">/ˌiːvəˈluːʃn/</span> <span class="pos">n.</span></td><td class="cn">进化</td></tr>
+    <tr><td class="en">exert <span class="ipa">/ɪɡˈzɜːt/</span> <span class="pos">v.</span></td><td class="cn">用力、发挥</td></tr>
+    <tr><td class="en">rest <span class="ipa">/rest/</span> <span class="pos">n.</span></td><td class="cn">休息</td></tr>
+    <tr><td class="en">clips <span class="ipa">/klɪps/</span> <span class="pos">n.</span></td><td class="cn">短片</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

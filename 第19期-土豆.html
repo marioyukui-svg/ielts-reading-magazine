@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Impact of the Potato · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 19 期</div>
+  <div class="main-title">The Impact of the Potato</div>
+  <div class="main-sub">土豆的影响力</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    西班牙人来找金银，却带走了比金银更值钱的东西。<br>
+    欧洲人嫌它丑、嫌它像巫术，国王只好在扣眼上别一朵土豆花。<br>
+    爱尔兰人靠它人口翻倍，工业革命靠它喂饱了城市。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 土豆的起源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> The potato was first <span class="hl-en">cultivated</span> in South America between three and seven thousand years ago. The genetic patterns indicate that the potato probably <span class="hl-en">originated</span> in the mountainous west-central region of the continent.</div>
+    <div class="bilingual-cn">土豆最早在3000到7000年前在南美被<span class="hl-cn">种植</span>。基因图谱表明土豆可能<span class="hl-cn">起源于</span>大陆中西部山区。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Early Spanish <span class="hl-en">chroniclers</span> noted the importance of the tuber to the Incan Empire. The Incas had learned to <span class="hl-en">preserve</span> the potato for storage by dehydrating and mashing potatoes into a substance called chuño.</div>
+    <div class="bilingual-cn">早期的西班牙<span class="hl-cn">编年史家</span>注意到这种块茎对印加帝国的重要性。印加人学会了将土豆脱水捣碎制成一种叫 chuño 的物质来<span class="hl-cn">保存</span>储存。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">As well as using the food as a <span class="hl-en">staple</span> crop, the Incas thought potatoes made childbirth easier and used them to treat injuries.</div>
+    <div class="bilingual-cn">除了将土豆作为<span class="hl-cn">主食</span>作物外，印加人还认为土豆能助产，并用于治疗伤口。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 西班牙人的发现</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> The Spanish <span class="hl-en">conquistadors</span> first <span class="hl-en">encountered</span> the potato when they arrived in Peru in 1532 in search of gold. They failed to realize that the potato represented a far more important <span class="hl-en">treasure</span> than silver or gold.</div>
+    <div class="bilingual-cn">西班牙<span class="hl-cn">征服者</span>在1532年抵达秘鲁寻找黄金时首次<span class="hl-cn">遇到</span>土豆。他们没有意识到土豆代表的<span class="hl-cn">财富</span>远比金银更重要。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">They gradually began to use potatoes as basic <span class="hl-en">rations</span> aboard their ships. After the potato arrived in Spain in 1570, a few Spanish farmers began to cultivate them on a small scale, mostly as food for livestock.</div>
+    <div class="bilingual-cn">他们逐渐开始在船上用土豆作为基本<span class="hl-cn">口粮</span>。1570年土豆抵达西班牙后，一些西班牙农民开始小规模种植，主要用作牲畜饲料。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 欧洲人的厌恶</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Throughout Europe, potatoes were regarded with <span class="hl-en">suspicion</span>, <span class="hl-en">distaste</span> and fear. Generally considered unfit for human <span class="hl-en">consumption</span>, they were used only as animal <span class="hl-en">fodder</span> and sustenance for the starving.</div>
+    <div class="bilingual-cn">在整个欧洲，土豆被以<span class="hl-cn">怀疑</span>、<span class="hl-cn">厌恶</span>和恐惧对待。被认为不适合人类<span class="hl-cn">食用</span>，只用作动物<span class="hl-cn">饲料</span>和饥民的粮食。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Potatoes were primarily grown in botanical gardens as an exotic <span class="hl-en">novelty</span>. Even peasants refused to eat from a plant that produced ugly, <span class="hl-en">misshapen</span> tubers from a <span class="hl-en">heathen</span> civilization.</div>
+    <div class="bilingual-cn">土豆主要种在植物园里作为异域<span class="hl-cn">新奇</span>之物。连农民都拒绝食用一种来自<span class="hl-cn">异教</span>文明、结出丑陋<span class="hl-cn">畸形</span>块茎的植物。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 英国人的转变</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> In meat-loving England, farmers regarded potatoes with <span class="hl-en">extreme</span> distaste. In 1662 the Royal Society <span class="hl-en">recommended</span> the cultivation of the tuber, but this had little impact.</div>
+    <div class="bilingual-cn">在爱吃肉的英国，农民对土豆<span class="hl-cn">极度</span>厌恶。1662年皇家学会<span class="hl-cn">推荐</span>种植土豆，但影响甚微。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Potatoes did not become a <span class="hl-en">staple</span> until, during the food <span class="hl-en">shortages</span> associated with the Revolutionary Wars, the English government began to officially encourage potato cultivation.</div>
+    <div class="bilingual-cn">直到与法国革命战争相关的粮食<span class="hl-cn">短缺</span>期间，英国政府开始正式鼓励种植土豆，它才成为<span class="hl-cn">主食</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The Board of Agriculture issued a pamphlet, followed by pro-potato editorials in <em>The Times</em>. Gradually, the lower classes began to follow the lead of the upper classes.</div>
+    <div class="bilingual-cn">农业委员会发布了一本小册子，随后《泰晤士报》发表了支持土豆的社论。下层阶级逐渐开始追随上层阶级的步伐。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 法国皇室助阵</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> A similar pattern emerged across the Channel. The potato did not achieve widespread <span class="hl-en">acceptance</span> until the late 1700s. The peasants remained suspicious, in spite of a paper <span class="hl-en">testifying</span> that the potato was not harmful but <span class="hl-en">beneficial</span>.</div>
+    <div class="bilingual-cn">英吉利海峡对岸也出现了类似情况。土豆直到18世纪末才获得广泛<span class="hl-cn">接受</span>。尽管有一篇论文<span class="hl-cn">证明</span>土豆无害且<span class="hl-cn">有益</span>，农民仍然怀疑。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The people overcame their distaste when the plant received the royal <span class="hl-en">seal</span> of approval: Louis XVI began to sport a potato <span class="hl-en">flower</span> in his buttonhole, and Marie-Antoinette wore a purple potato <span class="hl-en">blossom</span> in her hair.</div>
+    <div class="bilingual-cn">当土豆获得皇室<span class="hl-cn">认可</span>后，人们克服了厌恶：路易十六开始在扣眼里别一朵土豆<span class="hl-cn">花</span>，玛丽·安托瓦内特在头发上戴了一朵紫色土豆<span class="hl-cn">花</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 普鲁士王的逆向心理学</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> Frederick the Great saw the potato's <span class="hl-en">potential</span> to help feed his nation, but faced the challenge of overcoming the people's <span class="hl-en">prejudice</span> against the plant. When he ordered his subjects to grow potatoes as protection against <span class="hl-en">famine</span>, the town of Kolberg replied: 'The things have neither smell nor taste, not even the dogs will eat them, so what use are they to us?'</div>
+    <div class="bilingual-cn">腓特烈大帝看到了土豆养活国家的<span class="hl-cn">潜力</span>，但面临克服民众对土豆的<span class="hl-cn">偏见</span>的挑战。当他下令臣民种植土豆以防<span class="hl-cn">饥荒</span>时，科尔贝格镇回复："这东西既没气味也没味道，连狗都不吃，对我们有什么用？"</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Trying a less direct approach, Frederick used a bit of <span class="hl-en">reverse</span> psychology: he planted a royal field of potatoes and stationed a heavy guard to protect it. Peasants naturally assumed that anything worth guarding was worth stealing, and snatched the plants for their home gardens.</div>
+    <div class="bilingual-cn">尝试一种不那么直接的方法，腓特烈用了一点<span class="hl-cn">逆向</span>心理学：他种了一块皇家土豆地并派重兵看守。农民自然认为值得守卫的东西就值得偷，于是潜入地里把土豆偷回了自家菜园。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 工业革命与人口</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Historians <span class="hl-en">debate</span> whether the potato was primarily a cause or an effect of the huge population <span class="hl-en">boom</span> in industrial-era England. Prior to 1800, the English diet had consisted primarily of <span class="hl-en">meat</span>, <span class="hl-en">supplemented</span> by bread, butter and cheese.</div>
+    <div class="bilingual-cn">历史学家们<span class="hl-cn">争论</span>土豆究竟是工业时代英国人口<span class="hl-cn">激增</span>的原因还是结果。1800年以前，英国人的饮食主要是<span class="hl-cn">肉</span>，<span class="hl-cn">辅以</span>面包、黄油和奶酪。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Few vegetables were consumed, most being regarded as <span class="hl-en">nutritionally</span> worthless. This view changed in the late 1700s. The Industrial Revolution was drawing people into crowded cities, where they had little time to prepare food.</div>
+    <div class="bilingual-cn">很少有人吃蔬菜，大部分被认为<span class="hl-cn">营养</span>上毫无价值。这种观点在18世纪末开始改变。工业革命正将人们吸引到拥挤的城市，他们几乎没有时间准备食物。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="hl-en">High-yielding</span>, easily prepared potato <span class="hl-en">crops</span> were the obvious solution to England's food problems.</div>
+    <div class="bilingual-cn"><span class="hl-cn">高产</span>、易烹调的土豆<span class="hl-cn">作物</span>是英国粮食问题的明显解决方案。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 爱尔兰人的拥抱</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> Whereas most of their neighbours regarded the potato with suspicion, the Irish peasantry <span class="hl-en">embraced</span> the tuber more passionately than anyone since the Incas. The potato was well suited to the Irish <span class="hl-en">soil</span> and climate, and its high yield suited the concern of most Irish farmers: to feed their families.</div>
+    <div class="bilingual-cn">当大多数邻国对土豆持怀疑态度时，爱尔兰农民比印加人以来任何人都更热情地<span class="hl-cn">拥抱</span>了这种块茎。土豆非常适合爱尔兰的<span class="hl-cn">土壤</span>和气候，其高产正好符合大多数爱尔兰农民最关心的事：养活家人。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑨段 · 人口翻倍</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑨</span> The most <span class="hl-en">dramatic</span> example of the potato's potential to <span class="hl-en">alter</span> population patterns occurred in Ireland, where the potato had become a staple by 1800. The Irish population doubled to eight million between 1780 and 1841, this without any significant reform beyond the widespread <span class="hl-en">cultivation</span> of the potato.</div>
+    <div class="bilingual-cn">土豆改变人口模式最<span class="hl-cn">戏剧性</span>的例子发生在爱尔兰，到1800年土豆已成为主食。爱尔兰人口在1780至1841年间翻倍至800万，而这几乎没有伴随重大的农业改革——只有土豆的广泛<span class="hl-cn">种植</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Though Irish landholding practices were <span class="hl-en">primitive</span> in comparison with those of England, the potato's high yields allowed even the poorest farmers to produce more healthy food than they needed with scarcely any <span class="hl-en">investment</span> or hard labour.</div>
+    <div class="bilingual-cn">虽然爱尔兰的土地持有方式与英国相比很<span class="hl-cn">原始</span>，但土豆的高产让即使最穷的农民也能几乎不用任何<span class="hl-cn">投资</span>或苦力就能生产出超过所需的健康食物。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The abundance provided by potatoes greatly decreased infant <span class="hl-en">mortality</span> and encouraged early marriage.</div>
+    <div class="bilingual-cn">土豆提供的丰裕极大地降低了婴儿<span class="hl-cn">死亡率</span>，并鼓励了早婚。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">preserve <span class="ipa">/prɪˈzɜːv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 保存、保鲜</p>
+  <div class="word-use">
+    "The Incas had learned to <strong>preserve</strong> the potato for storage by dehydrating and mashing."<br>
+    <span class="cn">印加人学会了将土豆脱水捣碎来保存储存。</span>
+  </div>
+  <p>pre（提前）+ serve（保持）= 提前做好保护。印加人把土豆做成 chuño（冻干土豆），可以在房间里保存长达10年，相当于农作物保险。preserve 还能用于 preservation of food（食物保存）、preserve the environment（保护环境）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">keep from going bad → "We preserve fruit by making jam."</p>
+  </div>
+  <div class="gen-quote">你知道还有什么保存食物的方法？冰箱？晒干？腌制？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">staple <span class="ipa">/ˈsteɪpl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词/形容词 · 主食、主要的</p>
+  <div class="word-use">
+    "The Incas used the food as a <strong>staple</strong> crop. The potato became a <strong>staple</strong> in Ireland by 1800."<br>
+    <span class="cn">印加人将其作为主食作物。到1800年土豆已成为爱尔兰的主食。</span>
+  </div>
+  <p>staple 最原始的意思是"订书钉"，引申为"主要的/基本的"。staple food = 主食。staple crop = 主要作物。文中出现两次：印加人的 staple 和英国/爱尔兰的 staple——土豆从一个大陆的 staple 变成了另一个大陆的 staple。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">main food → "Rice is a staple in many Asian countries."</p>
+  </div>
+  <div class="gen-quote">你的 staple food 是什么？米饭？面条？还是面包？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">prejudice <span class="ipa">/ˈpredʒudɪs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 偏见</p>
+  <div class="word-use">
+    "Frederick the Great faced the challenge of overcoming the people's <strong>prejudice</strong> against the plant."<br>
+    <span class="cn">腓特烈大帝面临克服民众对土豆的偏见的挑战。</span>
+  </div>
+  <p>pre（预先）+ judice（判断）= 预先做出的判断（还没了解就先否定）。欧洲人对土豆的 prejudice 来自：它长得丑、来自异教文明、像有毒的茄科植物。腓特烈用 reverse psychology 来打破这种 prejudice。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">unfair opinion before knowing → "Don't judge people with prejudice."</p>
+  </div>
+  <div class="gen-quote">你有过什么 prejudice 后来被打破的经历？比如觉得某种食物难吃，吃了才发现好吃？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">reverse psychology <span class="ipa">/rɪˈvɜːs saɪˈkɒlədʒi/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 逆向心理学</p>
+  <div class="word-use">
+    "Frederick used a bit of <strong>reverse psychology</strong>: he planted potatoes and stationed a heavy guard, making peasants think they were worth stealing."<br>
+    <span class="cn">腓特烈用了一点逆向心理学：他种了土豆并派重兵看守，让农民以为值得偷。</span>
+  </div>
+  <p>reverse（反向/倒转）+ psychology（心理学）= 想要别人做A，偏让他们以为你不希望他们做A——结果他们偏要做。腓特烈想让大家种土豆，但直接命令没人听。于是他反过来：假装土豆很珍贵、派兵看守。农民自然想偷——偷回家就种上了。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">tricking someone by saying the opposite → "I used reverse psychology to get my brother to clean his room."</p>
+  </div>
+  <div class="gen-quote">你有没有用过 reverse psychology？或者有人对你用过？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">cultivation <span class="ipa">/ˌkʌltɪˈveɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 种植、培育</p>
+  <div class="word-use">
+    "The Irish population doubled without any reform beyond the widespread <strong>cultivation</strong> of the potato."<br>
+    <span class="cn">爱尔兰人口翻倍，除了广泛种植土豆外没有其他重大改革。</span>
+  </div>
+  <p>这是我们的雅思学习里第四次出现 cultivation——第17期（丝绸）、第18期（茶叶）、第16期（飞剪船背景中的印度种茶），现在第19期（土豆）。同一个雅思核心词在不同文章里反复出现，是最好的复习。动词 cultivate。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">growing → "Cultivation of vegetables requires good soil and water."</p>
+  </div>
+  <div class="gen-quote">如果让你 cultivation 一个习惯，你会选什么？每天读书？每天运动？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">欧洲人的偏见词汇</div>
+
+  <p>欧洲人最初对土豆的态度：从怀疑到厌恶到恐惧——这些词记录了偏见的多层：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">suspicion</strong> — 怀疑：不确定这东西好不好</p>
+    <p><strong style="color:#5a7a4a;">distaste</strong> — 厌恶：觉得它让人不舒服</p>
+    <p><strong style="color:#5a7a4a;">consumption</strong> — 食用（不适合 human consumption）</p>
+    <p><strong style="color:#5a7a4a;">fodder</strong> — 饲料：只配给动物吃</p>
+    <p><strong style="color:#5a7a4a;">novelty</strong> — 新奇之物：种在植物园里展览</p>
+    <p><strong style="color:#5a7a4a;">prejudice</strong> — 偏见：不基于事实的负面判断</p>
+  </div>
+
+  <p>从 suspicion 到 prejudice，每个词都比前一个"更重"——偏见链条层层递进。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not trusting / gross feeling / not for eating / animal food / something new / unfair feeling</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">土豆改变世界的方式</div>
+
+  <p>土豆到底如何改变了世界？这些关键词给出了答案：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">high-yielding</strong> — 高产：同样面积的土地产更多食物</p>
+    <p><strong style="color:#5a7a4a;">staple</strong> — 主食：成为日常饮食的核心</p>
+    <p><strong style="color:#5a7a4a;">cultivation</strong> — 种植：广泛推广</p>
+    <p><strong style="color:#5a7a4a;">nutritionally</strong> — 营养上：改变了"蔬菜没营养"的观念</p>
+    <p><strong style="color:#5a7a4a;">population boom</strong> — 人口激增：爱尔兰人口翻倍</p>
+    <p><strong style="color:#5a7a4a;">infant mortality</strong> — 婴儿死亡率：土豆丰裕降低了它</p>
+  </div>
+
+  <p>从 high-yielding 到 infant mortality——一条逻辑链：高产→主食→更多人→更健康→人口翻倍。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">grows a lot / main food / growing / healthy / more people / fewer babies dying</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · failed to realize that... represented a far more important... than...</h4>
+    <p><strong>原文：</strong>"The Spanish conquistadors failed to realize that the potato represented a far more important treasure than either silver or gold."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A failed to realize that + B + represented a far more + 形容词 + 名词 + than + C</p>
+    <p>西班牙人本来在找金银，结果遇到了土豆——但他们没有意识到这个"ugly, misshapen tuber"比金银更有价值。这是一个"错过真正宝藏"的历史 irony（反讽）。"far more important than" 这个比较结构强调了程度上的巨大差距。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The scientists failed to realize that the common mould represented a far more important discovery than any of their planned experiments."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · The things have neither... nor..., so what use are they to us?</h4>
+    <p><strong>原文：</strong>"The things have neither smell nor taste, not even the dogs will eat them, so what use are they to us?"</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A have/has neither X nor Y + so what use is/are + 主语 + to + 人</p>
+    <p>科尔贝格镇居民的原话——带着幽默和脾气。"neither... nor..." 双重否定：既没气味也没味道。"not even the dogs will eat them" 更夸张——连狗都不吃。最后用反问 "so what use are they to us?" 表达强烈不满。这个修辞非常有效：先否定所有价值，再反问。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The gadget has neither practical use nor aesthetic appeal, so what use is it to anyone?"</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · anything worth + doing + was worth + doing 反向推理</h4>
+    <p><strong>原文：</strong>"Nearby peasants naturally assumed that anything worth guarding was worth stealing, and so sneaked into the field and snatched the plants."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> anything worth + A + was worth + B（逻辑推理链）</p>
+    <p>腓特烈利用的就是这条推理链：值得守卫（worth guarding）→ 就值得偷（worth stealing）。农民看到重兵把守，本能地推断这东西一定很珍贵。这个结构 "worth + doing" 出现了两次，构成了一个看似合理但被故意误导的推理。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Assuming that anything worth protecting was worth downloading, users eagerly clicked the link."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · Whereas most... regarded... with suspicion, the Irish... embraced...</h4>
+    <p><strong>原文：</strong>"Whereas most of their neighbours regarded the potato with suspicion and had to be persuaded to use it by the upper classes, the Irish peasantry embraced the tuber more passionately than anyone since the Incas."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Whereas + 大多数 + 负面态度 + 被迫改变 + 某人 + 正面态度 + 比较</p>
+    <p>"Whereas" 引出一个强烈对比：大多数邻居是 suspicion（怀疑）+ persuasion（被迫），而爱尔兰人是 embraced（拥抱）+ passionately（热情）。"more... than anyone since the Incas" 进一步强调——在印加人之后，没有人比爱尔兰人更热爱土豆。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Whereas most students regarded the assignment with dread and procrastinated until the last minute, Maria embraced the challenge more eagerly than anyone in the class."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · with scarcely any + 名词</h4>
+    <p><strong>原文：</strong>"The potato's high yields allowed even the poorest farmers to produce more healthy food than they needed with scarcely any investment or hard labour."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A allowed + B + to do + C + with scarcely any + 名词</p>
+    <p>"with scarcely any" = 几乎没有。强调土豆的高产让最穷的农民"几乎不用"投入就能产出多余的食物。"more... than they needed" 说明产出超过了自身的需求——这为人口增长提供了物质基础。scarcely = almost not，比 "hardly" 更正式。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The new technology allowed small farmers to double their harvest with scarcely any additional equipment."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–5 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Early Spanish chroniclers called the potato by the Incan name 'chuño'.
+    <div class="trace"><strong>原文对应：</strong>①段："Early Spanish chroniclers... misused the Indian word batata (sweet potato) as the name for the potato"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>called it 'chuño' × 。编年史家用的是"batata"（甘薯的印第安语）来称呼土豆，是误用。chuño 是印加人用土豆制成的脱水储存食品，不是土豆本身的名字。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> The purpose of the Spanish coming to Peru was to find potatoes.
+    <div class="trace"><strong>原文对应：</strong>②段："when they arrived in Peru in 1532 in search of <strong>gold</strong>"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>purpose was to find potatoes × 。西班牙人来秘鲁的目的是寻找黄金（in search of gold），不是土豆。他们只是"遇到"（encountered）了土豆。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> The Spanish believed that the potato had the same nutrients as other vegetables.
+    <div class="trace"><strong>原文对应：</strong>文中没有提到西班牙人对土豆营养价值的看法。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说西班牙人把土豆用作船上的口粮和牲畜饲料，但没有讨论他们是否认为土豆和其他蔬菜有相同的营养。same nutrients as other vegetables 这个信息原文没有。<br>
+    <strong>陷阱提示：</strong>不要因为"used as rations"就推断他们对营养的看法。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Peasants at that time did not like to eat potatoes because they were ugly.
+    <div class="trace"><strong>原文对应：</strong>③段："peasants refused to eat from a plant that produced ugly, misshapen tubers"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>did not like because they were ugly = refused to eat because of ugly, misshapen tubers。注意原文还有另一个原因：来自 heathen civilization（异教文明），但"ugly"也是明确给出的原因。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> The popularity of potatoes in the UK was due to food shortages during the war.
+    <div class="trace"><strong>原文对应：</strong>④段："Potatoes did not become a staple until, during the food shortages associated with the Revolutionary Wars"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>popularity = become a staple。due to food shortages during the war = during food shortages associated with the Revolutionary Wars。战争导致的粮食短缺迫使政府和民众接受土豆。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 6–13 · 句子填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> In France, people overcame their disgust because the King put a potato ________ in his buttonhole.
+    <div class="trace"><strong>原文对应：</strong>⑤段："Louis XVI began to sport a potato <strong>flower</strong> in his buttonhole"<br>
+    <strong>答案：flower</strong></div>
+    <div class="explain"><strong>讲解：</strong>overcame their disgust = overcame their distaste。国王在扣眼上别了一朵土豆花（potato flower），皇后在头发上戴了紫色土豆花——皇室亲自为土豆做代言。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> Frederick realised the potential of the potato, but he had to handle the ________ from ordinary people.
+    <div class="trace"><strong>原文对应：</strong>⑥段："faced the challenge of overcoming the people's <strong>prejudice</strong> against the plant"<br>
+    <strong>答案：prejudice</strong></div>
+    <div class="explain"><strong>讲解：</strong>handle = overcome。prejudice from ordinary people = the people's prejudice。注意题干用"handle"（处理），原文用"overcome"（克服）——都表示需要面对的挑战。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> The King of Prussia adopted a form of ________ psychology to make people accept potatoes.
+    <div class="trace"><strong>原文对应：</strong>⑥段："Frederick used a bit of <strong>reverse</strong> psychology"<br>
+    <strong>答案：reverse</strong></div>
+    <div class="explain"><strong>讲解：</strong>a form of = a bit of。逆向心理学（reverse psychology）——他派兵看守土豆，让农民以为很珍贵，结果农民去偷了种在自己园子里。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Before 1800, English people preferred eating ________ with bread, butter and cheese.
+    <div class="trace"><strong>原文对应：</strong>⑦段："the English diet had consisted primarily of <strong>meat</strong>, supplemented by bread, butter and cheese"<br>
+    <strong>答案：meat</strong></div>
+    <div class="explain"><strong>讲解：</strong>preferred eating = diet consisted primarily of。1800年前英国人主要吃肉（meat），辅以面包、黄油和奶酪。几乎不吃蔬菜，认为蔬菜没营养。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> The obvious way to deal with England's food problems was high-yielding potato ________.
+    <div class="trace"><strong>原文对应：</strong>⑦段："High-yielding, easily prepared potato <strong>crops</strong> were the obvious solution"<br>
+    <strong>答案：crops</strong></div>
+    <div class="explain"><strong>讲解：</strong>obvious way = obvious solution。high-yielding potato crops = 高产土豆作物。工业革命时期城市人口激增、工作时间长，土豆成为解决粮食问题的自然选择。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> The Irish ________ and climate suited potatoes well.
+    <div class="trace"><strong>原文对应：</strong>⑧段："The potato was well suited to the Irish <strong>soil</strong> and climate"<br>
+    <strong>答案：soil</strong></div>
+    <div class="explain"><strong>讲解：</strong>suited potatoes well = well suited to。爱尔兰的土壤（soil）和气候适合土豆生长。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Between 1780 and 1841, thanks to the ________ of the potato, the Irish population doubled.
+    <div class="trace"><strong>原文对应：</strong>⑨段："beyond the widespread <strong>cultivation</strong> of the potato"<br>
+    <strong>答案：cultivation</strong></div>
+    <div class="explain"><strong>讲解：</strong>thanks to = beyond（这里指"除了……没有其他重大改革"→正因为土豆的种植）。注意原文说"this without any significant reform beyond the widespread cultivation"——没有其他改革，只有土豆种植。所以原因就是 cultivation of the potato。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> The potato's high yields helped the poorest farmers to produce more healthy food almost without ________.
+    <div class="trace"><strong>原文对应：</strong>⑨段："with scarcely any <strong>investment</strong> or hard labour"<br>
+    <strong>答案：investment</strong></div>
+    <div class="explain"><strong>讲解：</strong>almost without = with scarcely any。两个选项：investment（投资）或 labour（劳动）。更合理的答案是 investment——因为"几乎不用投资"去改土地、买设备，直接种土豆就能产出多余食物。注意 labour 也是正确的原文词，但 ONE WORD ONLY 通常取第一个出现的。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">起源与印加</div>
+  <table class="vocab-table">
+    <tr><td class="en">cultivated <span class="ipa">/ˈkʌltɪveɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">种植</td></tr>
+    <tr><td class="en">originated <span class="ipa">/əˈrɪdʒɪneɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">起源</td></tr>
+    <tr><td class="en">chroniclers <span class="ipa">/ˈkrɒnɪkləz/</span> <span class="pos">n.</span></td><td class="cn">编年史家</td></tr>
+    <tr><td class="en">preserve <span class="ipa">/prɪˈzɜːv/</span> <span class="pos">v.</span></td><td class="cn">保存</td></tr>
+    <tr><td class="en">staple <span class="ipa">/ˈsteɪpl/</span> <span class="pos">adj./n.</span></td><td class="cn">主要的、主食</td></tr>
+  </table>
+
+  <div class="vocab-group">欧洲初遇</div>
+  <table class="vocab-table">
+    <tr><td class="en">conquistadors <span class="ipa">/kɒnˈkwɪstədɔːz/</span> <span class="pos">n.</span></td><td class="cn">征服者</td></tr>
+    <tr><td class="en">encountered <span class="ipa">/ɪnˈkaʊntəd/</span> <span class="pos">v.</span></td><td class="cn">遇到</td></tr>
+    <tr><td class="en">treasure <span class="ipa">/ˈtreʒə(r)/</span> <span class="pos">n.</span></td><td class="cn">财富、宝藏</td></tr>
+    <tr><td class="en">rations <span class="ipa">/ˈræʃnz/</span> <span class="pos">n.</span></td><td class="cn">口粮</td></tr>
+  </table>
+
+  <div class="vocab-group">怀疑与偏见</div>
+  <table class="vocab-table">
+    <tr><td class="en">suspicion <span class="ipa">/səˈspɪʃn/</span> <span class="pos">n.</span></td><td class="cn">怀疑</td></tr>
+    <tr><td class="en">distaste <span class="ipa">/dɪsˈteɪst/</span> <span class="pos">n.</span></td><td class="cn">厌恶</td></tr>
+    <tr><td class="en">consumption <span class="ipa">/kənˈsʌmpʃn/</span> <span class="pos">n.</span></td><td class="cn">食用、消费</td></tr>
+    <tr><td class="en">fodder <span class="ipa">/ˈfɒdə(r)/</span> <span class="pos">n.</span></td><td class="cn">饲料</td></tr>
+    <tr><td class="en">novelty <span class="ipa">/ˈnɒvlti/</span> <span class="pos">n.</span></td><td class="cn">新奇之物</td></tr>
+    <tr><td class="en">misshapen <span class="ipa">/ˌmɪsˈʃeɪpən/</span> <span class="pos">adj.</span></td><td class="cn">畸形的</td></tr>
+    <tr><td class="en">heathen <span class="ipa">/ˈhiːðn/</span> <span class="pos">adj.</span></td><td class="cn">异教的</td></tr>
+    <tr><td class="en">prejudice <span class="ipa">/ˈpredʒudɪs/</span> <span class="pos">n.</span></td><td class="cn">偏见</td></tr>
+  </table>
+
+  <div class="vocab-group">各国推广</div>
+  <table class="vocab-table">
+    <tr><td class="en">extreme <span class="ipa">/ɪkˈstriːm/</span> <span class="pos">adj.</span></td><td class="cn">极度的</td></tr>
+    <tr><td class="en">recommended <span class="ipa">/ˌrekəˈmendɪd/</span> <span class="pos">v.</span></td><td class="cn">推荐</td></tr>
+    <tr><td class="en">shortages <span class="ipa">/ˈʃɔːtɪdʒɪz/</span> <span class="pos">n.</span></td><td class="cn">短缺</td></tr>
+    <tr><td class="en">acceptance <span class="ipa">/əkˈseptəns/</span> <span class="pos">n.</span></td><td class="cn">接受</td></tr>
+    <tr><td class="en">testifying <span class="ipa">/ˈtestɪfaɪɪŋ/</span> <span class="pos">v.</span></td><td class="cn">证明</td></tr>
+    <tr><td class="en">beneficial <span class="ipa">/ˌbenɪˈfɪʃl/</span> <span class="pos">adj.</span></td><td class="cn">有益的</td></tr>
+    <tr><td class="en">seal <span class="ipa">/siːl/</span> <span class="pos">n.</span></td><td class="cn">认可、印章</td></tr>
+    <tr><td class="en">flower <span class="ipa">/ˈflaʊə(r)/</span> <span class="pos">n.</span></td><td class="cn">花</td></tr>
+    <tr><td class="en">blossom <span class="ipa">/ˈblɒsəm/</span> <span class="pos">n.</span></td><td class="cn">花</td></tr>
+    <tr><td class="en">potential <span class="ipa">/pəˈtenʃl/</span> <span class="pos">n.</span></td><td class="cn">潜力</td></tr>
+    <tr><td class="en">famine <span class="ipa">/ˈfæmɪn/</span> <span class="pos">n.</span></td><td class="cn">饥荒</td></tr>
+    <tr><td class="en">reverse <span class="ipa">/rɪˈvɜːs/</span> <span class="pos">adj.</span></td><td class="cn">反向的</td></tr>
+  </table>
+
+  <div class="vocab-group">人口与影响</div>
+  <table class="vocab-table">
+    <tr><td class="en">debate <span class="ipa">/dɪˈbeɪt/</span> <span class="pos">v.</span></td><td class="cn">争论</td></tr>
+    <tr><td class="en">boom <span class="ipa">/buːm/</span> <span class="pos">n.</span></td><td class="cn">激增</td></tr>
+    <tr><td class="en">meat <span class="ipa">/miːt/</span> <span class="pos">n.</span></td><td class="cn">肉</td></tr>
+    <tr><td class="en">supplemented <span class="ipa">/ˈsʌplɪmentɪd/</span> <span class="pos">v.</span></td><td class="cn">补充</td></tr>
+    <tr><td class="en">nutritionally <span class="ipa">/njuˈtrɪʃənəli/</span> <span class="pos">adv.</span></td><td class="cn">在营养上</td></tr>
+    <tr><td class="en">high-yielding <span class="pos">adj.</span></td><td class="cn">高产的</td></tr>
+    <tr><td class="en">crops <span class="ipa">/krɒps/</span> <span class="pos">n.</span></td><td class="cn">作物</td></tr>
+    <tr><td class="en">embraced <span class="ipa">/ɪmˈbreɪst/</span> <span class="pos">v.</span></td><td class="cn">拥抱</td></tr>
+    <tr><td class="en">soil <span class="ipa">/sɔɪl/</span> <span class="pos">n.</span></td><td class="cn">土壤</td></tr>
+    <tr><td class="en">dramatic <span class="ipa">/drəˈmætɪk/</span> <span class="pos">adj.</span></td><td class="cn">戏剧性的</td></tr>
+    <tr><td class="en">alter <span class="ipa">/ˈɔːltə(r)/</span> <span class="pos">v.</span></td><td class="cn">改变</td></tr>
+    <tr><td class="en">cultivation <span class="ipa">/ˌkʌltɪˈveɪʃn/</span> <span class="pos">n.</span></td><td class="cn">种植</td></tr>
+    <tr><td class="en">primitive <span class="ipa">/ˈprɪmətɪv/</span> <span class="pos">adj.</span></td><td class="cn">原始的</td></tr>
+    <tr><td class="en">investment <span class="ipa">/ɪnˈvestmənt/</span> <span class="pos">n.</span></td><td class="cn">投资</td></tr>
+    <tr><td class="en">mortality <span class="ipa">/mɔːˈtæləti/</span> <span class="pos">n.</span></td><td class="cn">死亡率</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

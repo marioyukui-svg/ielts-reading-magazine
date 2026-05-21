@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRSP数据库 · 松弛的雅思英语课</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Hiragino Sans GB","Noto Serif SC","Times New Roman",Georgia,serif;background:#f5f0e8;color:#3a3228;line-height:1.8;max-width:210mm;margin:0 auto;padding:0;-webkit-font-smoothing:antialiased}@media print{body{background:#fff}.page{page-break-after:always;padding:14mm 16mm}.page:last-child{page-break-after:auto}}@media screen{body{padding:20px 0 60px}.page{padding:40px 36px;max-width:660px;margin:0 auto 20px;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.04);border-radius:2px}}h1{font-size:24px;font-weight:400;letter-spacing:2px;margin-bottom:6px}h2{font-size:20px;font-weight:400;letter-spacing:1px;margin-bottom:14px}h2 .section-num{font-size:11px;color:#8a9a7a;letter-spacing:2px;display:block;margin-bottom:2px}p{margin:6px 0}.cn{color:#6a5a4a;font-size:13px}hr{border:none;border-top:1px solid #e0d8cc;margin:14px 0}.cover{text-align:center;padding-top:50px}.cover .issue{font-size:10px;color:#8a9a7a;letter-spacing:3px;margin-bottom:40px}.cover .main-title{font-size:30px;color:#3a3228;font-weight:400;letter-spacing:3px;line-height:1.2;margin-bottom:8px}.cover .main-sub{font-size:16px;color:#6a7a5a;font-weight:300;letter-spacing:1px;margin-bottom:30px}.cover .badge{display:inline-block;font-size:10px;color:#8a9a7a;border:1px solid #d0c8b8;padding:3px 14px;border-radius:20px;letter-spacing:1px;margin-bottom:24px}.cover .divider{color:#c0b8a8;font-size:16px;margin-bottom:24px;letter-spacing:6px}.cover .brand{font-size:11px;color:#a09888;letter-spacing:2px;margin-top:20px}.bilingual-row{display:flex;gap:20px;padding:6px 0;border-bottom:1px solid #edebe7;align-items:flex-start}.bilingual-row:last-child{border-bottom:none}.bilingual-en{flex:1.15;font-size:13px;line-height:1.85}.bilingual-cn{flex:1;font-size:12.8px;line-height:1.85;color:#6a5a4a}.para-tag{display:inline-block;background:#dce4d4;color:#4a5a3a;font-size:10px;font-weight:600;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;margin-right:3px}.hl-en{color:#3a7a2a;font-weight:500}.hl-cn{color:#8a6a2a;font-weight:500}.word-big{font-size:22px;color:#2a3a5a;font-weight:500;margin:4px 0 2px}.word-ipa{font-size:13px;color:#999080;font-weight:400;margin-left:6px}.word-pos{font-size:13px;color:#8a9a7a;margin-left:4px}.word-use{background:#f0ece6;padding:8px 14px;border-radius:8px;margin:8px 0;font-size:13.5px;line-height:1.7}.root{color:#6a5a4a;font-weight:500}.cognate{color:#7a8a6a;font-weight:500}.kid-box{display:inline-block;padding:5px 12px;background:#eef4e8;border-radius:6px;font-size:13px;color:#4a6a3a;margin:4px 0}.gen-quote{font-size:13px;color:#8a7a6a;font-style:italic;margin:8px 0}.word-group{margin-bottom:14px}.word-group-title{font-size:14px;font-weight:500;color:#3a3228;margin-bottom:6px;border-bottom:1px solid #e0d8cc;padding-bottom:4px}.group-item{display:inline-block;padding:2px 8px;margin:2px 3px;background:#f0ece6;border-radius:4px;font-size:12.5px;color:#5a4a3a}.group-item strong{color:#3a3228}.card{border:1px solid #e0d8cc;border-radius:8px;padding:12px 16px;margin:10px 0;background:#faf8f5}.card h4{font-size:13px;color:#5a7a4a;font-weight:500;margin-bottom:4px}.card p{font-size:13px}.card .skeleton{font-size:13px;font-weight:500;color:#6a7a5a;padding:6px 10px;background:#f4f0ea;border-radius:4px;margin:6px 0}.card .imitate{font-size:13px;color:#4a6a3a;padding:6px 10px;background:#eef4e8;border-radius:4px;border-left:3px solid #8aaa6a;margin:6px 0}.card .imitate::before{content:'你也可以写 ✍️ ';font-weight:500;color:#6a8a5a}.q-card{border:1px solid #e0d8cc;border-radius:8px;padding:10px 14px;margin:8px 0;background:#faf8f5}.q-card .q-label{font-size:10px;color:#fff;background:#5a7a4a;padding:1px 8px;border-radius:10px;display:inline-block;margin-right:6px;letter-spacing:1px}.q-card .q-text{font-size:13px;color:#3a3228;margin:4px 0}.q-card .q-options{font-size:12.5px;color:#6a5a4a;padding:6px 10px;background:#f4f0ea;border-radius:6px;margin:4px 0;line-height:1.6}.q-card .trace{font-size:12px;color:#7a6a5a;margin-top:4px;padding-left:12px;border-left:2px solid #d0c8b8}.q-card .trace strong{color:#3a7a2a}.q-card .explain{font-size:12.5px;color:#5a4a3a;margin-top:6px;padding:6px 10px;background:#f4f0ea;border-radius:6px;line-height:1.7}.vocab-table{width:100%;border-collapse:collapse;margin:6px 0 14px}.vocab-table td{padding:4px 4px;border-bottom:1px solid #edebe7;font-size:13px}.vocab-table .en{color:#3a3228;width:55%}.vocab-table .pos{color:#b0a898;font-size:11px;width:10%}.vocab-table .cn{color:#6a5a4a;text-align:right;width:35%}.vocab-group{font-size:12px;color:#5a7a4a;letter-spacing:2px;margin:14px 0 4px;font-weight:500}.section-snip{font-size:12px;color:#8a7a6a;margin-bottom:10px}hr.section-divider{border:none;height:4px;background:#e8e2d8;margin:8px 0 14px}</style>
+</head>
+<body>
+
+<!-- ===== 封面 ===== -->
+<div class="page cover">
+<div class="issue">松弛的雅思英语课 · 第 42 期</div>
+<div class="main-title">Investment in Shares vs. in Other Assets</div>
+<div class="main-sub">股票投资 vs 其他资产投资 · 谁的回报更高？</div>
+<div class="badge">雅思阅读 · 难度 中高</div>
+<div class="divider">✦ ✦ ✦</div>
+<p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    1958年一个电话，银行家问了一个问题，教授说"给我5万我就告诉你答案"。<br>
+    结果诞生了半个世纪后至少支撑三分之一金融实证研究的数据库。<br>
+    尤金·法玛用它证明市场有效——希勒说数据太多反而让人看不清全局。
+</p>
+<hr style="margin-top:30px;"><p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<!-- ===== 读·原文对照 ===== -->
+<div class="page">
+<h2><span class="section-num">读</span>原文对照</h2>
+<p class="cn" style="font-size:13px;">左英右中，每句对照。</p>
+
+<hr class="section-divider">
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 一个电话的起源</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">A</span> It all began in 1958 with a phone call from Louis Engel, a banker at Merrill Lynch, a US-based financial management company, who wanted to know how investors in shares had performed relative to investors in other assets such as low-risk investments with guaranteed returns.</div><div class="bilingual-cn">一切始于1958年的一个电话——美林证券的银行家路易斯·恩格尔想知道股票投资者的表现相比于其他资产投资者如何。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">'I don't know, but if you gave me $50,000 I could find out,' replied Jim Lorie, a dean at the University of Chicago's business school.</div><div class="bilingual-cn">"我不知道，但如果你给我5万美元，我就能查出来，"芝加哥大学商学院院长吉姆·洛里回答。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Louis Engel soon agreed to provide the <span class="hl-en">funding</span>, and more.</div><div class="bilingual-cn">恩格尔很快同意提供<span class="hl-cn">资金</span>，还不止于此。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">The result, in 1960, was the launch of the University's Center for Research in Security Prices.</div><div class="bilingual-cn">结果，1960年，芝加哥大学证券价格研究中心（CRSP）成立。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Half a century later CRSP (pronounced 'crisp') data are everywhere.</div><div class="bilingual-cn">半个世纪后，CRSP（读作"crisp"）数据无处不在。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">They provided the <span class="hl-en">foundation</span> of at least one-third of all <span class="hl-en">empirical</span> research in finance over the past 40 years, according to a presentation at a symposium held this month.</div><div class="bilingual-cn">据本月一场研讨会的报告，它们为过去40年至少三分之一的所有金融<span class="hl-cn">实证</span>研究提供了<span class="hl-cn">基础</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">They probably influenced much of the rest.</div><div class="bilingual-cn">它们很可能也影响了其余的大部分。</div></div>
+
+<hr class="section-divider">
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 早期数据收集的艰辛</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">B</span> Getting the CRSP data together was a tough process in what were then the early days of <span class="hl-en">computers</span>.</div><div class="bilingual-cn">在当时的<span class="hl-cn">计算机</span>早期时代，收集CRSP数据是一个艰难的过程。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Up to three million pieces of information on all the shares traded on the New York Stock Exchange between 1926 and 1960 were <span class="hl-en">transferred</span> from paper in the exchange's archive to magnetic tape.</div><div class="bilingual-cn">纽交所1926至1960年间的多达300万条股票信息被从纸质档案<span class="hl-cn">转移</span>到磁带上。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">A lot of time was spent adjusting prices to take account of complexities in the market.</div><div class="bilingual-cn">大量时间花在调整价格上，以考虑市场的复杂性。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Lorie and his co-researcher, Lawrence Fisher, chose January 1926 as the start date because they wanted the data to <span class="hl-en">span</span> at least one complete business cycle from boom to bust, or vice versa.</div><div class="bilingual-cn">洛里和合作研究员费舍尔选择1926年1月作为起始，因为他们希望数据能<span class="hl-cn">跨越</span>至少一个完整的经济周期——从繁荣到萧条，或反之。</div></div>
+
+<hr class="section-divider">
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 首项研究发现</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">C</span> When these two economists <span class="hl-en">published</span> the first study based on the CRSP data in 1964, they reported that the annual <span class="hl-en">compound</span> return on the shares over the entire 35-year period was (depending on the tax status of the investor) between 6.8% and 9%.</div><div class="bilingual-cn">当两位经济学家在1964年<span class="hl-cn">发表</span>首篇基于CRSP数据的研究时，他们报告整个35年间股票的年<span class="hl-cn">复利</span>回报率在6.8%到9%之间。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Acknowledging that good data on the performance of other assets were not available, the study claimed that the rate of return on shares was 'substantially higher than for alternative investment media', providing the first empirical support for the still-popular idea that shares <span class="hl-en">outperform</span> other investments over the long run.</div><div class="bilingual-cn">该研究承认其他资产表现的数据不可得，但声称股票回报率"显著高于其他投资媒介"，为至今流行的观点——股票长期<span class="hl-cn">表现优于</span>其他投资——提供了首个实证支持。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Fisher and Lorie also observed that many people chose to invest in assets with lower returns because they were cautious by nature and were concerned about the risk of loss <span class="hl-en">inherent</span> in investing in the stock market.</div><div class="bilingual-cn">费舍尔和洛里还观察到，许多人选择低回报资产，是因为天性谨慎，担心股票市场<span class="hl-cn">固有</span>的亏损风险。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Economists today call the amount of extra return that investors need to compensate them for this additional risk the '<span class="hl-en">equity</span> risk <span class="hl-en">premium</span>', although they differ greatly on how big investors should expect it to be.</div><div class="bilingual-cn">今天的经济学家将这种额外回报称为"<span class="hl-cn">股票</span>风险<span class="hl-cn">溢价</span>"，尽管对其应有大小存在巨大分歧。</div></div>
+
+<hr class="section-divider">
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 数据库的发展</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">D</span> After Fisher and Lorie's 1964 report there was no stopping the love affair between financial economists and the data that studying these numbers produced.</div><div class="bilingual-cn">1964年的报告之后，金融经济学家与这些数据之间产生了无法阻挡的"热恋"。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Myron Scholes, now a <span class="hl-en">Nobel</span> laureate, became director of CRSP in 1974, and ensured the database was both kept up to date and made readily available to academic economists everywhere.</div><div class="bilingual-cn">迈伦·舒尔斯（现为<span class="hl-cn">诺贝尔</span>奖得主）于1974年成为CRSP主任，确保数据库既保持更新，又让各地学者随时可用。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">In turn, this <span class="hl-en">resource</span> became ever more useful as computing power became more <span class="hl-en">affordable</span>.</div><div class="bilingual-cn">反过来，随着计算能力越来越<span class="hl-cn">可负担</span>，这一<span class="hl-cn">资源</span>变得愈发有用。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">The CRSP database has since been <span class="hl-en">expanded</span> to include a full range of different types of investments.</div><div class="bilingual-cn">CRSP数据库此后被<span class="hl-cn">扩展</span>，纳入了全系列不同类型的投资。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">It has been <span class="hl-en">replicated</span> across the world.</div><div class="bilingual-cn">它已在全球范围内被<span class="hl-cn">复制</span>。</div></div>
+
+<hr class="section-divider">
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 有效市场假说</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">E</span> One of the earliest uses of CRSP data was by Eugene Fama, an economist at the University of Chicago, to support his 'efficient-market <span class="hl-en">hypothesis</span>'.</div><div class="bilingual-cn">CRSP数据最早的应用之一是芝加哥大学经济学家尤金·法玛用来支持他的"有效市场<span class="hl-cn">假说</span>"。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">He found that over a lengthy period share prices tended to rise and fall randomly, without showing much of a pattern.</div><div class="bilingual-cn">他发现，在长时期内股价往往随机涨跌，没有显示出多少规律性。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Markets are efficient, he said, because all relevant information is <span class="hl-en">reflected</span> in share prices at any given moment, meaning there are no <span class="hl-en">predictable</span> movements in prices for smart investors to exploit.</div><div class="bilingual-cn">他说市场是有效的，因为所有相关信息在任何时刻都已<span class="hl-cn">反映</span>在股价中，意味着没有<span class="hl-cn">可预测</span>的价格波动供聪明的投资者利用。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Fama did <span class="hl-en">concede</span> that there was some evidence of temporary short-term predictability in share prices, however.</div><div class="bilingual-cn">不过，法玛确实<span class="hl-cn">承认</span>存在一些股价短期可预测性的证据。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">That <span class="hl-en">stipulation</span> has resulted in a vast number of papers based on discovering such 'variations' through data mining.</div><div class="bilingual-cn">这一<span class="hl-cn">限定条件</span>催生了大量基于通过数据挖掘发现此类"变异"的论文。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">In theory, such <span class="hl-en">anomalies</span> are potentially lucrative for investors, but as believers in efficient markets <span class="hl-en">observe</span> with satisfaction, it seems that no sooner are such anomalies discovered and reported in journals than they typically disappear.</div><div class="bilingual-cn">理论上，这类<span class="hl-cn">异常</span>对投资者有潜在利润，但正如市场有效信奉者满意地<span class="hl-cn">观察到</span>的那样，这些异常似乎在期刊报道后就消失了。</div></div>
+
+<hr class="section-divider">
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 数据太多的隐忧</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">F</span> However, the sheer <span class="hl-en">volume</span> of material means that financial economists are becoming increasingly <span class="hl-en">specialised</span>, which may have costs as well as benefits.</div><div class="bilingual-cn">然而，材料的庞大<span class="hl-cn">数量</span>意味着金融经济学家正变得越来越<span class="hl-cn">专门化</span>，这可能有好处也有代价。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Some economists worry that much of this statistical analysis is creating some <span class="hl-en">interference</span> that drowns out serious thinking about the big questions, such as why the financial system nearly <span class="hl-en">collapsed</span> in 2008 and how a repeat can be avoided.</div><div class="bilingual-cn">一些经济学家担心这些统计分析正在制造某种<span class="hl-cn">干扰</span>，淹没了对大问题的严肃思考，比如金融体系为何在2008年几乎<span class="hl-cn">崩溃</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Robert Shiller, an economist at Yale University and a long-time <span class="hl-en">sceptic</span> about the efficient-market hypothesis, feels that with the creation of the CRSP database economists suddenly believed that finance had become <span class="hl-en">scientific</span>.</div><div class="bilingual-cn">耶鲁大学经济学家、长期对有效市场假说持<span class="hl-cn">怀疑态度</span>的罗伯特·希勒认为，CRSP数据库的建立让经济学家突然相信金融已经变得<span class="hl-cn">科学化</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">According to Shiller, conventional ideas about investing and financial markets – and about their <span class="hl-en">vulnerabilities</span> – seemed out of date to the new empiricists.</div><div class="bilingual-cn">据希勒所说，关于投资和金融市场——以及其<span class="hl-cn">脆弱性</span>——的传统观念，在新的实证主义者看来已经过时。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">He worries that academic departments are full of economists who are so specialised in data analysis that they fail to see and understand the whole.</div><div class="bilingual-cn">他担心学术部门里到处都是过于专注于数据分析而看不到和理解整体的经济学家。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">They get a sense of authority from work that contains lots of data.</div><div class="bilingual-cn">他们从包含大量数据的工作中获得权威感。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">To have seen the 2008 global financial crisis coming, he argues, it would have been better to 'go back to old-fashioned readings of history, studying institutions and laws. We should have talked to grandpa.'</div><div class="bilingual-cn">他说，要想预见2008年金融危机，更好的做法是"回到老式的历史阅读，研究制度和法律。我们应该和老祖父谈谈。"</div></div>
+
+<hr class="section-divider">
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · CRSP的未来</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">G</span> Scholes responds to this criticism with the <span class="hl-en">contention</span> that the usefulness of this empirical analysis is proven by the fact that demand for it continues to grow.</div><div class="bilingual-cn">舒尔斯回应批评的<span class="hl-cn">论点</span>是：这种实证分析的有用性已被需求持续增长这一事实所证明。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">At CRSP's 50th-anniversary symposium, plans were <span class="hl-en">unveiled</span> to publish <span class="hl-en">indicators</span> on an expanding range of investments, as well as for growth and value stocks.</div><div class="bilingual-cn">在CRSP 50周年研讨会上，计划被<span class="hl-cn">公布</span>，将发布范围不断扩大的投资的<span class="hl-cn">指标</span>，包括成长股和价值股。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">These indicators, CRSP claims, will be more academically <span class="hl-en">rigorous</span> and cheaper than existing ones.</div><div class="bilingual-cn">CRSP声称，这些指标将比现有指标在学术上更<span class="hl-cn">严谨</span>，也更便宜。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">For believers in the efficiency of markets, that should be enough to <span class="hl-en">ensure</span> CRSP's continuing success.</div><div class="bilingual-cn">对于市场效率的信奉者来说，这应该足以<span class="hl-cn">确保</span>CRSP的持续成功。</div></div>
+</div>
+
+<!-- ===== 词·慢慢养 ===== -->
+<div class="page">
+<h2><span class="section-num">词</span>慢慢养</h2>
+<p class="cn" style="font-size:13px;">逐词深耕，像养花一样养词汇。</p>
+
+<div class="word-section">
+<p class="word-big">empirical <span class="word-ipa">/ɪmˈpɪrɪkl/</span><span class="word-pos">adj. 实证的</span></p>
+<div class="word-use"><strong>原文：</strong>"at least one-third of all <u>empirical</u> research in finance" — 至少三分之一的所有金融实证研究</div>
+<p><span class="root">词根拆解：</span>来自希腊语 <em>empeiria</em>（经验），en-"在里面" + peira"尝试"。</p>
+<p><span class="cognate">同根词：</span>empire（帝国）、experience（经验）、experiment（实验）</p>
+<p><span class="cognate">近义词：</span>evidence-based（基于证据的）、experimental（实验性的）</p>
+<p><span class="cognate">反义词：</span>theoretical（理论的）、speculative（推测的）</p>
+<div class="kid-box">✨ 小朋友可以用的简单词：try → experience → experiment。你做过实验吗？那就是empirical——不是凭空想，而是真的去试。</div>
+<div class="gen-quote">💡 "The most important thing is not to stop questioning." — Albert Einstein</div>
+</div>
+
+<div class="word-section">
+<p class="word-big">outperform <span class="word-ipa">/ˌaʊtpəˈfɔːm/</span><span class="word-pos">v. 表现优于</span></p>
+<div class="word-use"><strong>原文：</strong>"shares <u>outperform</u> other investments over the long run" — 股票长期表现优于其他投资</div>
+<p><span class="root">词根拆解：</span>out-"超过" + perform"表现"——"表现得超过……"</p>
+<p><span class="cognate">同根词：</span>performance（表现）、outnumber（数量超过）、outlive（比……活得久）</p>
+<p><span class="cognate">近义词：</span>exceed（超过）、surpass（超越）、beat（打败）</p>
+<p><span class="cognate">反义词：</span>underperform（表现低于）、lag（落后）</p>
+<div class="kid-box">✨ 小朋友可以用的简单词：better than → do better than。out-就是"比……更"——outrun（跑得更快）、outsmart（更聪明）。</div>
+<div class="gen-quote">💡 "The stock market is filled with individuals who know the price of everything, but the value of nothing." — Philip Fisher</div>
+</div>
+
+<div class="word-section">
+<p class="word-big">inherent <span class="word-ipa">/ɪnˈhɪərənt/</span><span class="word-pos">adj. 固有的，内在的</span></p>
+<div class="word-use"><strong>原文：</strong>"the risk of loss <u>inherent</u> in investing in the stock market" — 股票市场中固有的亏损风险</div>
+<p><span class="root">词根拆解：</span>来自拉丁语 <em>inhaerere</em>，in-"在里面" + haerere"粘住"——"粘在里面的"。</p>
+<p><span class="cognate">同根词：</span>inherit（继承）、adhere（粘附）、coherent（连贯的）</p>
+<p><span class="cognate">近义词：</span>intrinsic（内在的）、innate（天生的）、built-in（内置的）</p>
+<p><span class="cognate">反义词：</span>extrinsic（外在的）、acquired（后天获得的）</p>
+<div class="kid-box">✨ 小朋友可以用的简单词：built-in → 本身就是这样的。就像手机屏幕亮度调节是手机inherent的功能——你不需要另加手电筒照着屏幕。</div>
+<div class="gen-quote">💡 "Risk comes from not knowing what you're doing." — Warren Buffett</div>
+</div>
+
+<div class="word-section">
+<p class="word-big">anomaly <span class="word-ipa">/əˈnɒməli/</span><span class="word-pos">n. 异常现象</span></p>
+<div class="word-use"><strong>原文：</strong>"such <u>anomalies</u> are potentially lucrative for investors" — 这类异常现象对投资者有潜在利润</div>
+<p><span class="root">词根拆解：</span>来自希腊语 <em>anōmalos</em>，a-"不" + homalos"均匀的"——"不规则的"。</p>
+<p><span class="cognate">同根词：</span>anonymous（匿名的）、anarchy（无政府状态）、homogeneous（同质的）</p>
+<p><span class="cognate">近义词：</span>irregularity（不规则）、aberration（偏离）、deviation（偏差）</p>
+<p><span class="cognate">反义词：</span>norm（常态）、regularity（规律性）</p>
+<div class="kid-box">✨ 小朋友可以用的简单词：strange → unusual → not normal。全班都穿校服，只有一个人穿超人服——那就是anomaly。但有时候anomaly反而是最有趣的发现。</div>
+<div class="gen-quote">💡 "If you see an anomaly, it's a red flag. But it could also be a goldmine."</div>
+</div>
+
+<div class="word-section">
+<p class="word-big">stipulation <span class="word-ipa">/ˌstɪpjuˈleɪʃn/</span><span class="word-pos">n. 限定条件，规定</span></p>
+<div class="word-use"><strong>原文：</strong>"That <u>stipulation</u> has resulted in a vast number of papers" — 这一限定条件催生了大量论文</div>
+<p><span class="root">词根拆解：</span>来自拉丁语 <em>stipulari</em>（要求承诺），古罗马人折断稻草杆作为订约象征。</p>
+<p><span class="cognate">同根词：</span>stipulate（动词·规定），同源词较少，可联想constipulate</p>
+<p><span class="cognate">近义词：</span>condition（条件）、provision（条款）、requirement（要求）</p>
+<p><span class="cognate">反义词：</span>freedom（自由）、open-endedness（开放性）</p>
+<div class="kid-box">✨ 小朋友可以用的简单词：if → condition → rule。妈妈说"可以玩手机，但是做完作业之后"——那个"在……之后"就是stipulation。</div>
+<div class="gen-quote">💡 法玛的一个stipulation（短期可预测），养活了整整一代数据挖掘的金融学者。</div>
+</div>
+
+<hr>
+<p class="word-group-title">📈 词⑥ · 一组：金融与投资的基石词汇</p>
+<div class="word-group">
+<div><span class="group-item"><strong>shares</strong> /ʃeəz/ n. 股票</span> <span class="group-item"><strong>assets</strong> /ˈæsets/ n. 资产</span> <span class="group-item"><strong>equity</strong> /ˈekwəti/ n. 股权</span> <span class="group-item"><strong>investment</strong> /ɪnˈvestmənt/ n. 投资</span> <span class="group-item"><strong>stock market</strong> n. 股市</span> <span class="group-item"><strong>return</strong> /rɪˈtɜːn/ n. 回报</span> <span class="group-item"><strong>bond</strong> /bɒnd/ n. 债券</span> <span class="group-item"><strong>risk premium</strong> n. 风险溢价</span></div>
+<p style="font-size:13px;color:#5a4a3a;margin-top:6px;">share是"一份所有权"，asset是"你拥有的值钱东西"，return不是"回来"而是"你赚了多少钱"。risk premium 很妙：premium是"额外奖励"，所以risk premium = "因为冒险而得到的额外奖励"。</p>
+<div class="kid-box">✨ 小朋友可以用的简单词：money → save → grow。你存零花钱就是investment！多出来的利息就是return。选择存银行而不是买股票，因为你怕亏——文章里叫"cautious by nature"。</div>
+</div>
+
+<hr>
+<p class="word-group-title">🔬 词⑦ · 一组：研究与验证的学术词汇</p>
+<div class="word-group">
+<div><span class="group-item"><strong>hypothesis</strong> /haɪˈpɒθəsɪs/ n. 假说</span> <span class="group-item"><strong>evidence</strong> /ˈevɪdəns/ n. 证据</span> <span class="group-item"><strong>data mining</strong> n. 数据挖掘</span> <span class="group-item"><strong>empirical</strong> /ɪmˈpɪrɪkl/ adj. 实证的</span> <span class="group-item"><strong>statistical</strong> /stəˈtɪstɪkl/ adj. 统计的</span> <span class="group-item"><strong>findings</strong> /ˈfaɪndɪŋz/ n. 发现</span> <span class="group-item"><strong>observation</strong> /ˌɒbzəˈveɪʃn/ n. 观察</span> <span class="group-item"><strong>conventional</strong> /kənˈvenʃənl/ adj. 传统的</span></div>
+<p style="font-size:13px;color:#5a4a3a;margin-top:6px;">hypothesis是"你猜的答案"，evidence是"证明你猜得对不对的东西"。conventional是"老派想法"，empirical是"用数据说话的新派想法"——Shiller说新派学者"fail to see the whole"，这个冲突本身就是IELTS最喜欢的观点对比题。</p>
+<div class="kid-box">✨ 小朋友可以用的简单词：guess → proof → find out。你先猜明天会不会下雨（hypothesis），然后看天气预报（evidence），再回忆上周这时候的天气（data mining）——你就在做研究工作了！</div>
+</div>
+</div>
+
+<!-- ===== 句·结构拆解 ===== -->
+<div class="page">
+<h2><span class="section-num">句</span>结构拆解</h2>
+<p class="cn" style="font-size:13px;">5个经典句式，拆骨架，学仿写。</p>
+
+<div class="card">
+<h4>句① · 条件句 + 直接引语作为叙事开关</h4>
+<p class="orig">"'I don't know, but if you gave me $50,000 I could find out,' replied Jim Lorie."</p>
+<hr style="margin:6px 0;">
+<p class="skeleton">骨架公式："[I don't know, but if you + V-ed + I could + V.]" replied + 人名</p>
+<p>叙事文经典引语开头法——用对话把整个故事"按了启动键"。I don't know先承认不知道，but if you gave me $50,000 I could find out用虚拟语气条件句抛出一个大胆提议。注意时态：if you gave（过去式）和 I could（过去式虚拟），表示"现在还没有发生、只是一种假设"。</p>
+<p class="imitate">"I have no idea how to fix this bug, but if you gave me two days I could figure it out," replied the engineer.</p>
+</div>
+
+<div class="card">
+<h4>句② · 比较动词 outperform + over the long run</h4>
+<p class="orig">"...the still-popular idea that shares outperform other investments over the long run."</p>
+<hr style="margin:6px 0;">
+<p class="skeleton">骨架公式：the idea that A outperforms B + 时间状语</p>
+<p>outperform = out（超过）+ perform（表现），直接接宾语，不需要more than。over the long run = "长期来看"。注意still-popular——still透露出"这个观点虽然流行但可能被挑战"。</p>
+<p class="imitate">The popular belief that remote workers outperform office workers over the long run has been challenged by recent studies.</p>
+</div>
+
+<div class="card">
+<h4>句③ · no sooner...than... 倒装结构</h4>
+<p class="orig">"...no sooner are such anomalies discovered and reported in journals than they typically disappear."</p>
+<hr style="margin:6px 0;">
+<p class="skeleton">骨架公式：no sooner + 助动词/be + 主语 + V-ed...than + 主语 + V</p>
+<p>no sooner...than... 意思是"刚一……就……"。否定词no sooner放句首时，助动词/be要提前到主语前面。正常语序：such anomalies are no sooner discovered...than they disappear。用no sooner...than比直接用as soon as更正式。</p>
+<p class="imitate">No sooner is a new social media platform launched than teenagers flock to it, only to abandon it months later.</p>
+</div>
+
+<div class="card">
+<h4>句④ · 虚拟语气 it would have been better to</h4>
+<p class="orig">"To have seen the 2008 global financial crisis coming, he argues, it would have been better to 'go back to old-fashioned readings of history, studying institutions and laws.'"</p>
+<hr style="margin:6px 0;">
+<p class="skeleton">骨架公式：To have + V-ed..., it would have been better to + V (原形)</p>
+<p>对过去的虚拟推测——"如果当时要预见2008年金融危机，更好的做法是……"。To have seen...coming是不定式完成式，表示"要在过去做某事"。it would have been better to...是对过去行动的"事后评价"。这里Shiller在反驳"数据至上"的新派方法论。</p>
+<p class="imitate">To have won the championship, it would have been better to focus on defence instead of constantly attacking.</p>
+</div>
+
+<div class="card">
+<h4>句⑤ · there was no stopping + 名词短语（"不可阻挡"结构）</h4>
+<p class="orig">"After Fisher and Lorie's 1964 report there was no stopping the love affair between financial economists and the data that studying these numbers produced."</p>
+<hr style="margin:6px 0;">
+<p class="skeleton">骨架公式：there was/were no + V-ing + 名词短语（比喻/抽象概念）</p>
+<p>There was no stopping... 字面是"没有能阻止……的东西"，即"……势不可挡"。love affair本意是"恋爱关系"，这里用作比喻——经济学家和数据的"热恋"。that studying these numbers produced 是修饰data的定语从句——"研究这些数字所产生的数据"。</p>
+<p class="imitate">After the first smartphone was released, there was no stopping the revolution in how people communicate and consume information.</p>
+</div>
+</div>
+
+<!-- ===== 题·慢慢做 ===== -->
+<div class="page">
+<h2><span class="section-num">题</span>慢慢做</h2>
+<p class="cn" style="font-size:13px;">Q14–26 · 共13题。</p>
+
+<p style="font-size:12.5px;color:#6a5a4a;padding:8px 12px;background:#f4f0ea;border-radius:6px;margin-bottom:10px;">
+<strong style="color:#3a3228;">题型说明：</strong>Q14–20 段落标题匹配 | Q21–23 人物观点匹配 | Q24–26 原文填空（ONE WORD ONLY）
+</p>
+
+<p style="font-size:12px;color:#7a6a5a;padding:6px 10px;background:#f4f0ea;border-radius:6px;margin-bottom:10px;">
+<strong>标题选项库（i–viii）：</strong><br>
+i &nbsp;Technological developments improve CRSP data<br>
+ii &nbsp;Initial findings of the CRSP project<br>
+iii &nbsp;A request and a far-reaching result<br>
+iv &nbsp;Difficulties in collecting CRSP data<br>
+v &nbsp;What the future holds<br>
+vi &nbsp;Too much data for people to have an overall understanding<br>
+vii &nbsp;Other university departments which depend on CRSP<br>
+viii &nbsp;CRSP data not always being a useful basis for investment
+</p>
+
+<div class="q-card">
+<span class="q-label">Q14</span> <strong>Paragraph A</strong>
+<div class="trace"><strong>原文对应：</strong>A段首句"It all began in 1958 with a phone call from Louis Engel..." → 一个电话问了一个问题 → 洛里回答"给我5万我就给你答案" → 资助成立CRSP</div>
+<p class="explain"><strong>答案：iii</strong> A段的核心叙事就是"一个电话（a request）+ 一个深远的成果（a far-reaching result——CRSP的成立和后来的巨大影响力）"。别被iii看起来平平无奇的标题骗了，它就是正确选项。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q15</span> <strong>Paragraph B</strong>
+<div class="trace"><strong>原文对应：</strong>B段首句"Getting the CRSP data together was a tough process" + "in the early days of computers" + "from paper to magnetic tape" + "a lot of time spent adjusting prices"</div>
+<p class="explain"><strong>答案：iv</strong> B段整段都在讲收集数据的困难。不要被"in the early days of computers"误导选i（technological developments），因为重点不是技术进步本身，而是"当时技术不发达导致的困难"。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q16</span> <strong>Paragraph C</strong>
+<div class="trace"><strong>原文对应：</strong>C段首句"the first study based on the CRSP data in 1964" + "annual compound return...between 6.8% and 9%" + "substantially higher than for alternative investment media"</div>
+<p class="explain"><strong>答案：ii</strong> C段是Fisher和Lorie基于CRSP数据的第一个研究成果——"initial findings"。他们发现股票回报率显著高于其他投资媒介。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q17</span> <strong>Paragraph D</strong>
+<div class="trace"><strong>原文对应：</strong>D段"no stopping the love affair" + "Scholes...kept up to date and made readily available" + "computing power became more affordable" + "expanded...replicated across the world"</div>
+<p class="explain"><strong>答案：i</strong> D段的核心是CRSP的技术发展——Scholes确保更新和触达、计算成本下降、数据库扩展到全球。"Technological developments improve CRSP data"涵盖这些内容。注意vi（too much data）对应的是F段而非D段。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q18</span> <strong>Paragraph E</strong>
+<div class="trace"><strong>原文对应：</strong>E段"Fama did concede...temporary short-term predictability" + "that stipulation resulted in vast number of papers" + "anomalies...no sooner discovered than they disappear"</div>
+<p class="explain"><strong>答案：viii</strong> E段的矛盾核心——Fama承认有短期可预测性（anomalies），但市场效率信奉者观察到这些anomalies一被发表就消失了。这意味着CRSP数据揭示的"投资机会"其实不可靠。"CRSP data not always being a useful basis for investment"正好点出这个局限。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q19</span> <strong>Paragraph F</strong>
+<div class="trace"><strong>原文对应：</strong>F段"the sheer volume...increasingly specialised" + "creating interference" + "Shiller...worries that economists...fail to see and understand the whole"</div>
+<p class="explain"><strong>答案：vi</strong> F段主题是"太多数据导致专家看不到全局"——Shiller的批评核心。sheer volume → too much data，fail to see and understand the whole → don't have an overall understanding。典型paraphrase题。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q20</span> <strong>Paragraph G</strong>
+<div class="trace"><strong>原文对应：</strong>G段"plans were unveiled to publish indicators on an expanding range of investments" + "more rigorous and cheaper" + "ensuring CRSP's continuing success"</div>
+<p class="explain"><strong>答案：v</strong> G段讲CRSP的未来计划——50周年研讨会上公布新指标，声称更严谨更便宜。"What the future holds"正是对未来的展望。</p>
+</div>
+
+<hr style="margin:14px 0;">
+<p style="font-size:12px;color:#7a6a5a;padding:6px 10px;background:#f4f0ea;border-radius:6px;margin-bottom:10px;">
+<strong>经济学家选项（A–D）：</strong><br>
+A &nbsp;Fisher and Lorie<br>
+B &nbsp;Myron Scholes<br>
+C &nbsp;Eugene Fama<br>
+D &nbsp;Robert Shiller
+</p>
+
+<div class="q-card">
+<span class="q-label">Q21</span> A traditional approach may have helped predict a financial downturn.
+<div class="trace"><strong>原文对应：</strong>F段末句：Shiller认为"To have seen the 2008 global financial crisis coming...it would have been better to go back to old-fashioned readings of history...talked to grandpa."</div>
+<p class="explain"><strong>答案：D</strong> "old-fashioned readings of history"就是traditional approach，"talked to grandpa"是比喻传统智慧。Shiller是唯一批评数据至上方法论、推崇传统分析的经济学家。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q22</span> Some people invest conservatively and as a result make less money.
+<div class="trace"><strong>原文对应：</strong>C段"Fisher and Lorie also observed that many people chose to invest in assets with lower returns because they were cautious by nature and were concerned about the risk of loss inherent in investing in the stock market."</div>
+<p class="explain"><strong>答案：A</strong> "invest conservatively" = "cautious by nature"；"make less money" = "invest in assets with lower returns"。这个观察来自Fisher和Lorie的1964年报告。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q23</span> It may be possible to forecast share prices but not over the long term.
+<div class="trace"><strong>原文对应：</strong>E段"Fama did concede that there was some evidence of temporary short-term predictability in share prices, however." 以及前文长期"no predictable movements"。</div>
+<p class="explain"><strong>答案：C</strong> "possible to forecast" = "short-term predictability"；"not over the long term" = 长期"no predictable movements"。Fama承认短期但不接受长期可预测。"Concede"（勉强承认）说明他不情愿。</p>
+</div>
+
+<hr style="margin:14px 0;">
+<p style="font-size:12px;color:#7a6a5a;padding:6px 10px;background:#f4f0ea;border-radius:6px;margin-bottom:10px;">
+<strong>Q24–26 填空题：</strong>从文中选 <strong>ONE WORD ONLY</strong> 完成摘要。
+</p>
+
+<div class="q-card">
+<span class="q-label">Q24</span> In 1958 a <span style="display:inline-block;min-width:60px;border-bottom:1px solid #8a7a6a;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> working for a financial management company telephoned Jim Lorie...
+<div class="trace"><strong>原文对应：</strong>A段"It all began in 1958 with a phone call from Louis Engel, a <strong>banker</strong> at Merrill Lynch, a US-based financial management company"</div>
+<p class="explain"><strong>答案：banker</strong> 题目问的是"职业/身份"，不是人名。注意one word only的要求。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q25</span> Compiling the CRSP data was difficult because <span style="display:inline-block;min-width:60px;border-bottom:1px solid #8a7a6a;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> were still being developed...
+<div class="trace"><strong>原文对应：</strong>B段"a tough process in what were then the early days of <strong>computers</strong>"</div>
+<p class="explain"><strong>答案：computers</strong> "early days of computers"暗示计算机还在早期。注意were → 复数。</p>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q26</span> ...information that had previously been on <span style="display:inline-block;min-width:60px;border-bottom:1px solid #8a7a6a;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> needed to be put onto magnetic tape.
+<div class="trace"><strong>原文对应：</strong>B段"transferred from <strong>paper</strong> in the exchange's archive to magnetic tape"</div>
+<p class="explain"><strong>答案：paper</strong> "had previously been on ___" = 从___转移。注意"magnetic tape"已经作为定位点出现在题干中。</p>
+</div>
+</div>
+
+<!-- ===== 词汇表 ===== -->
+<div class="page">
+<h2><span class="section-num">词汇表</span>文章高亮词汇</h2>
+<p class="cn" style="font-size:13px;">文中标注词汇总。</p>
+
+<table class="vocab-table">
+
+
+<tr><td class="vocab-group" colspan="3">💰 金融与投资</td></tr>
+<tr><td class="en">funding <span class="pos">n.</span></td><td class="cn">资金、资助</td></tr>
+<tr><td class="en">compound <span class="pos">adj.</span></td><td class="cn">复利的</td></tr>
+<tr><td class="en">outperform <span class="pos">v.</span></td><td class="cn">表现优于</td></tr>
+<tr><td class="en">inherent <span class="pos">adj.</span></td><td class="cn">固有的、内在的</td></tr>
+<tr><td class="en">equity <span class="pos">n.</span></td><td class="cn">股权、股票</td></tr>
+<tr><td class="en">premium <span class="pos">n.</span></td><td class="cn">溢价</td></tr>
+
+<tr><td class="vocab-group" colspan="3">🔬 研究与学术</td></tr>
+<tr><td class="en">empirical <span class="pos">adj.</span></td><td class="cn">实证的</td></tr>
+<tr><td class="en">foundation <span class="pos">n.</span></td><td class="cn">基础</td></tr>
+<tr><td class="en">published <span class="pos">v.</span></td><td class="cn">发表</td></tr>
+<tr><td class="en">hypothesis <span class="pos">n.</span></td><td class="cn">假说</td></tr>
+<tr><td class="en">reflected <span class="pos">v.</span></td><td class="cn">反映</td></tr>
+<tr><td class="en">predictable <span class="pos">adj.</span></td><td class="cn">可预测的</td></tr>
+<tr><td class="en">concede <span class="pos">v.</span></td><td class="cn">（勉强）承认</td></tr>
+<tr><td class="en">stipulation <span class="pos">n.</span></td><td class="cn">限定条件</td></tr>
+<tr><td class="en">anomalies <span class="pos">n.</span></td><td class="cn">异常现象</td></tr>
+<tr><td class="en">observe <span class="pos">v.</span></td><td class="cn">观察</td></tr>
+
+<tr><td class="vocab-group" colspan="3">📊 数据与技术</td></tr>
+<tr><td class="en">computers <span class="pos">n.</span></td><td class="cn">计算机</td></tr>
+<tr><td class="en">transferred <span class="pos">v.</span></td><td class="cn">转移</td></tr>
+<tr><td class="en">span <span class="pos">v.</span></td><td class="cn">跨越</td></tr>
+<tr><td class="en">resource <span class="pos">n.</span></td><td class="cn">资源</td></tr>
+<tr><td class="en">affordable <span class="pos">adj.</span></td><td class="cn">可负担的</td></tr>
+<tr><td class="en">expanded <span class="pos">v.</span></td><td class="cn">扩展</td></tr>
+<tr><td class="en">replicated <span class="pos">v.</span></td><td class="cn">复制</td></tr>
+<tr><td class="en">volume <span class="pos">n.</span></td><td class="cn">量、数量</td></tr>
+<tr><td class="en">unveiled <span class="pos">v.</span></td><td class="cn">公布</td></tr>
+<tr><td class="en">indicators <span class="pos">n.</span></td><td class="cn">指标</td></tr>
+
+<tr><td class="vocab-group" colspan="3">🧠 观点与批判</td></tr>
+<tr><td class="en">Nobel <span class="pos">adj.</span></td><td class="cn">诺贝尔的</td></tr>
+<tr><td class="en">specialised <span class="pos">adj.</span></td><td class="cn">专门化的</td></tr>
+<tr><td class="en">interference <span class="pos">n.</span></td><td class="cn">干扰</td></tr>
+<tr><td class="en">collapsed <span class="pos">v.</span></td><td class="cn">崩溃</td></tr>
+<tr><td class="en">sceptic <span class="pos">n.</span></td><td class="cn">怀疑者</td></tr>
+<tr><td class="en">scientific <span class="pos">adj.</span></td><td class="cn">科学的</td></tr>
+<tr><td class="en">vulnerabilities <span class="pos">n.</span></td><td class="cn">脆弱性</td></tr>
+<tr><td class="en">contention <span class="pos">n.</span></td><td class="cn">论点</td></tr>
+<tr><td class="en">rigorous <span class="pos">adj.</span></td><td class="cn">严谨的</td></tr>
+<tr><td class="en">ensure <span class="pos">v.</span></td><td class="cn">确保</td></tr>
+</table>
+</div>
+
+</body>
+</html>

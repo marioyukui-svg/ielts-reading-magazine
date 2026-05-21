@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Cards · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 20 期</div>
+  <div class="main-title">The Importance of Business Cards</div>
+  <div class="main-sub">名片的重要性</div>
+  <div class="badge">雅思阅读 · 难度 中低</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    中国人15世纪发明了拜帖，欧洲人17世纪把它变成了广告。<br>
+    一张小纸片上的设计，能让公司董事会上吵翻天。<br>
+    如今人人都说数字化，但见面时递出去的还是那张厚纸片。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 名片的仪式</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> The exchange of business cards is as close to a <span class="hl-en">universal</span> <span class="hl-en">ritual</span> as you can find in the business world.</div>
+    <div class="bilingual-cn">名片交换是商界最接近<span class="hl-cn">普世</span><span class="hl-cn">仪式</span>的行为之一。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The ritual may be universal, but the details <span class="hl-en">vary</span> across countries. Americans throw their cards casually across a table; the Japanese make the exchange a <span class="hl-en">formal</span> ceremony.</div>
+    <div class="bilingual-cn">仪式可能是普世的，但细节因国家而<span class="hl-cn">不同</span>。美国人随手把名片扔到桌上；日本人把交换名片做成一场<span class="hl-cn">正式</span>仪式。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">There are cards that are <span class="hl-en">discreet</span> and <span class="hl-en">understated</span>, others crammed full of details and titles. Some people hand out 24-carat gold cards, and kindergarten children have cards with job descriptions of their parents and grandparents.</div>
+    <div class="bilingual-cn">有名片<span class="hl-cn">低调</span><span class="hl-cn">含蓄</span>，其他则塞满了细节和头衔。有人发24K金名片，幼儿园孩子的名片上印着父母甚至祖父母的职业。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This practice has become so common in parts of New York that the use of such cards is now <span class="hl-en">prohibited</span> by some of these institutions.</div>
+    <div class="bilingual-cn">这种做法在纽约部分地区变得如此普遍，以至于一些机构现在<span class="hl-cn">禁止</span>使用此类名片。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 名片的历史</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> The Chinese <span class="hl-en">invented</span> calling cards in the 15th century to give people notice that they intended to pay them a visit, but these were for social purposes only.</div>
+    <div class="bilingual-cn">中国人在15世纪<span class="hl-cn">发明</span>了拜帖，用于通知别人自己打算登门拜访，但仅用于社交目的。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Then in the 17th century, European businesspeople invented a new type of card to act as <span class="hl-en">miniature</span> <span class="hl-en">advertisements</span>, signalling the <span class="hl-en">advent</span> of the business card.</div>
+    <div class="bilingual-cn">然后在17世纪，欧洲商人发明了一种新型卡片作为<span class="hl-cn">微型</span><span class="hl-cn">广告</span>，标志着名片（business card）的<span class="hl-cn">到来</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">According to one experienced company director, very few things can <span class="hl-en">provoke</span> more <span class="hl-en">heated</span> discussion at a board meeting than the <span class="hl-en">composition</span> of the company's business cards.</div>
+    <div class="bilingual-cn">据一位经验丰富的公司董事说，很少有事情能比公司名片的<span class="hl-cn">构成</span>在董事会上<span class="hl-cn">引发</span>更<span class="hl-cn">激烈</span>的讨论。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 奇特的创意名片</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Lots of companies try to promote themselves by altering the form of the card. Employees at one famous toy company give out little plastic figures with contact details stamped on them.</div>
+    <div class="bilingual-cn">许多公司尝试通过改变名片形式来推广自己。一家著名玩具公司的员工会发放印有联系方式的塑料小人。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">For many business commentators, such <span class="hl-en">gimmicky</span> business cards prove that the use of a <span class="hl-en">physical</span> business card is nearly at an end.</div>
+    <div class="bilingual-cn">对许多商业评论家来说，这种<span class="hl-cn">花哨</span>的名片证明了<span class="hl-cn">实体</span>名片的使用已接近尾声。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">After all, why bother exchanging bits of thick paper at all when you can simply swap <span class="hl-en">electronic</span> <span class="hl-en">versions</span> by smartphone?</div>
+    <div class="bilingual-cn">毕竟，当你只需用手机就能交换<span class="hl-cn">电子</span><span class="hl-cn">版本</span>时，为什么还要费心交换厚纸片呢？</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 名片不会消失</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> One can just as well argue the opposite: that business cards are here to stay, and it is more important than ever that your card is <span class="hl-en">unique</span>.</div>
+    <div class="bilingual-cn">同样可以论证相反的观点：名片会一直存在，你的卡片<span class="hl-cn">独特</span>比以往任何时候都更重要。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Attempts to <span class="hl-en">reinvent</span> business cards for the digital age have not been successful. Even at the latest technology conferences, people still use paper cards rather than a digital <span class="hl-en">alternative</span>.</div>
+    <div class="bilingual-cn">为数字时代<span class="hl-cn">重塑</span>名片的尝试并未成功。即使在最新的科技会议上，人们仍然使用纸质名片而非数字<span class="hl-cn">替代品</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 信任是生意的核心</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> To understand business cards, it is necessary to understand how business works. That business cards are <span class="hl-en">thriving</span> in a digital age is a forceful <span class="hl-en">reminder</span> that there is much about business that is <span class="hl-en">timeless</span>.</div>
+    <div class="bilingual-cn">要理解名片，必须理解商业是如何运作的。名片在数字时代<span class="hl-cn">蓬勃发展</span>是一个有力的<span class="hl-cn">提醒</span>：商业中有许多东西是<span class="hl-cn">永恒</span>的。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">According to Kate Jones, there is one <span class="hl-en">eternal</span> and inescapable issue. Her study found that <span class="hl-en">trust</span> was the key element for running a successful business.</div>
+    <div class="bilingual-cn">据凯特·琼斯说，有一个<span class="hl-cn">永恒</span>且无法回避的问题。她的研究发现<span class="hl-cn">信任</span>是经营成功企业的关键因素。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It is <span class="hl-en">vital</span> to be able to look someone in the eye and decide what sort of person they are. While <span class="hl-en">computers</span> can deal with administrative tasks, it is still human beings that have to focus on the emotional.</div>
+    <div class="bilingual-cn">能够直视某人并判断他们是什么样的人至关<span class="hl-cn">重要</span>。虽然<span class="hl-cn">电脑</span>可以处理行政任务，但仍需人类来关注情感层面。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 全球化的挑战</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> The <span class="hl-en">rapid</span> advance of globalisation means this relationship-building process is becoming ever more <span class="hl-en">demanding</span>. Managers have to put more effort in when dealing with international <span class="hl-en">counterparts</span>, especially when there is not a common <span class="hl-en">language</span>.</div>
+    <div class="bilingual-cn">全球化的<span class="hl-cn">快速</span>推进意味着这个建立关系的过程变得越来越<span class="hl-cn">苛刻</span>。管理者在与国际<span class="hl-cn">同行</span>打交道时必须投入更多精力，尤其是当没有共同的<span class="hl-cn">语言</span>时。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A recent UK survey showed that chief executives now <span class="hl-en">routinely</span> spend three out of every four weeks on international <span class="hl-en">travel</span>.</div>
+    <div class="bilingual-cn">英国一项最新调查显示，首席执行官现在<span class="hl-cn">例行</span>地将每四周中的三周花在国际<span class="hl-cn">旅行</span>上。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Looking through piles of different cards can <span class="hl-en">enhance</span> your <span class="hl-en">memory</span> in ways that simply looking through <span class="hl-en">uniform</span> electronic lists would never do.</div>
+    <div class="bilingual-cn">翻阅一堆不同的名片可以<span class="hl-cn">增强</span><span class="hl-cn">记忆</span>，这是查看千篇一律的电子列表所做不到的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 名片的社交功能</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Janet McIntyre is a leading <span class="hl-en">expert</span> on business cards. She maintains that as companies become more <span class="hl-en">complex</span>, cards are essential in determining the exact <span class="hl-en">status</span> of every contact you meet in multinational corporations.</div>
+    <div class="bilingual-cn">麦金太尔是名片领域的顶尖<span class="hl-cn">专家</span>。她认为随着公司变得越来越<span class="hl-cn">复杂</span>，名片对于确定你在跨国公司遇到的每个人的确切<span class="hl-cn">地位</span>至关重要。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Exchanging business cards can be an effective way of <span class="hl-en">initiating</span> a <span class="hl-en">conversation</span>, because it gives people a ritual to follow when they first meet a new business contact.</div>
+    <div class="bilingual-cn">交换名片是<span class="hl-cn">开启</span><span class="hl-cn">对话</span>的有效方式，因为它为初次见面的商务人士提供了可遵循的仪式。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 传统与创新的平衡</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> The business world is <span class="hl-en">obsessed</span> with the idea of creating new things that will change the way we do everything, and this does lead to <span class="hl-en">progress</span>.</div>
+    <div class="bilingual-cn">商界<span class="hl-cn">痴迷</span>于创造改变一切的新事物，这确实带来了<span class="hl-cn">进步</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">But there are lots of things that do not need to be changed and, in Janet's view, <span class="hl-en">tradition</span> also has an equally <span class="hl-en">valuable</span> role to play. Therefore the practice of exchanging business cards is likely to continue.</div>
+    <div class="bilingual-cn">但有很多东西不需要改变，在珍妮特看来，<span class="hl-cn">传统</span>同样有其<span class="hl-cn">宝贵</span>的作用。因此名片交换的做法很可能会继续存在。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">ritual <span class="ipa">/ˈrɪtʃuəl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 仪式</p>
+  <div class="word-use">
+    "The exchange of business cards is as close to a universal <strong>ritual</strong> as you can find in the business world."<br>
+    <span class="cn">名片交换是商界最接近普世仪式的行为之一。</span>
+  </div>
+  <p>ritual 原指宗教仪式，引申为"每次都会做的固定流程"。文章说名片交换是 universal ritual——不管什么国家什么人，做生意几乎都这么做。日本人把它做成 formal ceremony（正式仪式），说明 ritual 的程度更高。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a special way of doing something regularly → "Brushing my teeth before bed is a nightly ritual."</p>
+  </div>
+  <div class="gen-quote">你有什么 ritual？比如每天睡前一定要做的事？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">discreet <span class="ipa">/dɪˈskriːt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 低调的、谨慎的</p>
+  <div class="word-use">
+    "There are cards that are <strong>discreet</strong> and understated, others crammed full of details."<br>
+    <span class="cn">有名片低调含蓄，其他则塞满了细节。</span>
+  </div>
+  <p>discreet = 不张扬、不过分引人注意。文中 discreet and understated（低调含蓄）与 crammed full of details（塞满细节）形成鲜明对比。注意和 discrete（离散的/分开的）拼写非常像但意思完全不同。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not showing off → "He gave a discreet nod instead of a big wave."</p>
+  </div>
+  <div class="gen-quote">你觉得 discreet 好还是 high-profile 好？什么场合该低调？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">trust <span class="ipa">/trʌst/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词/动词 · 信任</p>
+  <div class="word-use">
+    "Kate Jones's study found that <strong>trust</strong> was the key element for running a successful business."<br>
+    <span class="cn">琼斯的研究发现信任是经营成功企业的关键要素。</span>
+  </div>
+  <p>只有5个字母，看起来很简单，但 trust 是这篇文章的核心论点。科技可以处理行政事务，但建立信任仍然要靠人与人面对面。"It is vital to be able to look someone in the eye and decide what sort of person they are."——名片交换就是建立信任的第一步。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">believing someone is honest → "Trust is important between friends."</p>
+  </div>
+  <div class="gen-quote">你觉得 trust 需要多久才能建立？一分钟？一个月？还是一年？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">status <span class="ipa">/ˈsteɪtəs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 地位、身份</p>
+  <div class="word-use">
+    "Cards are essential in determining the exact <strong>status</strong> of every contact you meet in multinational corporations."<br>
+    <span class="cn">名片对于确定你在跨国公司遇到的每个人的确切地位至关重要。</span>
+  </div>
+  <p>status 有两个常用意思：①社会地位/身份（文中用法），②状态/状况（如：progress status）。在跨国公司里，头衔和职务决定了一个人的 status——你的对话对象是副总裁还是部门经理？名片上一目了然。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">position or rank → "What is your status in the school team?"</p>
+  </div>
+  <div class="gen-quote">在学校里，你觉得什么影响了一个人的 status？成绩？运动？还是人缘？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">tradition <span class="ipa">/trəˈdɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 传统</p>
+  <div class="word-use">
+    "In Janet McIntyre's view, <strong>tradition</strong> also has an equally valuable role to play. Therefore the practice of exchanging business cards is likely to continue."<br>
+    <span class="cn">在麦金太尔看来，传统同样有其宝贵的作用。因此名片交换的做法很可能会继续存在。</span>
+  </div>
+  <p>文章的结尾落点在 tradition vs innovation 的平衡上。商界痴迷于创新，但传统同样有价值。名片就是一个例子——它几百年没变，但至今没有数字替代品能取代它。形容词 traditional（传统的）。反义词 innovation（创新）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">something people have done for a long time → "It's a tradition in our family to have dumplings on New Year's Eve."</p>
+  </div>
+  <div class="gen-quote">你家有什么 tradition？过年吃饺子？中秋吃月饼？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">名片的形式与风格</div>
+
+  <p>文章从名片的外观差异切入——低调 vs 张扬、传统 vs 创意：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">discreet</strong> — 低调的：不惹眼的设计</p>
+    <p><strong style="color:#5a7a4a;">understated</strong> — 含蓄的：不夸张的风格</p>
+    <p><strong style="color:#5a7a4a;">gimmicky</strong> — 花哨的：用夸张手段吸引注意</p>
+    <p><strong style="color:#5a7a4a;">unique</strong> — 独特的：与众不同的设计</p>
+    <p><strong style="color:#5a7a4a;">physical</strong> — 实体的：纸质名片 vs 电子版</p>
+    <p><strong style="color:#5a7a4a;">electronic</strong> — 电子的：数字版本</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">quiet / not loud / try-too-hard / one-of-a-kind / real paper / on your phone</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">商业的本质词汇</div>
+
+  <p>文章后半部分讨论的是"商业到底需要什么"：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">trust</strong> — 信任：商业成功的核心</p>
+    <p><strong style="color:#5a7a4a;">ritual</strong> — 仪式：建立信任的固定流程</p>
+    <p><strong style="color:#5a7a4a;">status</strong> — 地位：知道对方是谁</p>
+    <p><strong style="color:#5a7a4a;">timeless</strong> — 永恒的：不随时间改变的东西</p>
+    <p><strong style="color:#5a7a4a;">tradition</strong> — 传统：经过时间检验的做法</p>
+    <p><strong style="color:#5a7a4a;">progress</strong> — 进步：创新带来的改变</p>
+  </div>
+
+  <p>注意文章的平衡结构：innovation 带来 progress，但 tradition 同样 valuable——最终结论是两者都需要。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">believing in someone / the way we do it / someone's level / never gets old / old ways / moving forward</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · as close to a... as you can find</h4>
+    <p><strong>原文：</strong>"The exchange of business cards is as close to a universal ritual as you can find in the business world."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A is as close to + 名词 + as you can find + 范围</p>
+    <p>"as close to... as you can find" = 你能找到的最接近……的东西。这个句式不直接说"就是"，而是说"最接近的"——表达了一种含蓄的肯定。类似：as close to a guarantee as you can get（最接近保证的东西）。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "This café is as close to a perfect study spot as you can find in the city."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · very few things can provoke more heated discussion than...</h4>
+    <p><strong>原文：</strong>"very few things can provoke more heated discussion at a board meeting than the composition of the company's business cards."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Very few things can provoke more + 形容词 + 名词 + than + 意外的事物</p>
+    <p>最高级的另一种表达方式——"没什么比……更能引发……"。比直接说 "The composition provokes the most heated discussion" 更生动。这里故意使用了一个看似琐碎的事物（名片设计）来制造反差效果：公司董事会居然为一张小纸片吵翻天。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Very few things can provoke more disagreement among friends than where to eat dinner."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · why bother... when you can simply...?</h4>
+    <p><strong>原文：</strong>"After all, why bother exchanging bits of thick paper at all when you can simply swap electronic versions by smartphone?"</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Why bother + doing A + when you can simply + do B?</p>
+    <p>一个反问句，表达了"在B如此简单的情况下，做A简直是自找麻烦"的意思。"why bother" 带有不耐烦的语气。文中用这个问句引入"数字替代"的观点，然后下一段再推翻它——标准的"先立靶子再打靶"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Why bother cooking a complicated meal when you can simply order delivery in minutes?"</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · It is in these situations that... are doubly useful</h4>
+    <p><strong>原文：</strong>"It is in these situations that business cards are doubly useful, as they are a quick way of establishing connections."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is in + 场景 + that + 事物 + are + 程度副词 + 形容词</p>
+    <p>强调句式 It is... that... 把焦点放在"场景"上——正是在这些情况下。doubly（加倍地）= 比平时更有用。后面的 as 从句解释了为什么：快速建立连接。整个句子结构：强调场景 + 结论 + 原因。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is in moments of crisis that true leadership is doubly important."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · The business world is obsessed with... and this does lead to... But...</h4>
+    <p><strong>原文：</strong>"The business world is obsessed with the idea of creating and inventing new things that will change the way we do everything, and this does lead to progress. But there are lots of things that do not need to be changed."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A is obsessed with B + and this does lead to C + But + D（转折）</p>
+    <p>先承认创新确实带来进步（this does lead to progress——does 强调肯定），再用 But 转折——但并非所有东西都需要改变。"does lead to" 比 "leads to" 语气更强，表达了"我承认"的态度。这种"先让步再转折"的论证方式在雅思写作 Task 2 中非常实用。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The education system is obsessed with standardised testing, and this does lead to measurable results. But there are aspects of learning that cannot be measured by tests."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–5 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Children's business cards have been banned in some kindergartens.
+    <div class="trace"><strong>原文对应：</strong>①段："this practice has become so common... that the use of such cards is now <strong>prohibited</strong> by some of these institutions"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>banned = prohibited。some kindergartens = some of these institutions。文章先说幼儿园孩子有名片，接着说在纽约部分地区这种做法太普遍了，以至于"some of these institutions"（这些机构——指代前文的 kindergartens）禁止使用。所以 TRUE。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> It was the Chinese who first began the practice of using business cards.
+    <div class="trace"><strong>原文对应：</strong>②段：中国人在15世纪发明了"calling cards"（拜帖），用于社交；17世纪欧洲人发明了"business cards"（名片）。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>Chinese first began business cards × 。中国人发明的是 calling cards（拜帖/社交名帖），而 business cards（商业名片）是17世纪欧洲人发明的。题干说的"business cards"与文中中国人发明的 calling cards 不是同一种东西。<br>
+    <strong>陷阱提示：</strong>雅思中常考这种"近义词≠同义词"的细微区别。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Designing business cards can be a controversial process for some companies.
+    <div class="trace"><strong>原文对应：</strong>②段："very few things can provoke more <strong>heated discussion</strong> at a board meeting than the composition of business cards"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>controversial = heated discussion。在董事会上引发激烈讨论 = 有争议性的。注意"composition"在这里不是"作文"，而是"构成/设计"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> A famous toy company has boosted its sales by using one type of unusual business card.
+    <div class="trace"><strong>原文对应：</strong>③段只说一家玩具公司发塑料小人名片，未提是否提高了销售。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章确实说这家公司用塑料小人做名片，但完全没有提到这种名片是否促进了销售（boosted sales）。不能因为公司用了一个创意做法就推断它增加了销售额。<br>
+    <strong>陷阱提示：</strong>"give out"（发放）≠ "boost sales"（提高销售额）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Some business commentators predict a decline in the use of paper business cards.
+    <div class="trace"><strong>原文对应：</strong>③段："such gimmicky business cards prove that the use of a <strong>physical</strong> business card is nearly at an end"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>predict a decline = prove that... is nearly at an end。商业评论家认为花哨名片=实体名片快终结了。但注意下一段马上给出相反观点——这是文章的"先立靶子再打靶"手法。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 6–13 · 笔记填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> The most important aspect of business is having ______ in others.
+    <div class="trace"><strong>原文对应：</strong>⑤段："<strong>trust</strong> was the key element for running a successful business"<br>
+    <strong>答案：trust</strong></div>
+    <div class="explain"><strong>讲解：</strong>most important aspect = key element。having trust in others = trust was the key element。琼斯的研究指出信任是商业成功的核心。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> ______ do not have the ability to establish the good relationships essential to business.
+    <div class="trace"><strong>原文对应：</strong>⑤段："while <strong>computers</strong> can deal with administrative tasks, it is still human beings that have to focus on the emotional"<br>
+    <strong>答案：computers</strong></div>
+    <div class="explain"><strong>讲解：</strong>do not have the ability = cannot。establish good relationships = focus on the emotional。电脑能做行政工作，但建立情感连接还得靠人。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Managers must work harder when they don't share the same ______ with their contacts.
+    <div class="trace"><strong>原文对应：</strong>⑥段："when there is not a common <strong>language</strong>"<br>
+    <strong>答案：language</strong></div>
+    <div class="explain"><strong>讲解：</strong>don't share the same = there is not a common。语言不通是全球化时代管理者面临的挑战。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> A UK survey indicates that ______ takes up the largest part of business leaders' time.
+    <div class="trace"><strong>原文对应：</strong>⑥段："routinely spend three out of every four weeks on international <strong>travel</strong>"<br>
+    <strong>答案：travel</strong></div>
+    <div class="explain"><strong>讲解：</strong>takes up the largest part = three out of every four weeks。CEO们四分之三的时间都在国际旅行上。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> A business person's ______ of a meeting can be improved by looking at business cards.
+    <div class="trace"><strong>原文对应：</strong>⑥段："Looking through piles of different cards can enhance your <strong>memory</strong>"<br>
+    <strong>答案：memory</strong></div>
+    <div class="explain"><strong>讲解：</strong>be improved = can enhance。of a meeting = 通过翻阅名片能增强对会面的记忆，而看统一的电子列表做不到。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Business cards clearly show the ______ of each person in a large company.
+    <div class="trace"><strong>原文对应：</strong>⑦段："cards are essential in determining the exact <strong>status</strong> of every contact"<br>
+    <strong>答案：status</strong></div>
+    <div class="explain"><strong>讲解：</strong>clearly show = essential in determining。跨国公司的头衔体系复杂，名片能快速告诉你对方的身份地位。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> The ritual of swapping business cards is a good way of starting a ______.
+    <div class="trace"><strong>原文对应：</strong>⑦段："exchanging business cards can be an effective way of initiating a <strong>conversation</strong>"<br>
+    <strong>答案：conversation</strong></div>
+    <div class="explain"><strong>讲解：</strong>good way = effective way。starting = initiating。名片交换为初次见面提供了可遵循的仪式，帮助开启对话。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Janet feels that in the business world, ______ is just as important as innovation.
+    <div class="trace"><strong>原文对应：</strong>⑧段："<strong>tradition</strong> also has an equally valuable role to play"<br>
+    <strong>答案：tradition</strong></div>
+    <div class="explain"><strong>讲解：</strong>just as important as = equally valuable。innovation（创新）很重要，但 tradition（传统）同样有价值。注意题干中的"just as... as..."结构。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">名片的仪式与文化</div>
+  <table class="vocab-table">
+    <tr><td class="en">universal <span class="ipa">/ˌjuːnɪˈvɜːsl/</span> <span class="pos">adj.</span></td><td class="cn">普世的</td></tr>
+    <tr><td class="en">ritual <span class="ipa">/ˈrɪtʃuəl/</span> <span class="pos">n.</span></td><td class="cn">仪式</td></tr>
+    <tr><td class="en">vary <span class="ipa">/ˈveəri/</span> <span class="pos">v.</span></td><td class="cn">不同、变化</td></tr>
+    <tr><td class="en">formal <span class="ipa">/ˈfɔːml/</span> <span class="pos">adj.</span></td><td class="cn">正式的</td></tr>
+    <tr><td class="en">discreet <span class="ipa">/dɪˈskriːt/</span> <span class="pos">adj.</span></td><td class="cn">低调的</td></tr>
+    <tr><td class="en">understated <span class="ipa">/ˌʌndəˈsteɪtɪd/</span> <span class="pos">adj.</span></td><td class="cn">含蓄的</td></tr>
+    <tr><td class="en">prohibited <span class="ipa">/prəˈhɪbɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">禁止</td></tr>
+  </table>
+
+  <div class="vocab-group">历史与设计</div>
+  <table class="vocab-table">
+    <tr><td class="en">invented <span class="ipa">/ɪnˈventɪd/</span> <span class="pos">v.</span></td><td class="cn">发明</td></tr>
+    <tr><td class="en">miniature <span class="ipa">/ˈmɪnətʃə(r)/</span> <span class="pos">adj.</span></td><td class="cn">微型的</td></tr>
+    <tr><td class="en">advertisements <span class="ipa">/ədˈvɜːtɪsmənts/</span> <span class="pos">n.</span></td><td class="cn">广告</td></tr>
+    <tr><td class="en">advent <span class="ipa">/ˈædvent/</span> <span class="pos">n.</span></td><td class="cn">到来</td></tr>
+    <tr><td class="en">provoked <span class="ipa">/prəˈvəʊkt/</span> <span class="pos">v.</span></td><td class="cn">引发</td></tr>
+    <tr><td class="en">heated <span class="ipa">/ˈhiːtɪd/</span> <span class="pos">adj.</span></td><td class="cn">激烈的</td></tr>
+    <tr><td class="en">composition <span class="ipa">/ˌkɒmpəˈzɪʃn/</span> <span class="pos">n.</span></td><td class="cn">构成、设计</td></tr>
+    <tr><td class="en">gimmicky <span class="ipa">/ˈɡɪmɪki/</span> <span class="pos">adj.</span></td><td class="cn">花哨的</td></tr>
+    <tr><td class="en">unique <span class="ipa">/juˈniːk/</span> <span class="pos">adj.</span></td><td class="cn">独特的</td></tr>
+    <tr><td class="en">reinvent <span class="ipa">/ˌriːɪnˈvent/</span> <span class="pos">v.</span></td><td class="cn">重塑</td></tr>
+  </table>
+
+  <div class="vocab-group">数字 vs 实体</div>
+  <table class="vocab-table">
+    <tr><td class="en">physical <span class="ipa">/ˈfɪzɪkl/</span> <span class="pos">adj.</span></td><td class="cn">实体的</td></tr>
+    <tr><td class="en">electronic <span class="ipa">/ɪˌlekˈtrɒnɪk/</span> <span class="pos">adj.</span></td><td class="cn">电子的</td></tr>
+    <tr><td class="en">versions <span class="ipa">/ˈvɜːʃnz/</span> <span class="pos">n.</span></td><td class="cn">版本</td></tr>
+    <tr><td class="en">alternative <span class="ipa">/ɔːlˈtɜːnətɪv/</span> <span class="pos">n.</span></td><td class="cn">替代品</td></tr>
+  </table>
+
+  <div class="vocab-group">商业本质</div>
+  <table class="vocab-table">
+    <tr><td class="en">thriving <span class="ipa">/ˈθraɪvɪŋ/</span> <span class="pos">v.</span></td><td class="cn">蓬勃发展</td></tr>
+    <tr><td class="en">reminder <span class="ipa">/rɪˈmaɪndə(r)/</span> <span class="pos">n.</span></td><td class="cn">提醒</td></tr>
+    <tr><td class="en">timeless <span class="ipa">/ˈtaɪmləs/</span> <span class="pos">adj.</span></td><td class="cn">永恒的</td></tr>
+    <tr><td class="en">eternal <span class="ipa">/ɪˈtɜːnl/</span> <span class="pos">adj.</span></td><td class="cn">永恒的</td></tr>
+    <tr><td class="en">trust <span class="ipa">/trʌst/</span> <span class="pos">n.</span></td><td class="cn">信任</td></tr>
+    <tr><td class="en">vital <span class="ipa">/ˈvaɪtl/</span> <span class="pos">adj.</span></td><td class="cn">至关重要的</td></tr>
+    <tr><td class="en">computers <span class="ipa">/kəmˈpjuːtəz/</span> <span class="pos">n.</span></td><td class="cn">电脑</td></tr>
+  </table>
+
+  <div class="vocab-group">全球化与社交</div>
+  <table class="vocab-table">
+    <tr><td class="en">rapid <span class="ipa">/ˈræpɪd/</span> <span class="pos">adj.</span></td><td class="cn">快速的</td></tr>
+    <tr><td class="en">demanding <span class="ipa">/dɪˈmɑːndɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">要求高的</td></tr>
+    <tr><td class="en">counterparts <span class="ipa">/ˈkaʊntəpɑːts/</span> <span class="pos">n.</span></td><td class="cn">同行、对应的人</td></tr>
+    <tr><td class="en">language <span class="ipa">/ˈlæŋɡwɪdʒ/</span> <span class="pos">n.</span></td><td class="cn">语言</td></tr>
+    <tr><td class="en">routinely <span class="ipa">/ruːˈtiːnli/</span> <span class="pos">adv.</span></td><td class="cn">例行地</td></tr>
+    <tr><td class="en">travel <span class="ipa">/ˈtrævl/</span> <span class="pos">n.</span></td><td class="cn">旅行</td></tr>
+    <tr><td class="en">enhance <span class="ipa">/ɪnˈhɑːns/</span> <span class="pos">v.</span></td><td class="cn">增强</td></tr>
+    <tr><td class="en">memory <span class="ipa">/ˈmeməri/</span> <span class="pos">n.</span></td><td class="cn">记忆</td></tr>
+    <tr><td class="en">uniform <span class="ipa">/ˈjuːnɪfɔːm/</span> <span class="pos">adj.</span></td><td class="cn">统一的、千篇一律的</td></tr>
+  </table>
+
+  <div class="vocab-group">专家观点</div>
+  <table class="vocab-table">
+    <tr><td class="en">expert <span class="ipa">/ˈekspɜːt/</span> <span class="pos">n.</span></td><td class="cn">专家</td></tr>
+    <tr><td class="en">complex <span class="ipa">/ˈkɒmpleks/</span> <span class="pos">adj.</span></td><td class="cn">复杂的</td></tr>
+    <tr><td class="en">status <span class="ipa">/ˈsteɪtəs/</span> <span class="pos">n.</span></td><td class="cn">地位</td></tr>
+    <tr><td class="en">initiating <span class="ipa">/ɪˈnɪʃieɪtɪŋ/</span> <span class="pos">v.</span></td><td class="cn">开启</td></tr>
+    <tr><td class="en">conversation <span class="ipa">/ˌkɒnvəˈseɪʃn/</span> <span class="pos">n.</span></td><td class="cn">对话</td></tr>
+    <tr><td class="en">obsessed <span class="ipa">/əbˈsest/</span> <span class="pos">adj.</span></td><td class="cn">痴迷的</td></tr>
+    <tr><td class="en">progress <span class="ipa">/ˈprəʊɡres/</span> <span class="pos">n.</span></td><td class="cn">进步</td></tr>
+    <tr><td class="en">tradition <span class="ipa">/trəˈdɪʃn/</span> <span class="pos">n.</span></td><td class="cn">传统</td></tr>
+    <tr><td class="en">valuable <span class="ipa">/ˈvæljuəbl/</span> <span class="pos">adj.</span></td><td class="cn">宝贵的</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

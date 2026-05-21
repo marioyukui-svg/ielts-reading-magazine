@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambergris · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .asterism { text-align: center; color: #c0b8a8; font-size: 14px; margin: 20px 0; letter-spacing: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .card .label { font-size: 10px; color: #8a9a7a; letter-spacing: 2px; display: inline-block; margin-right: 6px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 4 期</div>
+  <div class="main-title">Ambergris</div>
+  <div class="main-sub">龙涎香</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    鲸鱼呕吐出来的东西，<br>
+    被做成世界上最贵的香水。<br>
+    从不可说的源头，到了不可是说的价格。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2><span class="section-num">读原文</span>英汉对照 · 逐句对标</h2>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第①段 龙涎香的古代用途</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> In the ancient world, the waxy grey substance we now refer to as ambergris was highly <span class="hl-en">prized</span> for its medicinal properties, and was widely used as a spice, which was believed to be an <span class="hl-en">aphrodisiac</span> when added to food or wine.</div>
+    <div class="bilingual-cn">在古代，我们如今称为龙涎香的那种蜡质灰色物质，因其药用价值而备受<span class="hl-cn">珍视</span>，还被广泛用作香料，加入食物或酒中被认为是一种<span class="hl-cn">催情剂</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Ambergris itself is pleasantly <span class="hl-en">aromatic</span>, especially when warmed, and it was also highly valued as a <span class="hl-en">fixing agent</span> in the making of perfume, since it enabled a scent to retain its fragrance for much longer than might otherwise have been possible.</div>
+    <div class="bilingual-cn">龙涎香本身带有怡人的<span class="hl-cn">芳香</span>，尤其在加热后，而且作为香水制作中的<span class="hl-cn">固定剂</span>也备受珍视，因为它能让香味比原本可能持续的时间长得多。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Most ambergris was found in the form of lumps floating on the surface of the sea, or washed up on the shores of tropical and temperate oceans. At one time, ambergris was worth its weight in gold, but there was much <span class="hl-en">confusion</span> about its origins.</div>
+    <div class="bilingual-cn">大多数龙涎香是以团块状在海上漂浮、或被冲上热带和温带海洋的海岸发现的。龙涎香一度价值等同黄金，但关于它的来源存在很多<span class="hl-cn">困惑</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第②段 龙涎香与琥珀的混淆</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> Ambergris was known to the Arabs as "ambar" and was originally called amber in the West in the Middle Ages. This eventually led to further confusion in the popular mind between ambergris and true amber, the mineral known to mineralogists as <span class="hl-en">succinite</span>, which is actually <span class="hl-en">fossilised</span> tree resin, and generally yellow in colour.</div>
+    <div class="bilingual-cn">阿拉伯人称之为"ambar"，中世纪在西方最初被称为琥珀。这最终导致大众对龙涎香和真琥珀（矿物学家称之为<span class="hl-cn">琥珀石</span>、其实是<span class="hl-cn">化石</span>树树脂、通常呈黄色）之间的进一步混淆。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Both substances were <span class="hl-en">rare</span> and <span class="hl-en">costly</span>, and both were associated with the sea, largely because for Europeans the most common source of amber was the shores of the Baltic.</div>
+    <div class="bilingual-cn">两者都<span class="hl-cn">稀有</span>且<span class="hl-cn">昂贵</span>，都与海洋有关，主要是因为对欧洲人来说琥珀最常见的来源是波罗的海沿岸。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In Chapter 92 of <em>Moby Dick</em>, the American writer Herman Melville <span class="hl-en">pours scorn on</span> those who believed the two substances to be the same: "Though the word ambergris is but the French compound for grey amber, yet the two substances are quite distinct."</div>
+    <div class="bilingual-cn">在《白鲸》第92章中，美国作家赫尔曼·梅尔维尔对那些认为两者同物的人<span class="hl-cn">嗤之以鼻</span>："虽然 ambergris 不过是法语'灰色琥珀'的复合词，但两者截然不同。"</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第③段 科学发现来源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> <em>Moby Dick</em> was published in 1851, by which time the mystery of the origins of ambergris had been resolved by the scientific community. In 1783, the botanist Joseph Banks presented a paper to the Royal Society of London by Dr Franz Xavier Schwediawer in which it was <span class="hl-en">conclusively proved</span> that ambergris came from sperm whales.</div>
+    <div class="bilingual-cn">《白鲸》出版于1851年，此时龙涎香来源之谜已被科学界<span class="hl-cn">彻底解开</span>。1783年，植物学家约瑟夫·班克斯向伦敦皇家学会提交了一篇论文，其中<span class="hl-cn">决定性地证明</span>龙涎香来自抹香鲸。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In this, he was confirming an observation made in the 13th century by the great Venetian traveller Marco Polo who, while on the island of Socotra in the Indian Ocean, had <span class="hl-en">witnessed</span> a sperm whale vomiting up ambergris.</div>
+    <div class="bilingual-cn">在此他确认了13世纪威尼斯伟大旅行家马可·波罗的观察——马可·波罗在印度洋的索科特拉岛曾<span class="hl-cn">亲眼目睹</span>抹香鲸呕吐出龙涎香。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">But whereas Marco Polo imagined that the whale had swallowed the lump in the depths of the sea, Schwediawer showed that the origin of the material was inside the whale itself.</div>
+    <div class="bilingual-cn">但马可·波罗以为鲸鱼是在深海吞下了这块东西，而 Schwediawer 证明了龙涎香的来源在鲸鱼体内。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第④段 抹香鲸：深海之王</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> The sperm whale is the largest of the <span class="hl-en">odontocetes</span>, or toothed whales. Males can grow up to 20 metres in length. Melville described the sperm whale as "the king of whales," and his novel <em>Moby Dick</em> is based on the pursuit of one such creature.</div>
+    <div class="bilingual-cn">抹香鲸是<span class="hl-cn">齿鲸</span>中最大的，雄鲸可长达20米。梅尔维尔称抹香鲸为"鲸中之王"，《白鲸》就是基于追捕一头抹香鲸的故事。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Sperm whales are <span class="hl-en">renowned for</span> their ability to dive to great depths, possibly as far as 3 000 metres below the surface, and for remaining underwater for periods of two hours or more in pursuit of their favourite <span class="hl-en">prey</span>, the giant squid.</div>
+    <div class="bilingual-cn">抹香鲸以其深潜能力而<span class="hl-cn">闻名</span>，可能下潜至海面下3000米，并能在水下停留两小时甚至更久，追捕它们最喜欢的<span class="hl-cn">猎物</span>——巨乌贼。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑤段 龙涎香的真正来源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> It is from the problems the whales have in <span class="hl-en">digesting</span> the beaks of such creatures that ambergris has its origins. The beak is sharp and <span class="hl-en">irritates</span> the whale's lower intestine, which responds by producing a black, foul-smelling liquid.</div>
+    <div class="bilingual-cn">正是从抹香鲸<span class="hl-cn">消化</span>这种生物喙部的问题中，龙涎香才有了起源。喙很锋利，<span class="hl-cn">刺激</span>鲸的下肠道，肠道反应产生了黑色、恶臭的液体。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It is not clear to scientists whether this <span class="hl-en">secretion</span> should be considered a normal response by the whale's digestive system or a pathological one, but from time to time large quantities of the liquid are vomited up by the whale.</div>
+    <div class="bilingual-cn">科学家尚不清楚这种<span class="hl-cn">分泌物</span>应该被视为鲸消化系统的正常反应还是病理反应，但不时会有大量液体被鲸呕吐出来。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Once outside the whale's body and exposed to air, the substance <span class="hl-en">hardens</span>, acquiring the waxy, greyish and pleasantly aromatic characteristics of ambergris.</div>
+    <div class="bilingual-cn">一旦离开鲸鱼体外、暴露在空气中，物质就会<span class="hl-cn">变硬</span>，获得龙涎香蜡状、灰色、怡人芳香的特质。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Often the beaks of squid are still found <span class="hl-en">embedded</span> in lumps of ambergris, some of which can weigh several hundred kilograms. Melville took some delight in <span class="hl-en">contrasting</span> the origins of ambergris with the high value placed upon it by refined society.</div>
+    <div class="bilingual-cn">经常可以在龙涎香团块中发现<span class="hl-cn">嵌入</span>的乌贼喙，有些团块重达数百公斤。梅尔维尔颇为得意地<span class="hl-cn">对比</span>了龙涎香的来源和上流社会赋予它的高昂价值。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑥段 捕鲸历史与现代替代</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> Sperm whales were <span class="hl-en">ruthlessly</span> pursued by commercial whalers in the 19th and 20th centuries. In 1963-64 alone, almost 30 000 individuals were killed, and only the <span class="hl-en">imposition of a ban</span> on the hunting of sperm whales in 1984 saved the species from extinction.</div>
+    <div class="bilingual-cn">19和20世纪，抹香鲸被商业捕鲸者<span class="hl-cn">无情地</span>追捕。仅1963-64年就有近3万头被杀，直到1984年<span class="hl-cn">实施禁令</span>才使这一物种免于灭绝。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Ambergris was by far the most valuable product to be <span class="hl-en">extracted</span> during the processing of the whales' carcasses, and over 90 per cent of the annual worldwide total was acquired in this way, as a by-product of commercial whaling.</div>
+    <div class="bilingual-cn">龙涎香是加工鲸鱼尸体过程中<span class="hl-cn">提取</span>的最有价值的产品，全球年总量的90%以上是以这种方式、作为商业捕鲸的副产品获得的。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">However, even before the ban on hunting sperm whales was imposed, the 1972 Marine Mammal Protection Act had <span class="hl-en">prohibited</span> trade in ambergris.</div>
+    <div class="bilingual-cn">然而，甚至在禁捕抹香鲸之前，1972年的《海洋哺乳动物保护法》就已经<span class="hl-cn">禁止</span>了龙涎香贸易。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Just as petroleum and plastic products were replacing other natural products of whaling, so ambergris was <span class="hl-en">supplanted</span> in the making of perfume by other materials, some natural and some <span class="hl-en">synthetic</span> in origin.</div>
+    <div class="bilingual-cn">正如石油和塑料制品取代了其他捕鲸天然产品一样，龙涎香在香水制作中被其他材料<span class="hl-cn">取代</span>，其中一些是天然的，另一些是<span class="hl-cn">合成的</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Nevertheless, it is possible that, as sperm-whale populations recover to their former numbers in the wild, so the sight of lumps of ambergris washed ashore along the tide-line will once again become a familiar one to <span class="hl-en">beach-combers</span> the world over.</div>
+    <div class="bilingual-cn">然而，随着抹香鲸种群恢复到过去的数量，龙涎香团块被冲上岸的景象也许将再次成为全世界<span class="hl-cn">海滩拾荒者</span>熟悉的一幕。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">prized <span class="ipa">/praɪzd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 被珍视的、宝贵的</p>
+  <div class="word-use">
+    "...the waxy grey substance was highly <strong>prized</strong> for its medicinal properties."<br>
+    <span class="cn">……那种蜡质灰色物质因其药用特性而被高度重视。</span>
+  </div>
+  <p>prized 来自 prize（珍视、高度重视）。和 price（价格）同源——有价值所以才"贵"。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very important / special → "This toy is my prized possession."</p>
+  </div>
+  <div class="gen-quote">你家里有什么东西是 prized possession？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">confusion <span class="ipa">/kənˈfjuːʒn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 困惑、混淆</p>
+  <div class="word-use">
+    "...there was much <strong>confusion</strong> about its origins."<br>
+    <span class="cn">……关于它的来源存在很多困惑。</span>
+  </div>
+  <p>confuse（使困惑）+ ion（名词后缀）= 困惑的状态。动词 confuse，形容词 confused/confusing。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">being mixed up / not understanding → "I was confused by the question."</p>
+  </div>
+  <div class="gen-quote">这篇文章里什么让你最 confusion？龙涎香和琥珀的区别？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">conclusively <span class="ipa">/kənˈkluːsɪvli/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">副词 · 决定性地、确定地</p>
+  <div class="word-use">
+    "...it was <strong>conclusively proved</strong> that ambergris came from sperm whales."<br>
+    <span class="cn">……决定性地证明了龙涎香来自抹香鲸。</span>
+  </div>
+  <p>conclusive（结论性的）+ ly = 结论已经下了、不需要再争了。conclude（得出结论）→ conclusive（决定性的）→ conclusively（无可争议地）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">for sure / no doubt → "Now we know for sure."</p>
+  </div>
+  <div class="gen-quote">你有没有做过什么事，最后 conclusively 证明了你的想法是对的？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">irritates <span class="ipa">/ˈɪrɪteɪts/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 刺激、使不适</p>
+  <div class="word-use">
+    "The beak is sharp and <strong>irritates</strong> the whale's lower intestine."<br>
+    <span class="cn">喙很锋利，刺激鲸的下肠道。</span>
+  </div>
+  <p>irritate 有两种用法：身体上的刺激（物理）和情绪上的刺激（烦恼）。这里用的是字面意思——喙真的"刺痛"了鲸鱼的肠道。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">annoy / bother → "The tag on my shirt irritates my neck."</p>
+  </div>
+  <div class="gen-quote">什么小事最 irritate 你？袜子里的沙子？衣领上的标签？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">supplanted <span class="ipa">/səˈplɑːntɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 取代、替代</p>
+  <div class="word-use">
+    "...ambergris was <strong>supplanted</strong> in the making of perfume by other materials."<br>
+    <span class="cn">……龙涎香在香水制造中被其他材料取代。</span>
+  </div>
+  <p>supplant 比 replace 更正式——它带有"被排挤出去、被夺走位置"的意味。sub（下面）+ plant（种植）= 在下面种了新的、旧的就被顶出去了。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">take the place of → "Video games have supplanted board games for many kids."</p>
+  </div>
+  <div class="gen-quote">什么东西 supplanted 了你以前喜欢的东西？手机 supplanted 游戏机？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">物质特性——"这个东西什么样"</div>
+
+  <p>文章充满物质描述——看同一类概念用了多少词：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">waxy</strong> — "the waxy grey substance" 蜡质的</p>
+    <p><strong style="color:#5a7a4a;">greyish</strong> — "acquiring the waxy, greyish characteristics" 浅灰色的</p>
+    <p><strong style="color:#5a7a4a;">aromatic</strong> — "pleasantly aromatic" 芳香的</p>
+    <p><strong style="color:#5a7a4a;">fragrant</strong> — "highly fragrant" 芬芳的</p>
+    <p><strong style="color:#5a7a4a;">hard</strong> — "amber is a hard, transparent substance" 硬的</p>
+    <p><strong style="color:#5a7a4a;">brittle</strong> — "brittle, odourless substance" 脆的</p>
+    <p><strong style="color:#5a7a4a;">soft</strong> — "ambergris is soft, waxy" 软的</p>
+    <p><strong style="color:#5a7a4a;">transparent</strong> — "hard, transparent, brittle" 透明的</p>
+  </div>
+
+  <p>描写同一个东西，可以用不同感官维度：触感（waxy/hard/soft/brittle）、视觉（greyish/transparent）、嗅觉（aromatic/fragrant）。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">soft / hard / see-through / smelly → "The wax is soft. The glass is hard and see-through."</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">商业与替代——"不行了、换别的"</div>
+
+  <p>文章结尾讲龙涎香如何从珍贵到被替代——这些词都指向"被取代"：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#7a5a3a;">extracted</strong> — "the most valuable product to be extracted" 提取</p>
+    <p><strong style="color:#7a5a3a;">prohibited</strong> — "the Act had prohibited trade" 禁止</p>
+    <p><strong style="color:#7a5a3a;">supplanted</strong> — "ambergris was supplanted" 被取代</p>
+    <p><strong style="color:#7a5a3a;">replacing</strong> — "petroleum products were replacing natural products" 取代</p>
+    <p><strong style="color:#7a5a3a;">synthetic</strong> — "some synthetic in origin" 合成的</p>
+    <p><strong style="color:#7a5a3a;">by-product</strong> — "as a by-product of commercial whaling" 副产品</p>
+  </div>
+
+  <p>商业世界就是这样：有价值就被提取（extract），违法就被禁止（prohibit），有替代品就被取代（supplant）。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">taken out / not allowed / something else → "This thing was taken out of the whale. Now it's not allowed to sell it."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · be prized for... and be used as...</h4>
+    <p><strong>原文：</strong>"the waxy grey substance was highly <span class="hl-en">prized for</span> its medicinal properties, and was widely <span class="hl-en">used as</span> a spice"</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong>主 + be prized for + 原因 + be used as + 用途</p>
+    <p>prize 不只是"奖品"，做动词时有"非常珍视"的意思。prize for 因为什么而被珍视，used as 作为什么而被使用——两个并列的被动结构。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Honey was prized for its healing properties and used as a natural sweetener."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · lead to confusion / be associated with</h4>
+    <p><strong>原文：</strong>"This eventually <span class="hl-en">led to</span> further confusion... Both substances were <span class="hl-en">associated with</span> the sea."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A lead to + B / A be associated with B</p>
+    <p>lead to（导致）是因果关系的经典表达，后接名词短语。be associated with（与……有关）是更中性的关联表达——不说是"原因"，只说是"相关"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The similar names led to confusion. Both substances were associated with the ocean."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · whereas 对比结构</h4>
+    <p><strong>原文：</strong>"But <span class="hl-en">whereas</span> Marco Polo imagined that the whale had swallowed the lump in the depths of the sea, Schwediawer showed that the origin of the material was inside the whale itself."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Whereas + 观点A, + 观点B（相反）</p>
+    <p>whereas = "然而、与之相反"，是雅思写作的高频对比连词。前后两个观点形成鲜明对比——一个错了，一个对了。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Whereas my brother thinks math is boring, I find it fascinating."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · It is from... that... 强调句型</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">It is from</span> the problems the whales have in digesting the beaks of such creatures <span class="hl-en">that</span> ambergris has its origins."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is from + 原因/来源 + that + 结果</p>
+    <p>这是强调句（cleft sentence）：It is from X that Y happens。把"来源"放在最前面强调——"正是从……中，才有了……"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is from reading that we gain true knowledge."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目做一遍，回原文找证据。每一题都帮你拆了：原文在哪、为什么选这个、不选那个。</p>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin-bottom:8px;">Questions 1–6 · 分类题</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> <strong>very expensive</strong>
+    <div class="trace"><strong>原文对应：</strong>"Both substances were rare and costly" → 两者都昂贵：ambergris（worth its weight in gold）+ amber（珍贵）。<br>
+    <strong>答案：C</strong> both ambergris and amber</div>
+    <div class="explain"><strong>讲解：</strong>题眼是"very expensive"。原文有两处线索：① "ambergris was worth its weight in gold"——龙涎香比黄金还贵；② "Both substances were <strong>rare and costly</strong>"——"两者都稀有且昂贵"。rare and costly = very expensive。A 和 B 都有提及，所以是 C（both）。<strong>分类题的关键是：每一条都要分别在原文中找到 A 和 B 的对应信息，再判断属于谁。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> <strong>a food flavouring</strong>
+    <div class="trace"><strong>原文对应：</strong>"was widely used as a spice, which was believed to be an aphrodisiac when added to food or wine" → ambergris 被用作香料加入食物/酒中。<br>
+    <strong>答案：A</strong> ambergris only</div>
+    <div class="explain"><strong>讲解：</strong>题目说"食品调味料"。原文说龙涎香被广泛用作香料（spice），加入食物或酒中。但琥珀（amber）只被描述为"odourless"（无味）和用于 pipe mouth-pieces, beads and ornaments（烟嘴、珠子、装饰品），没有被用作食品调味料。<strong>只在一方出现的信息，就选单方。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> <strong>used as currency</strong>
+    <div class="trace"><strong>原文对应：</strong>通篇未提及任何物品被当作货币使用。<br>
+    <strong>答案：D</strong> neither ambergris nor amber</div>
+    <div class="explain"><strong>讲解：</strong>"used as currency"（作为货币使用）——整篇文章没有一个地方提到龙涎香或琥珀被当作钱来用。原文说它们"rare and costly"（稀有昂贵）、ambergris "worth its weight in gold"（价值等同于黄金），但"价值如金"不等于"被当作金币用"。<strong>分类题的 D（neither）往往最容易被忽略——考生读到"worth its weight in gold"就急着选 A，但题目问的是"currency"（货币功能），不是"价值"。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> <strong>sweet-smelling</strong>
+    <div class="trace"><strong>原文对应：</strong>ambergris: "pleasantly aromatic"；amber: "odourless substance"（无味）。<br>
+    <strong>答案：A</strong> ambergris only</div>
+    <div class="explain"><strong>讲解：</strong>"sweet-smelling"（好闻的）。龙涎香"pleasantly aromatic"（怡人芳香）——符合。琥珀被明确描述为"<strong>odourless</strong>"（无味的）——完全不好闻。<strong>这道题考的是琥珀的唯一属性：hard, transparent, brittle, odourless。记住这四个形容词，考到 amber 的特征时基本就在这四个词里。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> <strong>referred to by Herman Melville</strong>
+    <div class="trace"><strong>原文对应：</strong>Melville 在《白鲸》第92章中同时讨论了 ambergris 和 amber，并指出两者不同。<br>
+    <strong>答案：C</strong> both ambergris and amber</div>
+    <div class="explain"><strong>讲解：</strong>Melville 在《白鲸》第92章中写道："Though the word ambergris is but the French compound for grey amber, yet the two substances are quite distinct." 他在同一段话里<strong>同时提到了两种物质</strong>，并一一对比它们的区别（amber hard and transparent vs ambergris soft and fragrant）。所以两者都被他提及。<strong>Melville 的段落是全文最有名的引文，考到这条基本不会跑偏。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> <strong>can be seen through</strong>
+    <div class="trace"><strong>原文对应：</strong>"amber is a hard, <strong>transparent</strong>, brittle, odourless substance" → 琥珀是透明的。<br>
+    <strong>答案：B</strong> amber only</div>
+    <div class="explain"><strong>讲解：</strong>"can be seen through"（透明的）= transparent。原文明确说 amber 是 transparent（透明的），而对 ambergris 的描述是"soft, waxy"（软、蜡质），没有提到透明。<strong>注意：虽然 "amber" 和 "ambergris" 词源上相关，但它们的物理特性完全相反——一个硬而透明，一个软而不透明。Melville 引文就是专门讲这个区别的。</strong></div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–9 · 流程图填空</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> problems digesting the <strong>______</strong> of giant squid
+    <div class="trace"><strong>原文对应：</strong>"It is from the problems the whales have in digesting the <strong>beaks</strong> of such creatures" → beaks。<br>
+    <strong>答案：beaks</strong>（答案要求不超过两个词）</div>
+    <div class="explain"><strong>讲解：</strong>题目问"消化巨乌贼的______时有困难"。原文说"problems... in digesting the <strong>beaks</strong> of such creatures"（消化这种生物的<strong>喙</strong>时有困难）。"such creatures"指前面说的 giant squid。这里的关键是<strong>流程图的第一格往往引出话题源头</strong>——龙涎香的形成是从"消化不了乌贼喙"这个原问题开始的。答案不超过两个词：beaks 正好符合。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Black liquid is produced and is <strong>______</strong> from time to time
+    <div class="trace"><strong>原文对应：</strong>"large quantities of the liquid are <strong>vomited up</strong> by the whale" → vomited up。<br>
+    <strong>答案：vomited up</strong>（答案要求不超过两个词）</div>
+    <div class="explain"><strong>讲解：</strong>题目说"黑色液体产生后，会不时被______"。原文说"large quantities of the liquid are <strong>vomited up</strong> by the whale"（大量液体被鲸鱼<strong>呕吐</strong>出来）。"from time to time" = "from time to time"（不时）。vomited up 是动词短语，两个词，符合要求。<strong>注意流程图是按步骤走的：Q7 是第一步（问题来源）→ Q8 是第二步（鲸鱼的反应：呕吐）→ Q9 是第三步（接触空气后的变化）。按顺序找就好。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> The liquid <strong>______</strong> on contact with the air
+    <div class="trace"><strong>原文对应：</strong>"Once outside the whale's body and exposed to air, the substance <strong>hardens</strong>" → hardens。<br>
+    <strong>答案：hardens</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"液体接触空气后______"。原文说"exposed to air, the substance <strong>hardens</strong>"（暴露在空气中，物质<strong>变硬</strong>）。"on contact with the air" = "exposed to air"（接触空气）。hardens 是单个动词，完美匹配。<strong>这道题考的是过程变化：从液体变成固体需要硬化（harden）。如果填 becomes hard 就超字数了，只能填 hardens。</strong></div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 10–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> In the 20th century, most of the world's ambergris came from processing dead whales.
+    <div class="trace"><strong>原文对应：</strong>"over 90 per cent of the annual worldwide total was acquired in this way, as a by-product of commercial whaling" → 超过90%来自捕鲸加工。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"20世纪，世界上大部分龙涎香来自加工死鲸"。原文说"over 90 per cent... as a by-product of commercial whaling"（90%以上是商业捕鲸的副产品）。most = over 90 per cent，from processing dead whales = as a by-product of commercial whaling。<strong>这里唯一可能犹豫的点是 "dead whales"——原文没说鲸是死是活，但商业捕鲸（commercial whaling）的"by-product"必然来自被捕获的、被加工的鲸鱼，所以"dead"是隐含的。TRUE 的判断不需要原文一模一样的词，意思一致就行。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> The value of ambergris has increased recently.
+    <div class="trace"><strong>原文对应：</strong>文章提到 ambergris 一度价值等同黄金、后来被合成材料取代，但未提及近期价格变化。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"龙涎香的价值近期上涨了"。原文提到它过去"worth its weight in gold"（价值等同黄金），后面说它被合成材料"supplanted"（取代）了——但<strong>没有给出任何关于近期（recently）价格变化的信息</strong>。考生容易犯的错误是：读到 "worth its weight in gold" 觉得它很值钱，然后脑补"所以现在也很值钱"或者"现在不值钱了"——但原文根本没提现在的价格。<strong>NOT GIVEN 的判断标准：原文没有提到题目说的这个方向。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Ambergris remains an important ingredient in perfume.
+    <div class="trace"><strong>原文对应：</strong>"ambergris was supplanted in the making of perfume by other materials" → 已被取代，不再是重要成分。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"龙涎香仍然是香水中的重要成分"。原文明确说"ambergris was <strong>supplanted</strong>... by other materials"（被其他材料<strong>取代</strong>了）。supplant = take the place of（取代），remains important（仍然重要）和 was supplanted（被取代了）意思完全相反。注意：<strong>这里的关键词是 "supplanted"——这个词比 replaced 更正式，但意思更强：不只是"被替代"，而是"被排挤出局了"。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> New uses have recently been found for ambergris.
+    <div class="trace"><strong>原文对应：</strong>未提及龙涎香的新用途。文章最后一段谈的是龙涎香可能重新出现在海滩上，而非它有了新用途。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"龙涎香最近被发现了新用途"。原文最后一段说"lumps of ambergris washed ashore... will once again become a familiar one"（龙涎香团块被冲上岸的景象将再次变得常见）——这里说的是龙涎香<strong>重新出现</strong>的可能性，而不是它有了新用途（new uses）。两回事。<strong>最后一段常被用来出 NG 题：因为内容区靠近结尾，考生容易扫一眼就凭印象判断，却找不到题目说的确切信息。</strong></div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">龙涎香的价值与用途</div>
+  <table class="vocab-table">
+    <tr><td class="en">prized <span class="ipa">/praɪzd/</span> <span class="pos">adj.</span></td><td class="cn">被珍视的</td></tr>
+    <tr><td class="en">aphrodisiac <span class="ipa">/ˌæfrəˈdiːziæk/</span> <span class="pos">n.</span></td><td class="cn">催情剂</td></tr>
+    <tr><td class="en">aromatic <span class="ipa">/ˌærəˈmætɪk/</span> <span class="pos">adj.</span></td><td class="cn">芳香的</td></tr>
+    <tr><td class="en">fixing agent <span class="pos">n.</span></td><td class="cn">固定剂</td></tr>
+    <tr><td class="en">confusion <span class="ipa">/kənˈfjuːʒn/</span> <span class="pos">n.</span></td><td class="cn">困惑、混淆</td></tr>
+  </table>
+
+  <div class="vocab-group">琥珀与混淆</div>
+  <table class="vocab-table">
+    <tr><td class="en">succinite <span class="ipa">/ˈsʌksɪnaɪt/</span> <span class="pos">n.</span></td><td class="cn">琥珀石</td></tr>
+    <tr><td class="en">fossilised <span class="ipa">/ˈfɒsəlaɪzd/</span> <span class="pos">adj.</span></td><td class="cn">化石的</td></tr>
+    <tr><td class="en">rare <span class="ipa">/reə(r)/</span> <span class="pos">adj.</span></td><td class="cn">稀有的</td></tr>
+    <tr><td class="en">costly <span class="ipa">/ˈkɒstli/</span> <span class="pos">adj.</span></td><td class="cn">昂贵的</td></tr>
+    <tr><td class="en">pours scorn on <span class="pos">phr.</span></td><td class="cn">嗤之以鼻</td></tr>
+  </table>
+
+  <div class="vocab-group">科学发现</div>
+  <table class="vocab-table">
+    <tr><td class="en">conclusively proved <span class="pos">phr.</span></td><td class="cn">决定性地证明</td></tr>
+    <tr><td class="en">witnessed <span class="ipa">/ˈwɪtnəst/</span> <span class="pos">v.</span></td><td class="cn">亲眼目睹</td></tr>
+  </table>
+
+  <div class="vocab-group">抹香鲸与猎物</div>
+  <table class="vocab-table">
+    <tr><td class="en">odontocetes <span class="ipa">/əʊˈdɒntəsiːts/</span> <span class="pos">n.</span></td><td class="cn">齿鲸</td></tr>
+    <tr><td class="en">renowned for <span class="pos">adj.</span></td><td class="cn">以……闻名</td></tr>
+    <tr><td class="en">prey <span class="ipa">/preɪ/</span> <span class="pos">n.</span></td><td class="cn">猎物</td></tr>
+  </table>
+
+  <div class="vocab-group">消化与形成过程</div>
+  <table class="vocab-table">
+    <tr><td class="en">digesting <span class="ipa">/daɪˈdʒestɪŋ/</span> <span class="pos">v.</span></td><td class="cn">消化</td></tr>
+    <tr><td class="en">irritates <span class="ipa">/ˈɪrɪteɪts/</span> <span class="pos">v.</span></td><td class="cn">刺激</td></tr>
+    <tr><td class="en">secretion <span class="ipa">/sɪˈkriːʃn/</span> <span class="pos">n.</span></td><td class="cn">分泌物</td></tr>
+    <tr><td class="en">hardens <span class="ipa">/ˈhɑːdnz/</span> <span class="pos">v.</span></td><td class="cn">变硬</td></tr>
+    <tr><td class="en">embedded <span class="ipa">/ɪmˈbedɪd/</span> <span class="pos">adj.</span></td><td class="cn">嵌入的</td></tr>
+    <tr><td class="en">contrasting <span class="ipa">/kənˈtrɑːstɪŋ/</span> <span class="pos">v.</span></td><td class="cn">对比</td></tr>
+  </table>
+
+  <div class="vocab-group">商业捕鲸与替代</div>
+  <table class="vocab-table">
+    <tr><td class="en">ruthlessly <span class="ipa">/ˈruːθləsli/</span> <span class="pos">adv.</span></td><td class="cn">无情地</td></tr>
+    <tr><td class="en">imposition of a ban <span class="pos">phr.</span></td><td class="cn">实施禁令</td></tr>
+    <tr><td class="en">extracted <span class="ipa">/ɪkˈstræktɪd/</span> <span class="pos">v.</span></td><td class="cn">提取</td></tr>
+    <tr><td class="en">prohibited <span class="ipa">/prəˈhɪbɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">禁止</td></tr>
+    <tr><td class="en">supplanted <span class="ipa">/səˈplɑːntɪd/</span> <span class="pos">v.</span></td><td class="cn">取代</td></tr>
+    <tr><td class="en">synthetic <span class="ipa">/sɪnˈθetɪk/</span> <span class="pos">adj.</span></td><td class="cn">合成的</td></tr>
+    <tr><td class="en">beach-combers <span class="pos">n.</span></td><td class="cn">海滩拾荒者</td></tr>
+  </table>
+
+  <p style="text-align:center;font-size:11px;color:#a09888;letter-spacing:1px;margin-top:16px;">PenguinBear English · 张老师</p>
+</div>
+
+</body>
+</html>

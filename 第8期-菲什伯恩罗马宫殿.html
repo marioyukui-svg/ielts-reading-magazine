@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fishbourne Roman Palace · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 8 期</div>
+  <div class="main-title">Fishbourne Roman Palace</div>
+  <div class="main-sub">菲什伯恩罗马宫殿</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    阿尔卑斯山以北最大的罗马宫殿，<br>
+    建在英国一个小村庄的地下。<br>
+    谁住在这里？考古学家吵了两百年。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2><span class="section-num">读原文</span>英汉对照 · 逐句对标</h2>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第①段 宫殿概览</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> Fishbourne Roman Palace is in West Sussex, England. This large palace was built in the 1st century AD, around thirty years after the Roman <span class="hl-en">conquest</span> of Britain, on the site of Roman army grain stores that had been established after the <span class="hl-en">invasion</span> during the reign of the Roman Emperor Claudius in 43 AD.</div>
+    <div class="bilingual-cn">菲什伯恩罗马宫殿位于英格兰西萨塞克斯。这座大型宫殿建于公元1世纪，在罗马<span class="hl-cn">征服</span>不列颠约30年后，建在公元43年克劳狄皇帝统治时期<span class="hl-cn">入侵</span>后建立的罗马军队粮仓遗址上。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The rectangular palace was built around formal gardens, the northern half of which has been <span class="hl-en">reconstructed</span>. There were <span class="hl-en">extensive</span> <span class="hl-en">alterations</span> in the 2nd and 3rd centuries, with many of the original black-and-white mosaic floors being overlaid with more sophisticated coloured ones.</div>
+    <div class="bilingual-cn">矩形宫殿围绕规整花园建造，花园北半部已被<span class="hl-cn">重建</span>。公元2和3世纪进行了<span class="hl-cn">大规模</span><span class="hl-cn">改造</span>，许多原本的黑白马赛克地板上覆盖了更精致的彩色马赛克。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">More alterations were in progress when the palace burnt down in around 270 AD, after which it was <span class="hl-en">abandoned</span>.</div>
+    <div class="bilingual-cn">宫殿在公元270年左右烧毁时还有更多改造在进行中，之后被<span class="hl-cn">废弃</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第②段 发现与发掘</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> Local people had long believed that a Roman palace once existed in the area. However, it was not until 1960 that the archaeologist Barry Cunliffe first <span class="hl-en">systematically</span> <span class="hl-en">excavated</span> the site, after workmen had accidentally uncovered a wall while laying a water main.</div>
+    <div class="bilingual-cn">当地人早就相信该地区曾存在一座罗马宫殿。但直到1960年，考古学家巴里·坎利夫才首次<span class="hl-cn">系统地</span><span class="hl-cn">发掘</span>了该遗址——此前工人在铺设水管时意外发现了一堵墙。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The Roman villa <span class="hl-en">excavated</span> by Cunliffe's team was so grand that it became known as Fishbourne Roman Palace, and a museum was <span class="hl-en">erected</span> to <span class="hl-en">preserve</span> some of the remains.</div>
+    <div class="bilingual-cn">坎利夫团队<span class="hl-cn">发掘</span>的罗马别墅如此宏大，以至于被称为菲什伯恩罗马宫殿，并<span class="hl-cn">建立</span>了一座博物馆来<span class="hl-cn">保护</span>部分遗迹。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第③段 建筑结构</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> In its day, the completed palace would have <span class="hl-en">comprised</span> four large wings with colonnaded fronts. The north and east wings <span class="hl-en">consisted of</span> suites of private rooms built around courtyards, with a <span class="hl-en">monumental</span> entrance in the middle of the east wing.</div>
+    <div class="bilingual-cn">在其鼎盛时期，完工的宫殿<span class="hl-cn">包含</span>四个带柱廊的大型翼楼。北翼和东翼由围绕庭院建造的私人套房<span class="hl-cn">组成</span>，东翼中部有一个<span class="hl-cn">宏伟的</span>入口。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In the north-east corner there was an assembly hall. The west wing contained state rooms, a large <span class="hl-en">ceremonial</span> reception room and a gallery. The south wing contained the owner's private apartments.</div>
+    <div class="bilingual-cn">东北角有一个集会厅。西翼包含国事厅、大型<span class="hl-cn">典礼</span>接待室和长廊。南翼包含主人的私人居室。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The palace included as many as fifty mosaic floors, under-floor central heating and a bathhouse. In size, Fishbourne Palace would have been approximately <span class="hl-en">equivalent</span> to some of the great Roman palaces of Italy, and was by far the largest known Roman residence north of the European Alps.</div>
+    <div class="bilingual-cn">宫殿有多达50幅马赛克地板、地下中央供暖和浴室。在规模上，菲什伯恩宫殿大致<span class="hl-cn">相当于</span>意大利一些伟大的罗马宫殿，是阿尔卑斯山以北已知最大的罗马住宅。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第④段 建造时间线</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> The first buildings to be <span class="hl-en">erected</span> on the site were constructed in the early part of the conquest in 43 AD. Later, two timber buildings were constructed, one with clay-and-mortar floors and plaster walls, which appears to have been a house of some comfort.</div>
+    <div class="bilingual-cn">该遗址上首批<span class="hl-cn">建造</span>的建筑建于征服早期的公元43年。后来建了两栋木结构建筑，其中一栋有黏土-砂浆地板和灰泥墙，似乎是相当舒适的房子。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">These buildings were <span class="hl-en">demolished</span> in the 60s AD and replaced by a <span class="hl-en">substantial</span> stone house, which included colonnades and a bath suite.</div>
+    <div class="bilingual-cn">这些建筑在公元60年代被<span class="hl-cn">拆除</span>，被一座<span class="hl-cn">坚固</span>的石屋取代，带有柱廊和浴室套间。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It has been suggested that the palace itself was constructed around 73–75 AD. However, Dr Miles Russell re-interpreted the ground plan and has suggested that, given the extremely close <span class="hl-en">parallels</span> with the <span class="hl-en">imperial</span> palace of Domitian in Rome, its construction may more <span class="hl-en">plausibly</span> date to after 92 AD.</div>
+    <div class="bilingual-cn">有人认为宫殿本身建于公元73-75年左右。但迈尔斯·拉塞尔博士重新解读了平面图并提出，鉴于与罗马<span class="hl-cn">皇家</span>图密善皇宫存在极其紧密的<span class="hl-cn">对应</span>关系，其建造时间更<span class="hl-cn">合理</span>地可能在公元92年之后。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑤段 居住者是谁？</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> With regard to who lived in Fishbourne Palace, there are a number of theories. Professor Cunliffe <span class="hl-en">proposed</span> that the palace was the <span class="hl-en">residence</span> of Tiberius Claudius Cogidubnus, a local chieftain who supported the Romans and who may have been installed as king following the conquest.</div>
+    <div class="bilingual-cn">关于谁住在菲什伯恩宫，有多种理论。坎利夫教授<span class="hl-cn">提出</span>宫殿是提比略·克劳狄·科吉杜布努斯的<span class="hl-cn">住所</span>——他是一位支持罗马的当地酋长，在征服后可能被立为王。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Another theory is that it was built for Sallustius Lucullus, a Roman <span class="hl-en">governor</span> of Britain in the late 1st century, who may have been the son of the British prince Adminius. The redating by Miles Russell suggests that, if the palace was designed for Lucullus, then it may have been in use for only a few years, as the Roman historian Suetonius records that Lucullus was <span class="hl-en">executed</span> by the Emperor Domitian in or shortly after 93 AD.</div>
+    <div class="bilingual-cn">另一种理论认为它是为1世纪末不列颠<span class="hl-cn">总督</span>萨卢斯蒂乌斯·卢库卢斯建造的——他可能是不列颠王子阿米尼乌斯的儿子。拉塞尔的重新断代表明，如果宫殿是为卢库卢斯建的，那它可能只用了几年的，因为罗马历史学家苏埃托尼乌斯记载卢库卢斯公元93年或之后不久被皇帝图密善<span class="hl-cn">处决</span>了。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Additional theories suggest Verica or Tiberius Claudius Catuarus. The palace <span class="hl-en">outlasted</span> the original owner, whoever he was, and was extensively re-planned early in the 2nd century AD.</div>
+    <div class="bilingual-cn">其他理论提出维里卡或提比略·克劳狄·卡图阿鲁斯。宫殿<span class="hl-cn">比原主人活得更久</span>，并在公元2世纪初进行了大规模重新规划。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Further redevelopment was begun in the late 3rd century, but these alterations were <span class="hl-en">incomplete</span> when the north wing was destroyed in a fire in around 270 AD. The damage was too great to repair, and the palace was abandoned and later <span class="hl-en">dismantled</span>.</div>
+    <div class="bilingual-cn">公元3世纪末开始了进一步的重新开发，但当北翼在公元270年左右被大火摧毁时，这些改造<span class="hl-cn">尚未完成</span>。破坏太大无法修复，宫殿被废弃后<span class="hl-cn">被拆解</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑥段 今天</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> A modern museum has been built <span class="hl-en">incorporating</span> most of the <span class="hl-en">visible</span> remains, including one wing of the palace. The gardens have been replanted using <span class="hl-en">authentic</span> plants from the Roman period.</div>
+    <div class="bilingual-cn">一座现代博物馆已建成，<span class="hl-cn">包含</span>了大部分<span class="hl-cn">可见</span>遗迹，包括宫殿的一个翼楼。花园使用罗马时期的<span class="hl-cn">正宗</span>植物重新种植。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">excavate <span class="ipa">/ˈekskəveɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 发掘、挖掘</p>
+  <div class="word-use">
+    "Cunliffe first systematically <strong>excavated</strong> the site in 1960."<br>
+    <span class="cn">坎利夫1960年首次系统性发掘该遗址。</span>
+  </div>
+  <p>ex（出）+ cavate（挖）= 挖出来。名词 excavation（发掘），名词 excavator（挖掘机/考古发掘者）。考古学核心词，雅思考古类文章的常客。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">dig up → "Archaeologists excavated the ancient city."</p>
+  </div>
+  <div class="gen-quote">你有没有玩过 excavate 的游戏？比如挖沙找化石？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">monumental <span class="ipa">/ˌmɒnjuˈmentl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 宏伟的、巨大的</p>
+  <div class="word-use">
+    "...with a <strong>monumental</strong> entrance in the middle of the east wing."<br>
+    <span class="cn">东翼中部有一个宏伟的入口。</span>
+  </div>
+  <p>monument（纪念碑）+ al（形容词后缀）= 像纪念碑一样宏大。不仅指尺寸大，还指"有纪念意义的、震撼人心的"。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very big and impressive → "The Great Wall is a monumental structure."</p>
+  </div>
+  <div class="gen-quote">你见过最 monumental 的东西是什么？摩天大楼？还是长城？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">equivalent <span class="ipa">/ɪˈkwɪvələnt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词/名词 · 等同的、对应物</p>
+  <div class="word-use">
+    "Fishbourne Palace would have been approximately <strong>equivalent</strong> to some of the great Roman palaces of Italy."<br>
+    <span class="cn">菲什伯恩宫殿大致相当于意大利一些伟大的罗马宫殿。</span>
+  </div>
+  <p>equi（相等）+ valent（价值）= 价值相等。be equivalent to = 相当于。数学、科学、写作中都很常用。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">equal / the same as → "One dollar is equivalent to about seven yuan."</p>
+  </div>
+  <div class="gen-quote">你觉得在学校里，什么相当于大人的"上班"？上课？考试？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">demolish <span class="ipa">/dɪˈmɒlɪʃ/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 拆除、摧毁</p>
+  <div class="word-use">
+    "These buildings were <strong>demolished</strong> in the 60s AD and replaced by a substantial stone house."<br>
+    <span class="cn">这些建筑在公元60年代被拆除，被一座坚固的石屋取代。</span>
+  </div>
+  <p>demolish 比 destroy 更正式——特指"有意图地拆除建筑"。名词 demolition（拆除）。毁掉言论也可以用 demolish（驳倒）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">tear down → "The old building was demolished to make way for a new park."</p>
+  </div>
+  <div class="gen-quote">你搭的积木/乐高，最舍不得 demolish 的是哪个？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">plausibly <span class="ipa">/ˈplɔːzəbli/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">副词 · 合理地、说得通地</p>
+  <div class="word-use">
+    "...its construction may more <strong>plausibly</strong> date to after 92 AD."<br>
+    <span class="cn">其建造时间更合理地可能在公元92年之后。</span>
+  </div>
+  <p>plausible = 看起来合理的、说得通的（但不一定是真的）。名词 plausibility。反义词 implausible（不可信的）。学术写作中表达"推测"时很常用。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">believable / makes sense → "Her excuse sounded plausible, but I wasn't sure."</p>
+  </div>
+  <div class="gen-quote">你有没有听过一个不 plausible 的解释？比如"狗吃了我的作业"？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">建筑的"生命周期"</div>
+
+  <p>从建造到废弃，文章用了一系列动词描述建筑的变化：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">constructed</strong> — "first buildings were constructed" 建造</p>
+    <p><strong style="color:#5a7a4a;">erected</strong> — "a museum was erected" 竖立/建立</p>
+    <p><strong style="color:#5a7a4a;">demolished</strong> — "buildings were demolished" 拆除</p>
+    <p><strong style="color:#5a7a4a;">replaced</strong> — "replaced by a substantial stone house" 取代</p>
+    <p><strong style="color:#5a7a4a;">reconstructed</strong> — "the northern half has been reconstructed" 重建</p>
+    <p><strong style="color:#5a7a4a;">abandoned</strong> — "the palace was abandoned" 废弃</p>
+    <p><strong style="color:#5a7a4a;">dismantled</strong> — "later dismantled" 拆解</p>
+  </div>
+
+  <p>从 construct 到 dismantle，这就是一座建筑的完整生命周期。掌握这些词，写建筑/考古类作文不愁没词用。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">build / put up / tear down / left empty → "First they built the house. Later they tore it down."</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">考古学的"证据"类词汇</div>
+
+  <p>考古学家靠什么说话？</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#7a5a3a;">remains</strong> — "preserve some of the remains" 遗迹</p>
+    <p><strong style="color:#7a5a3a;">site</strong> — "the site of Roman army grain stores" 遗址</p>
+    <p><strong style="color:#7a5a3a;">excavation</strong> — "ongoing archaeological excavation" 发掘</p>
+    <p><strong style="color:#7a5a3a;">ground plan</strong> — "re-interpreted the ground plan" 平面图</p>
+    <p><strong style="color:#7a5a3a;">inscription</strong> — "inscription commemorating a temple" 铭文</p>
+    <p><strong style="color:#7a5a3a;">mosaic</strong> — "mosaic floors" 马赛克地板</p>
+  </div>
+
+  <p>这些词是考古学文章的基础词汇。看到 remains/site/excavation 就知道在讲考古。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">old things / dig / floor picture → "Archaeologists dig up old things and study them."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · It was not until... that...</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">It was not until 1960 that</span> the archaeologist Barry Cunliffe first systematically excavated the site."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It was not until + 时间 + that + 事件</p>
+    <p>"直到……才……"——强调这个时间很晚才发生。比简单的 "In 1960, Cunliffe excavated..." 更有语气。"在此之前当地人都相信有宫殿，但直到1960年才真正发掘。"</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It was not until she went to university that she discovered her love for history."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · would have comprised / would have been</h4>
+    <p><strong>原文：</strong>"In its day, the completed palace <span class="hl-en">would have comprised</span> four large wings..."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> In its day + would have + 过去分词（推测过去的状况）</p>
+    <p>"would have done" 在这里不是虚拟语气，而是"推测过去"——考古学家没有亲眼见过，但根据遗迹可以推断。"In its day" = "在它当时的鼎盛时期"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "In its heyday, the city would have housed over 50,000 people."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · by far the + 最高级</h4>
+    <p><strong>原文：</strong>"was <span class="hl-en">by far</span> the largest known Roman residence north of the European Alps."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> by far + the + 最高级 + 名词</p>
+    <p>"by far" 用来加强最高级——"远远超过其他"。说 largest 还不够，要说 by far the largest（最大的，而且远远大于其他）。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "This is by far the best book I have read this year."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · With regard to...</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">With regard to</span> who lived in Fishbourne Palace, there are a number of theories."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> With regard to + 主题 + 主句</p>
+    <p>"with regard to" = "关于、就……而言"（= regarding / concerning）。比 "about" 更正式，学术写作首选。段落开头引出新话题的标准句式。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "With regard to the cause of the fire, there are several possibilities."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目做一遍，回原文找证据。每一题都帮你拆了：原文在哪、为什么对、错在哪、没说的就是没说的。</p>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin-bottom:8px;">Questions 1–6 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Fishbourne Palace was the first structure to be built on its site.
+    <div class="trace"><strong>原文对应：</strong>"on the site of Roman army grain stores that had been established after the invasion" + "The first buildings to be erected on the site were constructed in 43 AD" → 宫殿之前已有粮仓和早期建筑。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说\"菲什伯恩宫殿是该遗址上第一座建筑\"。原文说宫殿建在罗马军队粮仓的遗址上（on the site of Roman army grain stores），而且后来还有木结构建筑、石屋，最后才是宫殿。the first structure = 第一个建筑，但原文说之前已经有粮仓（grain stores）了。<strong>注意\"on the site of\"这个关键短语——它表示\"在……的遗址上\"，暗示之前有别的建筑。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Fishbourne Palace was renovated more than once.
+    <div class="trace"><strong>原文对应：</strong>"There were extensive alterations in the 2nd and 3rd centuries" + "More alterations were in progress when the palace burnt down" → 多次改造。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说\"菲什伯恩宫殿被翻修了不止一次\"。原文多处提到改造：第1段（extensive alterations in the 2nd and 3rd centuries）、第5段（extensively re-planned early in the 2nd century + further redevelopment in the late 3rd century）。more than once = 多次。<strong>只要有不止一处提到\"alterations\"或\"redevelopment\"，就可以确认TRUE。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Fishbourne Palace was large in comparison with Roman palaces in Italy.
+    <div class="trace"><strong>原文对应：</strong>"approximately <strong>equivalent</strong> to some of the great Roman palaces of Italy"——规模大致相当，而非更大。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>large in comparison with（相比之下很大）暗示比意大利的宫殿更大。但原文说"approximately equivalent to"（大致相当于），即和意大利宫殿规模差不多，并非更大。<br>
+    <strong>陷阱提示：</strong>"in comparison with" ≠ "equivalent to"。前者暗示比较优势，后者表示同等。注意题干和原文用词的细微差别。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Research is continuing in the area close to Fishbourne Palace.
+    <div class="trace"><strong>原文对应：</strong>"A team of volunteers and professional archaeologists is involved in an ongoing archaeological excavation on the site of nearby, possibly military, buildings."<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说\"菲什伯恩宫殿附近区域的研究仍在继续\"。原文说志愿者和专业考古学家团队正在进行（ongoing）附近遗址的考古发掘。continuing = ongoing，in the area close to = on the site of nearby。<strong>注意\"ongoing\"就是\"正在进行中\"——直接对应题干说的\"仍在继续\"。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Researchers agree on the identity of the person for whom Fishbourne Palace was constructed.
+    <div class="trace"><strong>原文对应：</strong>"With regard to who lived in Fishbourne Palace, there are a number of theories" → Cogidubnus / Lucullus / Verica / Catuarus 四种不同理论。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说\"研究者们对菲什伯恩宫殿为谁而建达成了一致\"。原文明确说有很多种理论（a number of theories），并且列出了 Cogidubnus、Lucullus、Verica、Catuarus 四位候选人——显然没有一致意见。agree on = 达成共识，但原文说的就是没有共识。<strong>注意题干用\"agree\"（一致同意），原文用\"a number of theories\"（多种理论）——意思完全相反。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Fishbourne Palace was burnt down by local people.
+    <div class="trace"><strong>原文对应：</strong>"the north wing was destroyed in a fire in around 270 AD" → 提到火灾，但未说明火灾原因。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说\"菲什伯恩宫殿被当地人烧毁\"。原文两次提到火灾（burnt down in around 270 AD / destroyed in a fire in around 270 AD），但<strong>完全没有说火灾是谁造成的</strong>。可能意外失火、也可能故意纵火——原文没给这个信息。<strong>NG的典型：原文说了事件（火灾），但没说原因（谁干的）。看到题目加了原文没有的\"肇事者\"信息，就是NG。</strong></div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–13 · 笔记填空（NO MORE THAN TWO WORDS AND / OR A NUMBER）</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> The first buildings on the site contained food for the <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"on the site of Roman army <strong>grain stores</strong> that had been established after the invasion."<br>
+    <strong>答案：army</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问\"该遗址上首批建筑为______储存食物\"。原文说第一个建筑是罗马军队的粮仓（Roman army grain stores）。grain stores 储存食物（粮食），for the = Roman army 中的 army。<strong>注意题目要求不超过两个词，所以写 army（一个词）就够了。\"Roman army\" 是两个词也符合要求，但最简单的答案是 army。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> The palace building surrounded <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"The rectangular palace was built around formal <strong>gardens</strong>."<br>
+    <strong>答案：formal gardens</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问\"宫殿建筑包围着______\"。原文说矩形宫殿围绕规整花园（formal gardens）建造。surrounded = built around。<strong>注意题目要求不超过两个词，所以写 formal gardens（两个词）刚好符合。注意不要只写\"gardens\"漏掉\"formal\"。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> In the 2nd and 3rd centuries colour was added to the <strong>______</strong> of the palace.
+    <div class="trace"><strong>原文对应：</strong>"with many of the original black-and-white <strong>mosaic floors</strong> being overlaid with more sophisticated coloured ones."<br>
+    <strong>答案：mosaic floors</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"2和3世纪，宫殿的______被添加了色彩\"。原文说原来的黑白马赛克地板（mosaic floors）被覆盖了更精致的彩色马赛克。colour was added to = overlaid with coloured ones。<strong>注意答案是 mosaic floors（两个词），不是\"the mosaic floors\"——不加冠词。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> The first part of the palace to be found was part of a <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"after workmen had accidentally uncovered a <strong>wall</strong> while they were laying a water main."<br>
+    <strong>答案：wall</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问\"宫殿被发现的第一部分是一堵______的一部分\"。原文说工人在铺设水管时意外发现了一堵墙（wall）。the first part to be found = accidentally uncovered。<strong>注意：很多考生可能会写\"water main\"，但题目问的是\"宫殿第一部分\"——a wall 就是那面墙。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Sallustius Lucullus - he may have lived there until approximately <strong>______</strong> AD.
+    <div class="trace"><strong>原文对应：</strong>"Lucullus was executed by the Emperor Domitian in or shortly after <strong>93</strong> AD."<br>
+    <strong>答案：93</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"卢库卢斯可能住到大约公元______年\"。原文说卢库卢斯被处决（executed）是在公元93年或之后不久。如果宫殿是为他建的，他住到死——也就是大约93年。approximately = in or shortly after。<strong>数字题最简单：文中提到的年份数字就是答案。注意原文说\"in or shortly after 93\"，approximately 对应这个模糊范围。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Catuarus - his <strong>______</strong> was found there.
+    <div class="trace"><strong>原文对应：</strong>"Tiberius Claudius Catuarus, following the recent discovery of a <strong>gold ring</strong> belonging to him."<br>
+    <strong>答案：gold ring</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"卡图阿鲁斯——他的______在那里被发现\"。原文说最近发现了一枚属于他的金戒指（gold ring）。his = belonging to him，was found = discovery of。<strong>注意答案不超过两个词，\"gold ring\"正好两个词。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> A <strong>______</strong> has been built on the site to help protect it.
+    <div class="trace"><strong>原文对应：</strong>"A modern <strong>museum</strong> has been built incorporating most of the visible remains."<br>
+    <strong>答案：museum</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"遗址上建了一座______来帮助保护它\"。原文说现代博物馆（museum）已建成，包含了大部分可见遗迹。help protect it = preserve some of the remains / incorporating the visible remains。<strong>最后一段第一句就是答案——通常全文最后一题在文章最后一段找。</strong></div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">历史与征服</div>
+  <table class="vocab-table">
+    <tr><td class="en">conquest <span class="ipa">/ˈkɒŋkwest/</span> <span class="pos">n.</span></td><td class="cn">征服</td></tr>
+    <tr><td class="en">residence <span class="ipa">/ˈrezɪdəns/</span> <span class="pos">n.</span></td><td class="cn">住所</td></tr>
+    <tr><td class="en">executed <span class="ipa">/ˈeksɪkjuːtɪd/</span> <span class="pos">v.</span></td><td class="cn">处决</td></tr>
+    <tr><td class="en">authentic <span class="ipa">/ɔːˈθentɪk/</span> <span class="pos">adj.</span></td><td class="cn">正宗的、真实的</td></tr>
+    <tr><td class="en">invasion <span class="ipa">/ɪnˈveɪʒn/</span> <span class="pos">n.</span></td><td class="cn">入侵</td></tr>
+    <tr><td class="en">imperial <span class="ipa">/ɪmˈpɪəriəl/</span> <span class="pos">adj.</span></td><td class="cn">帝国的</td></tr>
+    <tr><td class="en">governor <span class="ipa">/ˈɡʌvənə(r)/</span> <span class="pos">n.</span></td><td class="cn">总督</td></tr>
+  </table>
+
+  <div class="vocab-group">发掘与发现</div>
+  <table class="vocab-table">
+    <tr><td class="en">excavated <span class="ipa">/ˈekskəveɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">发掘</td></tr>
+    <tr><td class="en">erected <span class="ipa">/ɪˈrektɪd/</span> <span class="pos">v.</span></td><td class="cn">建立</td></tr>
+    <tr><td class="en">systematically <span class="ipa">/ˌsɪstəˈmætɪkli/</span> <span class="pos">adv.</span></td><td class="cn">系统地</td></tr>
+    <tr><td class="en">preserve <span class="ipa">/prɪˈzɜːv/</span> <span class="pos">v.</span></td><td class="cn">保护</td></tr>
+  </table>
+
+  <div class="vocab-group">建筑与结构</div>
+  <table class="vocab-table">
+    <tr><td class="en">reconstructed <span class="ipa">/ˌriːkənˈstrʌktɪd/</span> <span class="pos">v.</span></td><td class="cn">重建</td></tr>
+    <tr><td class="en">abandoned <span class="ipa">/əˈbændənd/</span> <span class="pos">v.</span></td><td class="cn">废弃</td></tr>
+    <tr><td class="en">comprised <span class="ipa">/kəmˈpraɪzd/</span> <span class="pos">v.</span></td><td class="cn">包含</td></tr>
+    <tr><td class="en">monumental <span class="ipa">/ˌmɒnjuˈmentl/</span> <span class="pos">adj.</span></td><td class="cn">宏伟的</td></tr>
+    <tr><td class="en">equivalent <span class="ipa">/ɪˈkwɪvələnt/</span> <span class="pos">adj.</span></td><td class="cn">等同的</td></tr>
+    <tr><td class="en">demolished <span class="ipa">/dɪˈmɒlɪʃt/</span> <span class="pos">v.</span></td><td class="cn">拆除</td></tr>
+    <tr><td class="en">dismantled <span class="ipa">/dɪsˈmæntld/</span> <span class="pos">v.</span></td><td class="cn">拆解</td></tr>
+    <tr><td class="en">extensive <span class="ipa">/ɪkˈstensɪv/</span> <span class="pos">adj.</span></td><td class="cn">大规模的</td></tr>
+    <tr><td class="en">alterations <span class="ipa">/ˌɔːltəˈreɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">改造</td></tr>
+    <tr><td class="en">consisted of <span class="pos">phr.</span></td><td class="cn">由……组成</td></tr>
+    <tr><td class="en">ceremonial <span class="ipa">/ˌserɪˈməʊniəl/</span> <span class="pos">adj.</span></td><td class="cn">典礼的</td></tr>
+    <tr><td class="en">substantial <span class="ipa">/səbˈstænʃl/</span> <span class="pos">adj.</span></td><td class="cn">坚固的、大量的</td></tr>
+  </table>
+
+  <div class="vocab-group">年代与理论</div>
+  <table class="vocab-table">
+    <tr><td class="en">parallels <span class="ipa">/ˈpærəlelz/</span> <span class="pos">n.</span></td><td class="cn">对应、相似之处</td></tr>
+    <tr><td class="en">plausibly <span class="ipa">/ˈplɔːzəbli/</span> <span class="pos">adv.</span></td><td class="cn">合理地</td></tr>
+    <tr><td class="en">outlasted <span class="ipa">/ˌaʊtˈlɑːstɪd/</span> <span class="pos">v.</span></td><td class="cn">比……活得久</td></tr>
+    <tr><td class="en">proposed <span class="ipa">/prəˈpəʊzd/</span> <span class="pos">v.</span></td><td class="cn">提出</td></tr>
+    <tr><td class="en">incomplete <span class="ipa">/ˌɪnkəmˈpliːt/</span> <span class="pos">adj.</span></td><td class="cn">未完成的</td></tr>
+    <tr><td class="en">incorporating <span class="ipa">/ɪnˈkɔːpəreɪtɪŋ/</span> <span class="pos">v.</span></td><td class="cn">包含</td></tr>
+    <tr><td class="en">visible <span class="ipa">/ˈvɪzəbl/</span> <span class="pos">adj.</span></td><td class="cn">可见的</td></tr>
+  </table>
+
+  <p style="text-align:center;font-size:11px;color:#a09888;letter-spacing:1px;margin-top:16px;">PenguinBear English · 张老师</p>
+</div>
+
+</body>
+</html>

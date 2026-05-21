@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blockbuster Phenomenon · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 15 期</div>
+  <div class="main-title">Blockbuster Phenomenon</div>
+  <div class="main-sub">博物馆的"大片"现象</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    以前博物馆是收藏品的家，现在它们是排队三小时来看的"大片"。<br>
+    策展人变成经理，馆长不需要艺术学位，但要懂公关。<br>
+    问题是：当博物馆学会了做生意，它还剩下多少"文化"？
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 什么是"大片展"</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">A</span> Since the 1980s, the term '<span class="hl-en">blockbuster</span>' has become the fashionable word for <span class="hl-en">spectacular</span>, <span class="hl-en">high-profile</span> museum exhibitions that attract large crowds.</div>
+    <div class="bilingual-cn">自1980年代以来，"<span class="hl-cn">大片展</span>"一词成为<span class="hl-cn">壮观</span>、<span class="hl-cn">高调</span>、吸引大量观众的博物馆展览的时髦用语。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A blockbuster is a large-scale loan exhibition that people who normally don't go to museums will stand in line for hours to see.</div>
+    <div class="bilingual-cn">大片展是大型借展，平时不去博物馆的人也会排队数小时观看。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Once the museum that created the exhibition has shown it to its local market, it can be offered to other organizations for a fee.</div>
+    <div class="bilingual-cn">一旦创办展览的博物馆在本地市场展出后，就可以有偿提供给其他机构。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 附带效应</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">B</span> While partaking of the excitement of the blockbuster, visitors thus <span class="hl-en">lured</span> are likely to stay longer at the museum.</div>
+    <div class="bilingual-cn">在享受大片展的兴奋感的同时，被<span class="hl-cn">吸引</span>来的观众更可能在博物馆停留更久。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Betty Churcher summed up the new blockbuster <span class="hl-en">creed</span>: 'The <span class="hl-en">bonus</span> is that people come to see the blockbuster and they stay to look at the <span class="hl-en">permanent collection</span>, so you are getting <span class="hl-en">broader exposure</span> for your collection.'</div>
+    <div class="bilingual-cn">丘奇尔总结了新的"大片展<span class="hl-cn">信条</span>"："<span class="hl-cn">额外收获</span>是人们来看大片展，然后留下来看<span class="hl-cn">永久收藏</span>，这样你的收藏就得到了更<span class="hl-cn">广泛的曝光</span>。"</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 多元资金来源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">C</span> Museums currently operate under a system of <span class="hl-en">plural</span> funding: revenue from governments combined with revenue from <span class="hl-en">admission</span> charges and other activities.</div>
+    <div class="bilingual-cn">博物馆目前以<span class="hl-cn">多元</span>资金模式运作：政府拨款加上<span class="hl-cn">门票</span>收入和其他活动收入。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Maintaining and increasing visitor levels is thus <span class="hl-en">paramount</span> and involves providing regular exhibition changes and innovations.</div>
+    <div class="bilingual-cn">维持和增加参观人数因此<span class="hl-cn">至关重要</span>，需要定期更换展览和进行创新。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The visiting public have become known as <span class="hl-en">customers</span> rather than visitors.</div>
+    <div class="bilingual-cn">参观公众现在被称为<span class="hl-cn">顾客</span>而非访客。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="hl-en">Curators</span> are now administrators, and being a museum director no longer requires an Arts degree—but public relations skills are essential.</div>
+    <div class="bilingual-cn"><span class="hl-cn">策展人</span>现在成了管理者，博物馆馆长不再需要艺术学位——但公关技能必不可少。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 新博物馆学</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">D</span> The <span class="hl-en">convergence</span> of museums, heritage, tourism, profit-making and pleasure-giving has resulted in the new '<span class="hl-en">museology</span>'.</div>
+    <div class="bilingual-cn">博物馆、遗产、旅游、盈利和娱乐的<span class="hl-cn">汇聚</span>带来了新的"<span class="hl-cn">博物馆学</span>"。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This has given rise to much <span class="hl-en">debate</span> about whether it is appropriate to see museums primarily as tourist attractions.</div>
+    <div class="bilingual-cn">这引发了大量<span class="hl-cn">辩论</span>：将博物馆主要视为旅游景点是否恰当。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The words appearing in descriptions of blockbusters are 'less scholarly', 'non-elitist' and '<span class="hl-en">popularist</span>', while others extol the virtues of providing exhibitions that cater for a broad selection of the community.</div>
+    <div class="bilingual-cn">描述大片展时出现的词是"不太学术"、"非精英"和"<span class="hl-cn">大众主义</span>"，而另一些人则赞扬为广泛社区群体提供展览的好处。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Managers worldwide are looking for artful ways to <span class="hl-en">blend</span> culture and commerce, and blockbuster exhibitions are at the top of the list.</div>
+    <div class="bilingual-cn">全球管理者都在寻找巧妙<span class="hl-cn">融合</span>文化与商业的方式，大片展高居榜首。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 大片展的经济效益</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">E</span> According to the records of major museums, blockbusters do make money. It may be the money required to fix buildings that are in need of attention.</div>
+    <div class="bilingual-cn">根据主要博物馆的记录，大片展确实能赚钱。这些钱可能用于修复亟需修缮的建筑。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Creating or hiring a blockbuster has many positive <span class="hl-en">spin-offs</span>: crowds mean increased trade for shops, hotels, restaurants, transport and retailers.</div>
+    <div class="bilingual-cn">创办或租借大片展有许多积极<span class="hl-cn">附带效应</span>：人潮意味着商店、酒店、餐厅、交通和零售商的生意增加。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The argument that the arts provide sustained economic benefits has been well illustrated in <span class="hl-en">impact</span> studies in the USA and UK.</div>
+    <div class="bilingual-cn">艺术提供持续经济利益的论点在美英两国的<span class="hl-cn">影响</span>研究中得到了充分说明。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 高昂成本与竞争</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">F</span> Blockbusters require large capital <span class="hl-en">expenditure</span> and draw on resources across all branches. There is a Human Resource Management cost as well.</div>
+    <div class="bilingual-cn">大片展需要大量资本<span class="hl-cn">支出</span>，并调用所有部门的资源。还有人力资源管理的成本。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Everyone—from labourers to administrative staff—is required to perform <span class="hl-en">additional tasks</span>.</div>
+    <div class="bilingual-cn">从体力劳动者到行政人员，每个人都需要完成<span class="hl-cn">额外任务</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">As more institutions try their hand at staging blockbusters, it may be less likely that they will provide a <span class="hl-en">surplus</span> due to the <span class="hl-en">competitive</span> nature of the market.</div>
+    <div class="bilingual-cn">随着更多机构尝试举办大片展，由于市场的<span class="hl-cn">竞争</span>性质，它们产生<span class="hl-cn">盈余</span>的可能性可能会降低。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · 批评与风险</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">G</span> The blockbuster ideology has resulted in the false expectation that the <span class="hl-en">momentum</span> to stage blockbusters can be maintained continually.</div>
+    <div class="bilingual-cn">大片展理念导致了错误的期望——举办大片展的<span class="hl-cn">势头</span>可以持续保持。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Creating, mounting or hiring blockbusters is <span class="hl-en">exhausting</span>, with the real costs throughout an institution difficult to calculate.</div>
+    <div class="bilingual-cn">创办、筹备或租借大片展令人<span class="hl-cn">筋疲力竭</span>，整个机构的真实成本难以计算。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The 'shopkeeping' mentality and cost-benefit analysis, and a pure concentration on the bottom line, can <span class="hl-en">squeeze</span> <span class="hl-en">substance</span> out of an exhibition.</div>
+    <div class="bilingual-cn">"开店"心态和成本效益分析、以及对盈亏底线的纯粹关注，会把展览的<span class="hl-cn">实质内容</span><span class="hl-cn">挤</span>出去。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Taking out substance can be a recipe for blockbuster failure and therefore financial failure.</div>
+    <div class="bilingual-cn">去掉实质内容就是大片展失败的配方，从而也是财务失败的配方。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">H段 · 平衡之道</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">H</span> Perhaps the best <span class="hl-en">pathway</span> is one that balances both blockbusters and regular exhibitions.</div>
+    <div class="bilingual-cn">也许最佳<span class="hl-cn">路径</span>是平衡大片展和常规展览。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This middle ground may only work if you have enough space, and have alternative sources of funding to support the regular, less exciting fare.</div>
+    <div class="bilingual-cn">但这个中间地带只有在你有足够空间和其他资金来源来支持常规、不那么刺激的展览时才行得通。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Make sure that your regular activities and exhibitions are more <span class="hl-en">enduring</span>.</div>
+    <div class="bilingual-cn">确保你的常规活动和展览更<span class="hl-cn">持久</span>。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">blockbuster <span class="ipa">/ˈblɒkbʌstə(r)/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 轰动性作品、大片展</p>
+  <div class="word-use">
+    "The term '<strong>blockbuster</strong>' has become the fashionable word for spectacular museum exhibitions that attract large crowds."<br>
+    <span class="cn">"Blockbuster"成为吸引大量观众的壮观博物馆展览的时髦用语。</span>
+  </div>
+  <p>block（街区）+ buster（破坏者）= 原意是"能炸毁整个街区的炸弹"，引申为"轰动性大作"。原用于电影（大片），后借用到博物馆展览。这个词本身就是一个文化现象的名称。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a huge hit → "Avatar was a blockbuster movie."</p>
+  </div>
+  <div class="gen-quote">你最近看过的 blockbuster 是什么？《哪吒》？《阿凡达》？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">paramount <span class="ipa">/ˈpærəmaʊnt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 至关重要的、至高无上的</p>
+  <div class="word-use">
+    "Maintaining and increasing visitor levels is <strong>paramount</strong>."<br>
+    <span class="cn">维持和增加参观人数至关重要。</span>
+  </div>
+  <p>para（超越）+ mount（山）= 超越山峰的 = 最重要的。比 important 或 crucial 更强——有"压倒一切的重要性"的意思。名词/动词 mount 是"攀登/安装"，文中还有 mounting an exhibition（筹备展览）的用法。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">most important → "Safety is of paramount importance."</p>
+  </div>
+  <div class="gen-quote">对你来说，什么是 paramount？考试？健康？还是每天能睡够？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">convergence <span class="ipa">/kənˈvɜːdʒəns/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 汇聚、融合</p>
+  <div class="word-use">
+    "The <strong>convergence</strong> of museums, heritage, tourism, profit-making and pleasure-giving has resulted in the new 'museology'."<br>
+    <span class="cn">博物馆、遗产、旅游、盈利和娱乐的汇聚带来了新的"博物馆学"。</span>
+  </div>
+  <p>con（一起）+ verge（转向）+ ence = 转向同一个方向。动词 converge（汇聚）。反义词 divergence（分歧）。文中描述了五个领域的 convergence——以前博物馆就是博物馆，现在和旅游、商业、娱乐交织在一起了。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">coming together → "The convergence of art and technology created new forms of entertainment."</p>
+  </div>
+  <div class="gen-quote">你有没有发现什么领域在 convergence？比如手机和相机？教育和游戏？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">surplus <span class="ipa">/ˈsɜːpləs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 盈余、过剩</p>
+  <div class="word-use">
+    "If the bottom line is profit, blockbusters do make money. But due to competition, it may be less likely that they will provide a <strong>surplus</strong>."<br>
+    <span class="cn">如果底线是利润，大片展确实赚钱。但由于竞争，它们产生盈余的可能性可能会降低。</span>
+  </div>
+  <p>sur（超过）+ plus（加）= 超出了所需的量。反义词 deficit（赤字/不足）。文中讨论的核心问题：blockbusters 到底能不能产生 surplus 来补贴常规展览？</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">extra money left over → "After paying all the bills, we had a small surplus."</p>
+  </div>
+  <div class="gen-quote">你每个月有 surplus 吗？零花钱花完还剩多少？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">momentum <span class="ipa">/məˈmentəm/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 势头、动力</p>
+  <div class="word-use">
+    "The blockbuster ideology has resulted in the false expectation that the <strong>momentum</strong> can be maintained continually."<br>
+    <span class="cn">大片展理念导致了错误的期望——势头可以持续保持。</span>
+  </div>
+  <p>物理学术语 = 动量（质量×速度）。引申为"发展势头"。maintain momentum = 保持势头。文章说这是一个 false expectation——你不可能一直办大片展还一直成功，因为太累、太贵、市场竞争太激烈。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">force that keeps going → "The team gained momentum after winning three games in a row."</p>
+  </div>
+  <div class="gen-quote">你学英语有没有 momentum 的时候？比如连续打卡30天停不下来？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">博物馆运营词汇</div>
+
+  <p>这篇文章的核心是博物馆从"文化机构"向"商业企业"的转变：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">plural funding</strong> — 多元资金：政府拨款+门票+其他活动的收入模式</p>
+    <p><strong style="color:#5a7a4a;">admission charges</strong> — 门票收费：入场费收入</p>
+    <p><strong style="color:#5a7a4a;">customers</strong> — 顾客：访客变成了消费者</p>
+    <p><strong style="color:#5a7a4a;">curators</strong> — 策展人：从学者变成了管理者</p>
+    <p><strong style="color:#5a7a4a;">permanent collection</strong> — 永久收藏：博物馆的根基</p>
+    <p><strong style="color:#5a7a4a;">blockbuster</strong> — 大片展：吸引观众的利器</p>
+  </div>
+
+  <p>注意这些词的变化：visitors → customers, curators → administrators, culture → commerce。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">money from different places / entry fee / buyers / art keepers / always-there stuff / big show</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">利弊分析的词汇</div>
+
+  <p>这篇雅思文章本身就是一篇利弊分析（advantages vs disadvantages），这是写议论文的经典结构：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">bonus / spin-offs</strong> — 额外收益/附带效应</p>
+    <p><strong style="color:#5a7a4a;">surplus</strong> — 盈余：赚钱的部分</p>
+    <p><strong style="color:#5a7a4a;">expenditure</strong> — 支出：成本方面</p>
+    <p><strong style="color:#5a7a4a;">exhausting</strong> — 筋疲力竭：人力上的代价</p>
+    <p><strong style="color:#5a7a4a;">squeeze out substance</strong> — 挤出实质：内容被商业化掏空</p>
+    <p><strong style="color:#5a7a4a;">recipe for failure</strong> — 失败的配方：去掉实质内容=失败</p>
+  </div>
+
+  <p>如果你写雅思作文讨论"商业化对文化的影响"，这些词就是你的词汇弹药库。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">extra good things / leftover money / money spent / very tiring / take away the real stuff / way to fail</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · no longer requires... but... are essential</h4>
+    <p><strong>原文：</strong>"Being a museum director no longer requires an Arts degree—but public relations skills are essential if the museum is going to compete."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A no longer requires X but Y is/are essential</p>
+    <p>这是一个"旧标准被新标准取代"的结构——"不再需要X，但Y必不可少"。破折号加强了转折的语气，强调变化之大。馆长不需要懂艺术了，但要会公关——一句话概括了博物馆商业化带来的角色转变。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Being a good teacher no longer requires just subject knowledge—but the ability to connect with students is essential."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · This has given rise to much debate about whether...</h4>
+    <p><strong>原文：</strong>"This has given rise to much debate about whether it is appropriate to see museums primarily as tourist attractions."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> This has given rise to much debate about whether + 争议观点</p>
+    <p>"give rise to" = 引发/导致。"much debate about whether..." = 关于"是否……"的激烈争论。这是一个引出争议话题的标准句式，在雅思写作 Task 2 中非常有用。whether 后面接一个完整从句。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The rise of online learning has given rise to much debate about whether traditional classrooms are still necessary."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · while others extol the virtues of...</h4>
+    <p><strong>原文：</strong>"...while others extol the virtues of encouraging scholars to co-operate on projects, and to provide exhibitions that cater for a broad selection of the community."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> While others extol the virtues of + 正面做法</p>
+    <p>"extol the virtues of..." = 极力赞扬……的好处。这是一个高级表达，比简单的 "praise" 更正式、更有力。注意两个并列的 to do：to co-operate and to provide，说明具体的"好处"是什么。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "While some criticise social media, others extol the virtues of connecting people across the globe."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · a recipe for failure</h4>
+    <p><strong>原文：</strong>"Taking out substance can be a recipe for blockbuster failure and therefore financial failure."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A + be a recipe for + B（负面结果）</p>
+    <p>"a recipe for..." 原意是"……的食谱/配方"，引申为"必然导致……"。通常接负面结果：a recipe for disaster / a recipe for failure。文中"therefore"连接了两个层次：展览失败 → 财务失败，因果递进。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Ignoring customer feedback is a recipe for business failure."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · Perhaps the best pathway is one that balances...</h4>
+    <p><strong>原文：</strong>"Perhaps the best pathway is one that balances both blockbusters and regular exhibitions."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Perhaps the best + 路径 + is one that balances + A and B</p>
+    <p>"Perhaps" 放在句首让语气不绝对——"也许"最好的办法是……。最后一段用这个句式给出了文章的结论：不是完全拒绝商业化，也不是完全拥抱大片展，而是 balance。one that 代替了 "the pathway that"，避免重复。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Perhaps the best approach is one that balances academic study with practical experience."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–4 · 段落匹配</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Which paragraph contains the following information? NB You may use any letter more than once.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> the reason why museum directors need to constantly alter and update their exhibits
+    <div class="trace"><strong>答案：C</strong> C段："Maintaining and increasing visitor levels is thus paramount and involves providing regular exhibition changes and innovations."<br></div>
+    <div class="explain"><strong>讲解：</strong>reason why = 多元资金模式导致博物馆必须维持/增加参观人数 → 所以需要经常更换展览。"thus" 在这里连接了原因（资金模式）和结果（要经常换展）。原因其实在 C 段第一句（plural funding），结果在第二句。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> mention of the length of time people will queue to see a blockbuster
+    <div class="trace"><strong>答案：A</strong> A段："people who normally don't go to museums will stand in line for hours to see"<br></div>
+    <div class="explain"><strong>讲解：</strong>length of time = for hours。queue = stand in line。A段给出了 blockbuster 的定义，其中包含了"排队数小时"这个特征。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> terms that people have used when referring to blockbusters
+    <div class="trace"><strong>答案：D</strong> D段："'less scholarly', 'non-elitist' and 'popularist'"<br></div>
+    <div class="explain"><strong>讲解：</strong>terms = words（原文用的就是"words"）。D段列出了人们描述 blockbusters 时用的三个标签：不太学术的、非精英的、大众主义的。同时也提了另一方的观点（extol virtues）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> the various ways that institutions like museums get financial support
+    <div class="trace"><strong>答案：C</strong> C段："operate under a system of plural funding: revenue from governments combined with revenue from admission charges and other activities"<br></div>
+    <div class="explain"><strong>讲解：</strong>various ways = plural funding（多元资金）。两种来源：政府拨款 + 门票和其他活动收入。注意 NB 提示"可以用同一个字母多次"——Q1和Q4都是C段。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 5–8 · 句子填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">NO MORE THAN THREE WORDS from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> These days, museum visitors tend to be referred to as __________.
+    <div class="trace"><strong>原文对应：</strong>C段："the visiting public have become known as <strong>customers</strong> rather than visitors"<br>
+    <strong>答案：customers</strong></div>
+    <div class="explain"><strong>讲解：</strong>be referred to as = have become known as。museum visitors → customers。这个用词变化反映了博物馆的商业化转变。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Museum curators now need __________ rather than academic qualifications.
+    <div class="trace"><strong>原文对应：</strong>C段："being a museum director no longer requires an Arts degree—but <strong>public relations skills</strong> are essential"<br>
+    <strong>答案：public relations skills</strong></div>
+    <div class="explain"><strong>讲解：</strong>rather than = no longer requires。academic qualifications = Arts degree。现在需要的是 public relations skills（公关技能）。注意答案是三个词。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> The linking of a range of public institutions that entertain the public is known as __________.
+    <div class="trace"><strong>原文对应：</strong>D段："The convergence of museums, heritage, tourism, profit-making and pleasure-giving has resulted in the <strong>new 'museology'</strong>"<br>
+    <strong>答案：new museology</strong></div>
+    <div class="explain"><strong>讲解：</strong>linking = convergence。a range of public institutions that entertain the public = museums, heritage, tourism, profit-making and pleasure-giving。resulted in = known as。答案是 "new museology"（两个词，原文中带引号）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> There is discussion about whether museums can be regarded in the same way as other __________.
+    <div class="trace"><strong>原文对应：</strong>D段："much debate about whether it is appropriate to see museums primarily as <strong>tourist attractions</strong>"<br>
+    <strong>答案：tourist attractions</strong></div>
+    <div class="explain"><strong>讲解：</strong>discussion = debate。can be regarded in the same way as = see... as。other tourist attractions——把博物馆看作和其他旅游景点一样的东西，正是引发争论的核心问题。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 9–10 · 优点双选</p>
+
+  <div class="q-card">
+    <span class="q-label">Q9+10</span> Which TWO advantages of blockbusters are mentioned?
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. Some of the money they raise can be used for structural repairs.<br>
+      B. They can provide funds to help support amateur artists.<br>
+      C. Local services benefit from the extra business they bring about.<br>
+      D. They encourage overseas workers into the local area.<br>
+      E. They raise employee performance levels.
+    </div>
+    <div class="trace"><strong>答案：A 和 C</strong></div>
+    <div class="explain"><strong>讲解：</strong>A对应E段："fix buildings that are in need of attention"（修建筑=structural repairs）。C对应E段："increased trade for shops, hotels, restaurants, transport and retailers"（本地服务业受益=local services benefit）。注意这是"选两个"的题型，多选或少选都不得分。<br>
+    <strong>陷阱提示：</strong>B（资助业余艺术家）未提及。D（吸引海外劳工）未提及。E（提高员工绩效）未提及。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 11–13 · 缺点三选</p>
+
+  <div class="q-card">
+    <span class="q-label">Q11+12+13</span> Which THREE disadvantages of blockbusters are mentioned?
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. They do not suit museum management styles.<br>
+      B. Specialist business advice has to be paid for.<br>
+      C. They involve an increased workload for personnel.<br>
+      D. They do not increase overall annual visitor numbers.<br>
+      E. They are very tiring to put on.<br>
+      F. What is popular in one country may not be popular in another.<br>
+      G. The content can be weakened through financial pressure.
+    </div>
+    <div class="trace"><strong>答案：C、E 和 G</strong></div>
+    <div class="explain"><strong>讲解：</strong>C对应F段："Everyone is required to perform additional tasks"（工作量大=increased workload）。E对应G段："Creating, mounting or hiring blockbusters is exhausting"（筋疲力竭=very tiring）。G对应G段："shopkeeping mentality... can squeeze substance out of an exhibition"（内容被削弱=content weakened through financial pressure）。<br>
+    <strong>陷阱提示：</strong>这是"选三个"的题型。A、B、D、F虽然在常识中可能说得通，但原文没有提到。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">大片展特征</div>
+  <table class="vocab-table">
+    <tr><td class="en">blockbuster <span class="ipa">/ˈblɒkbʌstə(r)/</span> <span class="pos">n.</span></td><td class="cn">轰动性大作、大片展</td></tr>
+    <tr><td class="en">spectacular <span class="ipa">/spekˈtækjələ(r)/</span> <span class="pos">adj.</span></td><td class="cn">壮观的</td></tr>
+    <tr><td class="en">high-profile <span class="pos">adj.</span></td><td class="cn">高调的</td></tr>
+    <tr><td class="en">lured <span class="ipa">/lʊəd/</span> <span class="pos">v.</span></td><td class="cn">吸引</td></tr>
+    <tr><td class="en">creed <span class="ipa">/kriːd/</span> <span class="pos">n.</span></td><td class="cn">信条</td></tr>
+    <tr><td class="en">bonus <span class="ipa">/ˈbəʊnəs/</span> <span class="pos">n.</span></td><td class="cn">额外收获</td></tr>
+    <tr><td class="en">permanent collection <span class="pos">phr.</span></td><td class="cn">永久收藏</td></tr>
+    <tr><td class="en">broader exposure <span class="pos">phr.</span></td><td class="cn">更广泛的曝光</td></tr>
+  </table>
+
+  <div class="vocab-group">博物馆运营</div>
+  <table class="vocab-table">
+    <tr><td class="en">plural <span class="ipa">/ˈplʊərəl/</span> <span class="pos">adj.</span></td><td class="cn">多元的</td></tr>
+    <tr><td class="en">admission <span class="ipa">/ədˈmɪʃn/</span> <span class="pos">n.</span></td><td class="cn">入场、门票</td></tr>
+    <tr><td class="en">paramount <span class="ipa">/ˈpærəmaʊnt/</span> <span class="pos">adj.</span></td><td class="cn">至关重要的</td></tr>
+    <tr><td class="en">customers <span class="ipa">/ˈkʌstəməz/</span> <span class="pos">n.</span></td><td class="cn">顾客</td></tr>
+    <tr><td class="en">curators <span class="ipa">/kjʊˈreɪtəz/</span> <span class="pos">n.</span></td><td class="cn">策展人</td></tr>
+    <tr><td class="en">impact <span class="ipa">/ˈɪmpækt/</span> <span class="pos">n.</span></td><td class="cn">影响</td></tr>
+  </table>
+
+  <div class="vocab-group">融合与辩论</div>
+  <table class="vocab-table">
+    <tr><td class="en">convergence <span class="ipa">/kənˈvɜːdʒəns/</span> <span class="pos">n.</span></td><td class="cn">汇聚</td></tr>
+    <tr><td class="en">museology <span class="ipa">/ˌmjuːziˈɒlədʒi/</span> <span class="pos">n.</span></td><td class="cn">博物馆学</td></tr>
+    <tr><td class="en">debate <span class="ipa">/dɪˈbeɪt/</span> <span class="pos">n.</span></td><td class="cn">辩论</td></tr>
+    <tr><td class="en">popularist <span class="ipa">/ˈpɒpjələrɪst/</span> <span class="pos">adj.</span></td><td class="cn">大众主义的</td></tr>
+    <tr><td class="en">blend <span class="ipa">/blend/</span> <span class="pos">v.</span></td><td class="cn">融合</td></tr>
+  </table>
+
+  <div class="vocab-group">成本与风险</div>
+  <table class="vocab-table">
+    <tr><td class="en">expenditure <span class="ipa">/ɪkˈspendɪtʃə(r)/</span> <span class="pos">n.</span></td><td class="cn">支出</td></tr>
+    <tr><td class="en">additional tasks <span class="pos">phr.</span></td><td class="cn">额外任务</td></tr>
+    <tr><td class="en">competitive <span class="ipa">/kəmˈpetətɪv/</span> <span class="pos">adj.</span></td><td class="cn">竞争的</td></tr>
+    <tr><td class="en">spin-offs <span class="ipa">/ˈspɪnɒfs/</span> <span class="pos">n.</span></td><td class="cn">附带效应</td></tr>
+    <tr><td class="en">surplus <span class="ipa">/ˈsɜːpləs/</span> <span class="pos">n.</span></td><td class="cn">盈余</td></tr>
+    <tr><td class="en">momentum <span class="ipa">/məˈmentəm/</span> <span class="pos">n.</span></td><td class="cn">势头</td></tr>
+    <tr><td class="en">exhausting <span class="ipa">/ɪɡˈzɔːstɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">筋疲力竭的</td></tr>
+    <tr><td class="en">squeeze <span class="ipa">/skwiːz/</span> <span class="pos">v.</span></td><td class="cn">挤压</td></tr>
+    <tr><td class="en">substance <span class="ipa">/ˈsʌbstəns/</span> <span class="pos">n.</span></td><td class="cn">实质内容</td></tr>
+    <tr><td class="en">pathway <span class="ipa">/ˈpɑːθweɪ/</span> <span class="pos">n.</span></td><td class="cn">路径</td></tr>
+    <tr><td class="en">enduring <span class="ipa">/ɪnˈdjʊərɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">持久的</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

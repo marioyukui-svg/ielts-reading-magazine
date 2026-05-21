@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Drama Project · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 11 期</div>
+  <div class="main-title">University Drama Project</div>
+  <div class="main-sub">一场大学的戏剧实验</div>
+  <div class="badge">雅思阅读 · 难度 低</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    六个人，三对爱人，同一个剧本。<br>
+    没有导演，没有等级，靠投票做决定。<br>
+    三个晚上，演出了三个不一样的世界。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 项目的起源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">A</span> This project was born from discussions I had with other drama students about the kind of theatre productions we'd like to create.</div>
+    <div class="bilingual-cn">这个项目源于我和其他戏剧学生关于想创作什么样戏剧的讨论。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Although we had previously been involved in various university productions where we took on specific roles, we now wanted to take a <span class="hl-en">collaborative</span> approach that was new to all of us.</div>
+    <div class="bilingual-cn">虽然我们之前参与过各种大学制作并担任了特定角色，但现在我们想采取一种大家都没尝试过的<span class="hl-cn">合作</span>方式。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We wanted a project in which every voice would carry <span class="hl-en">equal weight</span> and everyone would be able to <span class="hl-en">contribute</span> to every aspect of the show.</div>
+    <div class="bilingual-cn">我们想要一个每个声音都<span class="hl-cn">权重相等</span>、每个人都能为演出的每个方面做出<span class="hl-cn">贡献</span>的项目。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We decided that the way to achieve this feeling of collaboration would be to concentrate on the <span class="hl-en">process</span> by which the work <span class="hl-en">emerged</span> during auditions and rehearsals.</div>
+    <div class="bilingual-cn">我们决定，实现这种合作感的方法是专注于作品在试镜和排练中<span class="hl-cn">涌现</span>的<span class="hl-cn">过程</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We chose a play that we felt allowed varied <span class="hl-en">interpretations</span> – Harold Pinter's <em>The Lover</em>, a modern one-act play with just two characters.</div>
+    <div class="bilingual-cn">我们选了一部我们认为能容纳多元<span class="hl-cn">解读</span>的剧本——品特的话剧《情人》，一部只有两个角色的现代独幕剧。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We decided we would use six actors cast as three different couples, and each pair would have a turn to perform on one of the three nights.</div>
+    <div class="bilingual-cn">我们决定用六名演员组成三对不同的情侣，每对轮流在三个晚上中的一个演出。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 试镜</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">B</span> The next step was to hold <span class="hl-en">auditions</span> in order to find six actors who felt the same way about the project as we did.</div>
+    <div class="bilingual-cn">下一步是举行<span class="hl-cn">试镜</span>，找到六个与我们对项目有同感的演员。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We were anxious not to create an "us-and-them" feeling to the auditions, since <span class="hl-en">collective ownership</span> of the project was <span class="hl-en">crucial</span> to our ideas.</div>
+    <div class="bilingual-cn">我们很担心试镜中产生"我们和他们"的感觉，因为项目的<span class="hl-cn">集体所有权</span>对我们的理念至关<span class="hl-cn">重要</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">So we ran the first round of auditions as a series of <span class="hl-en">workshops</span>, which we kept very <span class="hl-en">informal</span> and relaxed.</div>
+    <div class="bilingual-cn">所以第一轮试镜我们办成了一系列<span class="hl-cn">工作坊</span>，非常<span class="hl-cn">非正式</span>和轻松。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Then we recalled fifteen actors for the second round of auditions, where we wanted the reactions and ideas to flow and be explored in the form of a <span class="hl-en">discussion</span>.</div>
+    <div class="bilingual-cn">然后我们召回15名演员进行第二轮试镜，我们希望以<span class="hl-cn">讨论</span>形式让反应和想法流动起来并被探索。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We were looking for actors who could encourage other people's ideas but who were also <span class="hl-en">eager</span> to input their own thoughts.</div>
+    <div class="bilingual-cn">我们寻找的是能鼓励他人想法、同时自己也<span class="hl-cn">渴望</span>提出见解的演员。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Possibly the hardest part of the whole process was sitting down afterwards and deciding on the final six actors.</div>
+    <div class="bilingual-cn">整个过程中最困难的部分可能就是之后坐下来确定最后六名演员。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 早期排练</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">C</span> Our initial <span class="hl-en">rehearsals</span> were dedicated to creating a strong group <span class="hl-en">dynamic</span> and to exploring some of the themes of the play without explicit reference to the script.</div>
+    <div class="bilingual-cn">我们的初期<span class="hl-cn">排练</span>专注于创造强大的团体<span class="hl-cn">氛围</span>，以及在不直接参照剧本的情况下探索剧本主题。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">One of the strongest tools we used for this was <span class="hl-en">freewriting</span> – an exercise in which one person would read out a list of unconnected words and the rest would clear their minds and simply write something in response.</div>
+    <div class="bilingual-cn">我们使用的强有力的工具之一是<span class="hl-cn">自由写作</span>——一个人朗读一串不相关的词，其他人清空大脑，简单地写点什么来回应。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We found it helped us to gain <span class="hl-en">insight</span> into the different ways our minds work, and got to know each other very well, very quickly.</div>
+    <div class="bilingual-cn">我们发现它帮助我们获得了对自己思维方式差异的<span class="hl-cn">洞察</span>，而且迅速深入地了解了彼此。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 剧本阶段与分组</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">D</span> It was only during the next phase of rehearsals that we finally began to work with the <span class="hl-en">script</span>.</div>
+    <div class="bilingual-cn">直到下一阶段排练，我们才终于开始使用<span class="hl-cn">剧本</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We had not yet decided on the <span class="hl-en">pairings</span> for the six actors at this point.</div>
+    <div class="bilingual-cn">此时我们还没决定六名演员的<span class="hl-cn">配对</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The whole team finally decided on the pairings by a <span class="hl-en">vote</span>, and it was a <span class="hl-en">unanimous</span> decision.</div>
+    <div class="bilingual-cn">整个团队通过<span class="hl-cn">投票</span>决定了配对，是一个<span class="hl-cn">一致同意</span>的决定。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The casting felt more <span class="hl-en">natural</span> than in any other show I've worked on, and the early dynamic was <span class="hl-en">crucial</span> in giving us three strong onstage relationships.</div>
+    <div class="bilingual-cn">选角比我参与过的任何演出都更<span class="hl-cn">自然</span>，早期建立的氛围对我们建立三组强大的舞台关系至关<span class="hl-cn">重要</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 宣传与布景</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">E</span> The <span class="hl-en">publicity</span> was the responsibility of one team member, but she asked everyone what they thought would be effective and made several different <span class="hl-en">versions</span>.</div>
+    <div class="bilingual-cn"><span class="hl-cn">宣传</span>由一名团员负责，但她征求了大家的意见，做了几个不同的<span class="hl-cn">版本</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The stage set was left more to the individual pairs, but since much of the later rehearsals involved observing and <span class="hl-en">feeding back</span> on performances, everyone was able to help with set design.</div>
+    <div class="bilingual-cn">布景更多留给各组演员自己决定，但由于后期排练很大部分是观察和<span class="hl-cn">反馈</span>各组的表演，每个人都能帮忙设计布景。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We initially planned that each pair would use the same stage set, but due to the different ways they interpreted the script, it became important for the set to be <span class="hl-en">adapted</span> for each couple.</div>
+    <div class="bilingual-cn">我们最初计划每组使用相同布景，但由于各组对剧本的解读不同，布景需要为每对演员<span class="hl-cn">调整</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 演出效果</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">F</span> In the final performances, it was surprising that despite the collaborative nature of the project, a range of very different <span class="hl-en">interpretations</span> emerged.</div>
+    <div class="bilingual-cn">最终的演出中令人惊讶的是，尽管项目是合作性质的，却涌现出了各种不同的<span class="hl-cn">诠释</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This is partly due to the <span class="hl-en">tragicomic</span> nature of Pinter's text, which allowed the actors to <span class="hl-en">exploit</span> these two <span class="hl-en">disparate</span> elements to different degrees.</div>
+    <div class="bilingual-cn">这要部分归因于品特剧本的<span class="hl-cn">悲喜剧</span>特质，让演员可以在不同程度上<span class="hl-cn">利用</span>这两个<span class="hl-cn">迥异</span>的元素。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · 问答环节</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">G</span> The <span class="hl-en">question-and-answer</span> session held after the show was perhaps the most <span class="hl-en">rewarding</span> part of the project.</div>
+    <div class="bilingual-cn">演出后的<span class="hl-cn">问答</span>环节可能是整个项目最<span class="hl-cn">有收获</span>的部分。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The questions the audience asked were interesting and <span class="hl-en">insightful</span>, and made everyone think about what we'd been doing, what we'd wanted to achieve and whether we'd achieved it.</div>
+    <div class="bilingual-cn">观众的问题有趣且<span class="hl-cn">有洞察力</span>，让每个人思考我们做了什么、我们想实现什么、以及是否实现了。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We were asked about our collaborative <span class="hl-en">ethic</span>, the different shows, how we overcame the "production-team-versus-cast" divide, and how we would continue.</div>
+    <div class="bilingual-cn">观众问了我们关于合作<span class="hl-cn">理念</span>、不同演出的差异、如何克服"制作团队vs演员"的分歧，以及未来如何继续。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">collaborative <span class="ipa">/kəˈlæbərətɪv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 合作的</p>
+  <div class="word-use">
+    "We wanted to take a <strong>collaborative</strong> approach that was new to all of us."<br>
+    <span class="cn">我们想采取一种大家都没尝试过的合作方式。</span>
+  </div>
+  <p>collaborate（合作）+ ive（形容词后缀）= 合作的。co（一起）+ labor（劳动）+ ate = 一起干活。名词 collaboration，动词 collaborate。整篇文章都在讲这一种工作方式。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">working together → "We did a collaborative project on ancient Egypt."</p>
+  </div>
+  <div class="gen-quote">你有没有做过 collaborative 的项目？小组作业算不算？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">emerge <span class="ipa">/ɪˈmɜːdʒ/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 浮现、涌现</p>
+  <div class="word-use">
+    "Concentrate on the process by which the work <strong>emerged</strong> during auditions and rehearsals."<br>
+    <span class="cn">关注作品在试镜和排练中涌现的过程。</span>
+  </div>
+  <p>e（向外）+ merge（沉入）= 从里面浮出来。emerge from = 从……中浮现。名词 emergence。雅思高频词——不光是"出现"，还有"在过程中逐渐显现"的意思。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">come out / appear → "The sun emerged from behind the clouds."</p>
+  </div>
+  <div class="gen-quote">你早上从被窝里 emerge 的时候，需要多久？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">dynamic <span class="ipa">/daɪˈnæmɪk/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词/形容词 · 动态、氛围；有活力的</p>
+  <div class="word-use">
+    "Our initial rehearsals were dedicated to creating a strong group <strong>dynamic</strong>."<br>
+    <span class="cn">初期排练专注于创造强大的团体氛围。</span>
+  </div>
+  <p>dynamic 作名词 = 一群人之间的互动关系和氛围（文中用法）。作形容词 = 有动力的、充满活力的。同一个词两种用法都很常见。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">the way people work together → "The dynamic in our group was really positive."</p>
+  </div>
+  <div class="gen-quote">你们班上的 group dynamic 怎么样？有没有谁总是说话、谁总是不说话？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">unanimous <span class="ipa">/juːˈnænɪməs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 一致同意的</p>
+  <div class="word-use">
+    "The whole team decided on the pairings by a vote, and it was <strong>unanimous</strong>."<br>
+    <span class="cn">整个团队投票决定了配对，结果一致同意。</span>
+  </div>
+  <p>unan（一）+ imous（心意）= 一条心。un（uni=一）+ anim（精神/心意）= 大家心意一致。反义词 divided（有分歧的）。名词 unanimity。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">everyone agrees → "The decision to go to the beach was unanimous."</p>
+  </div>
+  <div class="gen-quote">你家吃饭选餐厅的时候，有没有过 unanimous 的决定？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">insight <span class="ipa">/ˈɪnsaɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 洞察、深刻理解</p>
+  <div class="word-use">
+    "We found it helped us to gain <strong>insight</strong> into the different ways our minds work."<br>
+    <span class="cn">我们发现它帮我们洞察了自己思维方式的不同。</span>
+  </div>
+  <p>in（向内）+ sight（视力）= 看到内在的东西。不只是"看见"，而是"看穿了"。gain insight into = 对……有了深刻理解。insightful（有洞察力的）是文中出现的形容词形式。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a deep understanding → "The book gave me insight into how bees communicate."</p>
+  </div>
+  <div class="gen-quote">你有没有过一个突然的 insight？比如突然理解了一道题、一个人？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">戏剧制作流程词汇</div>
+
+  <p>这篇文章按时间顺序讲了一个戏剧项目从无到有的过程，这些词就是这条线的关键节点：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">audition</strong> — 试镜：挑选演员的环节</p>
+    <p><strong style="color:#5a7a4a;">workshop</strong> — 工作坊：非正式的工作方式</p>
+    <p><strong style="color:#5a7a4a;">rehearsal</strong> — 排练：演出前的准备阶段</p>
+    <p><strong style="color:#5a7a4a;">script</strong> — 剧本：演出的文本基础</p>
+    <p><strong style="color:#5a7a4a;">publicity</strong> — 宣传：让观众知道的物料</p>
+    <p><strong style="color:#5a7a4a;">stage set</strong> — 布景：舞台上的视觉环境</p>
+  </div>
+
+  <p>从 audition 到 performance，戏剧制作的每一步都被这篇文章覆盖了。记住这些词，就记住了整篇文章的骨架。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">try-out / practice / words of the play / ads / stage</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">合作与决策词汇</div>
+
+  <p>这篇文章的核心思想是"平等合作"，这几个关键词反复出现：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">collaborative</strong> — 合作的：人人参与的工作方式</p>
+    <p><strong style="color:#5a7a4a;">equal weight</strong> — 权重相等：每个声音同等重要</p>
+    <p><strong style="color:#5a7a4a;">collective ownership</strong> — 集体所有权：项目属于每一个人</p>
+    <p><strong style="color:#5a7a4a;">vote</strong> — 投票：做决定的方式</p>
+    <p><strong style="color:#5a7a4a;">unanimous</strong> — 一致同意：大家意见完全一致</p>
+    <p><strong style="color:#5a7a4a;">feeding back</strong> — 反馈：互相观察并提出建议</p>
+  </div>
+
+  <p>对比一下传统戏剧制作（导演说了算）和这个项目的做法——每个环节都用合作代替了等级。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">working together / fair / everyone owns it / pick / everyone says yes / telling each other what we think</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · be born from = 源于</h4>
+    <p><strong>原文：</strong>"This project was born from discussions I had with other drama students about the kind of theatre productions we'd like to create."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A be born from B = A 源于 B</p>
+    <p>"be born from" 比 "come from" 或 "originate from" 更生动——好像项目是一个有生命的东西，从讨论中被"生"了出来。后面接了一个长长的定语："discussions I had with... about... we'd like..."，一层层往下推进。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The idea was born from a casual conversation between two friends over coffee."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · Although... we now wanted...</h4>
+    <p><strong>原文：</strong>"Although we had previously been involved in various university productions where we took on specific roles, we now wanted to take a collaborative approach that was new to all of us."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Although + 过去经验 + 现在想做的事</p>
+    <p>"Although" 引出一个让步——承认过去做过什么，但强调现在想要改变。这是雅思写作Task 2中"过去vs现在"对比结构的常用手段。注意：过去的经历用过去完成时（had been involved），现在的愿望用过去时（wanted）。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Although I had always studied alone, I now wanted to try group study sessions."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · the hardest part of... was...</h4>
+    <p><strong>原文：</strong>"Possibly the hardest part of the whole process was sitting down afterwards and deciding on the final six actors."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The + 最高级 + part of + X + was + doing Y</p>
+    <p>"Possibly" 放在句首让语气不那么绝对（"也许是最难的"），比直接说"the hardest was"更自然。后面跟了两个并列的动名词：sitting down and deciding on——两个动作合在一起构成了"最难的部分"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Possibly the hardest part of learning English was sitting down every day and actually opening the textbook."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · ... and it was a unanimous decision</h4>
+    <p><strong>原文：</strong>"The whole team finally decided on the pairings of the actors by a vote, and, miraculously, it was a unanimous decision."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A decided B by a vote, and it was a unanimous decision</p>
+    <p>"miraculously" 插在中间，表达了一种惊喜感——投票结果全部一致，连作者自己都没想到。这种用副词表达态度的写法比直接说"everyone agreed"更有感情色彩。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The committee chose the winner by a vote, and, surprisingly, it was a unanimous decision."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · what we'd been doing / what we'd wanted / whether we'd achieved</h4>
+    <p><strong>原文：</strong>"...made everyone think about what we'd been doing, what we'd wanted to achieve and whether we'd achieved it."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> think about + what/where/whether + 从句（三个并列的反思问题）</p>
+    <p>三个并列的间接疑问句层层推进：做了什么（过去事实）→ 想做什么（过去愿望）→ 是否做到了（过去的结果）。这种三连问结构在总结性段落中非常有力量。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The review made us think about what we'd learned, what we'd hoped to achieve, and whether our efforts had paid off."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–6 · 流程图填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Complete the flow-chart. Choose ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Started with the wish for a collaborative project focusing on the ______ of producing a play
+    <div class="trace"><strong>原文对应：</strong>A段："concentrate on the <strong>process</strong> by which the work emerged"<br>
+    <strong>答案：process</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"focusing on the ______"，原文对应"concentrate on the process"。focus on = concentrate on，完全同义替换。ONE WORD ONLY 所以填 process。<br>
+    <strong>考试技巧：</strong>流程图填空通常按文章顺序出题。Q1在A段，Q2在B段，依此类推。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> second round: organised as a ______ – the final six actors were selected
+    <div class="trace"><strong>原文对应：</strong>B段："in the form of a <strong>discussion</strong>"<br>
+    <strong>答案：discussion</strong></div>
+    <div class="explain"><strong>讲解：</strong>第一轮是 workshops（在题干中已给出作为提示），第二轮 organised as a discussion。"in the form of a discussion" = organised as a discussion（替换）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> in early rehearsals, ______ was found to be an effective technique
+    <div class="trace"><strong>原文对应：</strong>C段："One of the strongest tools we used for this was <strong>freewriting</strong>"<br>
+    <strong>答案：freewriting</strong></div>
+    <div class="explain"><strong>讲解：</strong>strongest tools = effective technique。early rehearsals = initial rehearsals。freewriting 是一个合成词（free + writing），在原文中就作为一个词出现。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> the ______ was only used in later rehearsals
+    <div class="trace"><strong>原文对应：</strong>D段："It was only during the next phase of rehearsals that we finally began to work with the <strong>script</strong>"<br>
+    <strong>答案：script</strong></div>
+    <div class="explain"><strong>讲解：</strong>only used in later rehearsals = only during the next phase of rehearsals。script 是"在后期才使用的"——早期排练用的是 freewriting，不用 script。<br>
+    <strong>陷阱提示：</strong>不要写 freewriting，那是早期用的。题目问的是"只在后期用的"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> everyone had a ______ to decide which actor would play each part
+    <div class="trace"><strong>原文对应：</strong>D段："decided on the pairings of the actors by a <strong>vote</strong>"<br>
+    <strong>答案：vote</strong></div>
+    <div class="explain"><strong>讲解：</strong>everyone had a vote = decided by a vote。pairings of the actors = which actor would play each part。decide = choose/determine 的同义替换。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> the variety of ______ was surprising
+    <div class="trace"><strong>原文对应：</strong>F段："a range of very different <strong>interpretations</strong> emerged"<br>
+    <strong>答案：interpretations</strong></div>
+    <div class="explain"><strong>讲解：</strong>variety of = range of very different。was surprising = it was surprising that... emerged。Interpretations 在A段和F段都出现了——A段说剧本允许 varied interpretations，F段说最终演出的结果确实 varied。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> The writer had been involved in other collaborative theatre productions at university.
+    <div class="trace"><strong>原文对应：</strong>A段："we wanted to take a collaborative approach that was <strong>new to all of us</strong>"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>other collaborative theatre productions = 其他的合作型戏剧制作。原文明确说 collaborative approach "was new to all of us"——对所有人来说都是新的，意味着之前没做过。虽然她参与过其他大学演出，但那些是各司其职的身份（costume designer, director等），不是合作式的。<br>
+    <strong>陷阱提示：</strong>不要被"previously been involved in various university productions"迷惑，那说的是传统制作，不是collaborative project。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Each actor chosen for the project would play one role for three nights.
+    <div class="trace"><strong>原文对应：</strong>A段："each pair would have a turn to perform on <strong>one</strong> of the three nights"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>Each actor... play one role for three nights × 。原文说每对演员只演三个晚上中的一晚（one of the three nights）。所以每个演员只演一晚，不是三晚。<br>
+    <strong>陷阱提示：</strong>"three nights"在原文出现，容易让人误以为每个演员都演三晚。注意 each pair / one of the three nights 的限定。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> The early rehearsals took place at the university theatre.
+    <div class="trace"><strong>原文对应：</strong>C段只说"initial rehearsals were dedicated to creating a strong group dynamic"，未提及地点。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章完全没有提到排练地点。C段讲的是早期排练做了什么（创造氛围、做自由写作练习），但没说在哪里做。不能凭常识推测"在学校就是校园剧场里"。<br>
+    <strong>陷阱提示：</strong>雅思阅读中 NOT GIVEN 经常出现——文章说了 A，但没提 A 的某个属性。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> The writer felt satisfied that all the actors were paired with the right partner.
+    <div class="trace"><strong>原文对应：</strong>D段："felt more natural than it had in any other show I've worked on" 而且 "unanimous decision"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>felt satisfied = felt more natural + unanimous decision。作者说"比参与过的任何演出都更自然"，说明她对配对结果非常满意。加上投票是全票通过的——没有一个人反对。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Some team members discovered an unexpected talent for set design.
+    <div class="trace"><strong>原文对应：</strong>E段："everyone was able to help with set design"——但只说"能帮忙"，没说发现天赋。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说大家都能帮忙设计布景，但完全没提是否有人因此发现了自己意想不到的天赋。unexpected talent 这个信息在原文中没有对应。<br>
+    <strong>陷阱提示：</strong>"everyone was able to help"不等于"someone discovered talent"。不要过度推断。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> The original intention was to use a different stage set for each performance.
+    <div class="trace"><strong>原文对应：</strong>E段："We <strong>initially planned</strong> that each pair would use <strong>the same</strong> stage set"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>original intention = initially planned。原文说最初计划"the same stage set"（相同的布景），而题干说"a different stage set"（不同的布景）。方向反了。<br>
+    <strong>陷阱提示：</strong>虽然最后确实用了不同的布景（adapted for each couple），但题干问的是"original intention"（最初意图），原文说的是"same"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> The question-and-answer session encouraged the team to think about their aims.
+    <div class="trace"><strong>原文对应：</strong>G段："made everyone think about... what we'd wanted to <strong>achieve</strong>"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>encouraged the team to think about their aims = made everyone think about what we'd wanted to achieve。"aims"对应"what we'd wanted to achieve"。注意 achieve 这个词本身就是"达成目标"的意思。<br>
+    <strong>考试技巧：</strong>题干中的抽象词（aims/goals/purpose）往往对应原文中更具体的表达（what we'd wanted to achieve）。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">合作与理念</div>
+  <table class="vocab-table">
+    <tr><td class="en">collaborative <span class="ipa">/kəˈlæbərətɪv/</span> <span class="pos">adj.</span></td><td class="cn">合作的</td></tr>
+    <tr><td class="en">equal weight <span class="pos">phr.</span></td><td class="cn">权重相等</td></tr>
+    <tr><td class="en">contribute <span class="ipa">/kənˈtrɪbjuːt/</span> <span class="pos">v.</span></td><td class="cn">贡献</td></tr>
+    <tr><td class="en">collective ownership <span class="pos">phr.</span></td><td class="cn">集体所有权</td></tr>
+    <tr><td class="en">ethic <span class="ipa">/ˈeθɪk/</span> <span class="pos">n.</span></td><td class="cn">理念、道德</td></tr>
+  </table>
+
+  <div class="vocab-group">过程与结果</div>
+  <table class="vocab-table">
+    <tr><td class="en">process <span class="ipa">/ˈprəʊses/</span> <span class="pos">n.</span></td><td class="cn">过程</td></tr>
+    <tr><td class="en">emerged <span class="ipa">/ɪˈmɜːdʒd/</span> <span class="pos">v.</span></td><td class="cn">浮现、涌现</td></tr>
+    <tr><td class="en">interpretations <span class="ipa">/ɪnˌtɜːprɪˈteɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">诠释、解读</td></tr>
+    <tr><td class="en">insight <span class="ipa">/ˈɪnsaɪt/</span> <span class="pos">n.</span></td><td class="cn">洞察</td></tr>
+    <tr><td class="en">insightful <span class="ipa">/ˈɪnsaɪtfʊl/</span> <span class="pos">adj.</span></td><td class="cn">有洞察力的</td></tr>
+  </table>
+
+  <div class="vocab-group">戏剧制作</div>
+  <table class="vocab-table">
+    <tr><td class="en">auditions <span class="ipa">/ɔːˈdɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">试镜</td></tr>
+    <tr><td class="en">workshops <span class="ipa">/ˈwɜːkʃɒps/</span> <span class="pos">n.</span></td><td class="cn">工作坊</td></tr>
+    <tr><td class="en">rehearsals <span class="ipa">/rɪˈhɜːslz/</span> <span class="pos">n.</span></td><td class="cn">排练</td></tr>
+    <tr><td class="en">script <span class="ipa">/skrɪpt/</span> <span class="pos">n.</span></td><td class="cn">剧本</td></tr>
+    <tr><td class="en">publicity <span class="ipa">/pʌbˈlɪsəti/</span> <span class="pos">n.</span></td><td class="cn">宣传</span></td></tr>
+    <tr><td class="en">versions <span class="ipa">/ˈvɜːʃnz/</span> <span class="pos">n.</span></td><td class="cn">版本</td></tr>
+  </table>
+
+  <div class="vocab-group">团体与决策</div>
+  <table class="vocab-table">
+    <tr><td class="en">dynamic <span class="ipa">/daɪˈnæmɪk/</span> <span class="pos">n.</span></td><td class="cn">氛围、动态</td></tr>
+    <tr><td class="en">pairings <span class="ipa">/ˈpeərɪŋz/</span> <span class="pos">n.</span></td><td class="cn">配对</td></tr>
+    <tr><td class="en">vote <span class="ipa">/vəʊt/</span> <span class="pos">n.</span></td><td class="cn">投票</td></tr>
+    <tr><td class="en">unanimous <span class="ipa">/juːˈnænɪməs/</span> <span class="pos">adj.</span></td><td class="cn">一致同意的</td></tr>
+    <tr><td class="en">natural <span class="ipa">/ˈnætʃrəl/</span> <span class="pos">adj.</span></td><td class="cn">自然的</td></tr>
+    <tr><td class="en">crucial <span class="ipa">/ˈkruːʃl/</span> <span class="pos">adj.</span></td><td class="cn">至关重要的</td></tr>
+  </table>
+
+  <div class="vocab-group">表达与特质</div>
+  <table class="vocab-table">
+    <tr><td class="en">informal <span class="ipa">/ɪnˈfɔːml/</span> <span class="pos">adj.</span></td><td class="cn">非正式的</td></tr>
+    <tr><td class="en">eager <span class="ipa">/ˈiːɡə(r)/</span> <span class="pos">adj.</span></td><td class="cn">渴望的</td></tr>
+    <tr><td class="en">adapted <span class="ipa">/əˈdæptɪd/</span> <span class="pos">v.</span></td><td class="cn">调整、适应</td></tr>
+    <tr><td class="en">tragicomic <span class="ipa">/ˌtrædʒɪˈkɒmɪk/</span> <span class="pos">adj.</span></td><td class="cn">悲喜剧的</td></tr>
+    <tr><td class="en">disparate <span class="ipa">/ˈdɪspərət/</span> <span class="pos">adj.</span></td><td class="cn">迥异的</td></tr>
+    <tr><td class="en">exploit <span class="ipa">/ɪkˈsplɔɪt/</span> <span class="pos">v.</span></td><td class="cn">利用</td></tr>
+    <tr><td class="en">rewarding <span class="ipa">/rɪˈwɔːdɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">有收获的</td></tr>
+    <tr><td class="en">freewriting <span class="ipa">/ˌfriːˈraɪtɪŋ/</span> <span class="pos">n.</span></td><td class="cn">自由写作</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

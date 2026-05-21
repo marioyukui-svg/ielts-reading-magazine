@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categorizing Societies · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 6 期</div>
+  <div class="main-title">Categorizing Societies</div>
+  <div class="main-sub">社会分类</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    从游群到国家，从几十人到上万人。<br>
+    人类社会不是胡乱长的——<br>
+    它们有形状、有层次、有逻辑。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2><span class="section-num">读原文</span>英汉对照 · 逐句对标</h2>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第①段 为什么要给社会分类？</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> When research scholars study <span class="hl-en">societies</span> past or present, it can be very useful to have a system of <span class="hl-en">ranking</span> against which to <span class="hl-en">test their ideas</span>.</div>
+    <div class="bilingual-cn">当研究学者研究过去或现在的<span class="hl-cn">社会</span>时，有一套可参照的<span class="hl-cn">等级</span>系统来<span class="hl-cn">检验他们的想法</span>会非常有用。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A four-fold <span class="hl-en">categorizing</span> system was developed by the American anthropologist Elman Service; each grouping is <span class="hl-en">associated with</span> certain types of site and settlement. The four types are known as bands, tribes, chiefdoms and early states.</div>
+    <div class="bilingual-cn">美国人类学家埃尔曼·瑟维斯提出了一个四重<span class="hl-cn">分类</span>系统；每个分组<span class="hl-cn">对应</span>特定类型的遗址和聚落。这四种类型是：游群、部落、酋邦和早期国家。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第②段 Bands · 游群</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> These are small-<span class="hl-en">scale</span> societies, generally of fewer than 100 people, who live by hunting and gathering, moving seasonally to take advantage of wild food sources.</div>
+    <div class="bilingual-cn">这是小<span class="hl-cn">规模</span>社会，通常不到100人，以狩猎采集为生，按季节迁徙利用野生食物资源。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The members of one band are generally related to each other, either by descent or by marriage. Bands <span class="hl-en">lack</span> formal leaders, so there are no clear economic differences or other differences in <span class="hl-en">status</span> among the members.</div>
+    <div class="bilingual-cn">同一游群的成员通常有血缘或姻亲关系。游群<span class="hl-cn">缺乏</span>正式领袖，因此成员之间没有明确的经济差异或其他<span class="hl-cn">地位</span>差异。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Because bands are <span class="hl-en">composed of</span> mobile groups, their sites consist mainly of seasonally occupied camps. Archaeological sites may show evidence of <span class="hl-en">insubstantial</span> dwellings, along with the <span class="hl-en">debris</span> of residential occupation.</div>
+    <div class="bilingual-cn">由于游群由流动群体<span class="hl-cn">组成</span>，其遗址主要为季节性营地。考古遗址可能显示出<span class="hl-cn">不坚固</span>住所的痕迹，以及居住留下的<span class="hl-cn">废弃物</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第③段 Tribes · 部落</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> These are generally larger than bands but rarely number more than a few thousand people, whose diet is mainly based on plants or <span class="hl-en">domestic</span> animals. Typically, these people are settled farmers, but for some groups life is <span class="hl-en">nomadic</span>, with a mobile economy based on herds of animals.</div>
+    <div class="bilingual-cn">部落通常比游群大，但很少超过几千人，饮食主要依靠植物或<span class="hl-cn">家养</span>动物。通常他们是定居农民，但有些群体过着<span class="hl-cn">游牧</span>生活，以动物群为基础的流动经济。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The typical settlement pattern for tribes is one of <span class="hl-en">permanent</span> agricultural homesteads or villages. Characteristically, no one settlement dominates any of the others in the region.</div>
+    <div class="bilingual-cn">部落的典型聚落模式是<span class="hl-cn">永久</span>性农业宅地或村庄。其特点是区域内没有任何一个聚落支配其他聚落。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第④段 Chiefdoms · 酋邦</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> These operate on the principle of <span class="hl-en">ranking</span>—differences in social status between people. Different <span class="hl-en">lineages</span> are graded on a scale of <span class="hl-en">prestige</span>, and the senior lineage is governed by a chief.</div>
+    <div class="bilingual-cn">酋邦按照<span class="hl-cn">等级</span>原则运作——人们之间存在社会地位差异。不同的<span class="hl-cn">世系</span>按<span class="hl-cn">声望</span>尺度分级，最高世系由酋长领导。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Prestige and rank are determined by how closely related one is to the chief, and there is no true <span class="hl-en">stratification</span> into classes.</div>
+    <div class="bilingual-cn">声望和等级由一个人与酋长的亲疏关系决定，不存在真正的阶级<span class="hl-cn">分层</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Often, there is local specialisation in craft products, and any <span class="hl-en">surplus</span> of these and of foodstuffs is periodically paid to the chief. He uses these to pay his retainers and may also <span class="hl-en">redistribute</span> them to his subjects as rewards.</div>
+    <div class="bilingual-cn">通常存在手工艺品的本地专业化，任何<span class="hl-cn">剩余</span>产品和食物定期上缴给酋长。他用这些来支付随从，也可能<span class="hl-cn">重新分配</span>给下属作为奖赏。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Chiefdoms give indications that some sites were more important than others and may have operated as permanent <span class="hl-en">ritual</span> and ceremonial centres, although they were not centres with an established <span class="hl-en">bureaucracy</span>.</div>
+    <div class="bilingual-cn">酋邦显示出某些遗址比其他更重要，可能作为永久性<span class="hl-cn">仪式</span>和典礼中心运作，但它们并非拥有建立的<span class="hl-cn">官僚体系</span>的中心。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑤段 Early states · 早期国家</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> These preserve many of the features of chiefdoms, but the ruler has <span class="hl-en">explicit</span> authority to establish laws and to enforce them by means of a standing army. The society no longer depends on <span class="hl-en">kin</span> relationships but is <span class="hl-en">stratified</span> into different classes.</div>
+    <div class="bilingual-cn">早期国家保留了酋邦的许多特征，但统治者拥有<span class="hl-cn">明确</span>的权力制定法律并通过常备军执行。社会不再依赖<span class="hl-cn">亲缘</span>关系，而是<span class="hl-cn">分层</span>为不同阶级。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The society is regarded as a territory owned by the ruling lineage and populated by tenants who have the <span class="hl-en">obligation</span> to pay taxes. The central capital houses the officials of a bureaucratic administration. One of their main functions is to collect <span class="hl-en">revenue</span> and distribute it to government, army and craft specialists.</div>
+    <div class="bilingual-cn">社会被视为统治世系拥有的领土，由有纳税<span class="hl-cn">义务</span>的佃户居住。中央都城容纳了官僚行政官员。他们的主要职能之一是征集<span class="hl-cn">税收</span>并分配给政府、军队和手工艺专家。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Early-state societies show a characteristic settlement pattern in which cities play the <span class="hl-en">predominant</span> part. The city is typically a large population centre of more than 5,000 people, with major public buildings, and often there is a pronounced settlement <span class="hl-en">hierarchy</span>.</div>
+    <div class="bilingual-cn">早期国家社会显示出城市占据<span class="hl-cn">主导</span>的聚落模式。城市通常是超过5000人的大型人口中心，拥有大型公共建筑，往往存在明显的聚落<span class="hl-cn">等级</span>体系。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑥段 四分法的价值与局限</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> Certainly, it would be wrong to over-<span class="hl-en">emphasise</span> the importance of the four types, or to spend too long agonising as to whether a particular society should be classified in one category or another.</div>
+    <div class="bilingual-cn">当然，过分<span class="hl-cn">强调</span>这四种类型的重要性、或花太多时间纠结某个社会应归入哪一类，都是不对的。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">However, in seeking to talk about early societies, we must use words and hence concepts to do so. Elman Service's categories provide us with a good <span class="hl-en">framework</span> to <span class="hl-en">organise our thoughts</span>.</div>
+    <div class="bilingual-cn">但在讨论早期社会时，我们必须使用词语和概念。瑟维斯的分类为我们<span class="hl-cn">整理思路</span>提供了好的<span class="hl-cn">框架</span>。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">categorize <span class="ipa">/ˈkætəɡəraɪz/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 分类</p>
+  <div class="word-use">
+    "A four-fold <strong>categorizing</strong> system was developed by Elman Service."<br>
+    <span class="cn">埃尔曼·瑟维斯提出了一个四重分类系统。</span>
+  </div>
+  <p>categorize 来自 category（类别）+ ize（使成为）= 使归入类别。名词 category，形容词 categorical。雅思阅读/写作高频词——每当需要"把事物归类"时就用它。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">put things into groups → "I categorize my books by genre."</p>
+  </div>
+  <div class="gen-quote">你有没有 categorize 过什么东西？按颜色、按大小、还是按好不好吃？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">status <span class="ipa">/ˈsteɪtəs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 地位、状态</p>
+  <div class="word-use">
+    "...no clear economic differences or other differences in <strong>status</strong> among the members."<br>
+    <span class="cn">成员之间没有明确的经济差异或地位差异。</span>
+  </div>
+  <p>status 有两个常用意思：① 社会地位（人比人）；② 状态/状况（物的状况）。看语境判断。这里取"社会地位"之意。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">position / how important someone is → "What is your status in the game?"</p>
+  </div>
+  <div class="gen-quote">在学校里，你觉得什么决定了某个同学的 status？成绩？体育？还是人缘？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">prestige <span class="ipa">/preˈstiːʒ/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 声望、威信</p>
+  <div class="word-use">
+    "Different lineages are graded on a scale of <strong>prestige</strong>."<br>
+    <span class="cn">不同的世系按声望尺度分级。</span>
+  </div>
+  <p>prestige 比 status 更"高级"——status 是地位（中性的），prestige 是受人尊敬的名望（正面的）。形容一个学校、品牌、职业有"prestige"就是有格调、有地位。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">being famous and respected → "Harvard is a university with great prestige."</p>
+  </div>
+  <div class="gen-quote">你觉得什么职业最有 prestige？医生？老师？还是运动员？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">stratified <span class="ipa">/ˈstrætɪfaɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 分层的</p>
+  <div class="word-use">
+    "The society... is <strong>stratified</strong> into different classes."<br>
+    <span class="cn">社会分层为不同阶级。</span>
+  </div>
+  <p>stratified 来自 stratum（地层/阶层）+ ify（使成为）。就像地层一样——不同阶层像不同地质层叠在一起。名词 stratification（分层）。雅思阅读社会学类文章的常客。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">divided into levels → "Society is stratified into rich and poor."</p>
+  </div>
+  <div class="gen-quote">你觉得学校里有没有 stratification？高年级和低年级算不算一种分层？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">redistribute <span class="ipa">/ˌriːdɪˈstrɪbjuːt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 重新分配</p>
+  <div class="word-use">
+    "He... may also <strong>redistribute</strong> them to his subjects as rewards."<br>
+    <span class="cn">他可能将这些东西重新分配给下属作为奖赏。</span>
+  </div>
+  <p>re（再次）+ distribute（分配）= 先收上来、再分下去。re- 前缀表示"再一次"，distribute 是"分发"。整个词是经济学和政治学的核心概念。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">share out again → "The teacher redistributed the snacks so everyone got some."</p>
+  </div>
+  <div class="gen-quote">你有没有经历过 redistribute？比如妈妈把一块蛋糕分给两个小孩？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">社会组织的四种类型</div>
+
+  <p>这篇文章的核心就是这四个词——记住它们就记住了整篇文章：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">band</strong> — 游群：小型、平等、无领袖</p>
+    <p><strong style="color:#5a7a4a;">tribe</strong> — 部落：中型、农耕/游牧、无主导聚落</p>
+    <p><strong style="color:#5a7a4a;">chiefdom</strong> — 酋邦：等级制、有酋长、仪式中心</p>
+    <p><strong style="color:#5a7a4a;">state</strong> — 国家：层级官僚、军队、税收、城市</p>
+  </div>
+
+  <p>从 band 到 state，社会越来越<strong>大</strong>（人数增多）、越来越<strong>不平等</strong>（从无阶级到分层）、越来越<strong>制度化</strong>（从无领袖到官僚体系）。记住这条线，四种类型的区别就清楚了。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">small group / bigger group / big chief / country</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">考古与聚落特征</div>
+
+  <p>文章从考古学家的视角描述不同社会——看这些描述特征的词：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#7a5a3a;">insubstantial dwellings</strong> — 不坚固的住所（游群）</p>
+    <p><strong style="color:#7a5a3a;">permanent homesteads</strong> — 永久性宅地（部落）</p>
+    <p><strong style="color:#7a5a3a;">ritual and ceremonial centres</strong> — 仪式和典礼中心（酋邦）</p>
+    <p><strong style="color:#7a5a3a;">major public buildings</strong> — 大型公共建筑（早期国家）</p>
+    <p><strong style="color:#7a5a3a;">settlement hierarchy</strong> — 聚落等级体系（早期国家）</p>
+  </div>
+
+  <p>随着社会越来越复杂，房子越来越<strong>坚固</strong>（insubstantial → permanent → monumental），聚落越来越<strong>有等级</strong>（平等 → 有中心 → 首都+次级中心+村庄）。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">tent / house / temple / city</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · It can be very useful to have...</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">It can be very useful to have</span> a system of ranking against which to test their ideas."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It + be + adj + to have + 事物 + 修饰语</p>
+    <p>这是英语中经典的"形式主语"结构——真正的逻辑主语是后面的"to have..."。"against which to test their ideas"是定语从句简化形式，意为"用来检验他们的想法的（系统）"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is very useful to have a good dictionary when learning a new language."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · These are... who live by...</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">These are</span> small-scale societies... <span class="hl-en">who live by</span> hunting and gathering, moving seasonally..."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> These are + 类别 + who/which + 行为方式</p>
+    <p>学术写作中用"These are..."开头来给一个概念下定义，后面用 who/which 引导定语从句补充说明行为方式。注意 live by + doing（以……为生），不是 live in/on。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "These are communities who live by fishing and trading."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · no... but instead... / no... rather...</h4>
+    <p><strong>原文：</strong>"Characteristically, <span class="hl-en">no</span> one settlement dominates any of the others in the region. <span class="hl-en">Instead</span>, the archaeologist often finds evidence of isolated, permanently occupied houses."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> No + A + ... + Instead, + B</p>
+    <p>"no... instead" 是一个对比结构：先排除一种情况（没有一个聚落支配其他聚落），再给出真实的情况（取而代之的是分散的房屋）。比直接说"there are isolated houses"更有层次。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "No single student dominated the discussion. Instead, everyone contributed equally."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · be regarded as... owned by... and populated by...</h4>
+    <p><strong>原文：</strong>"The society <span class="hl-en">is regarded as</span> a territory <span class="hl-en">owned by</span> the ruling lineage and <span class="hl-en">populated by</span> tenants who have the obligation to pay taxes."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A is regarded as + 名词 + owned by + B + and populated by + C</p>
+    <p>这句话用两个并列的过去分词短语（owned by... and populated by...）把一个"社会"拆解为三个要素：所有权（ruling lineage）、居住者（tenants）、义务（pay taxes）。非常经济且信息密集。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The school is regarded as a space owned by the teachers and populated by students who have the duty to learn."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目做一遍，回原文找证据。每一题都帮你拆了：原文在哪、为什么对、错在哪、没说的就是没说的。</p>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin-bottom:8px;">Questions 1–7 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> There is usually little difference in wealth between the various members of a band.
+    <div class="trace"><strong>原文对应：</strong>"Bands lack formal leaders, so there are no clear economic differences or other differences in status among the members." → no clear economic differences = little difference in wealth。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"游群成员之间通常财富差异很小"。原文说"没有明确的经济差异（no clear economic differences）"。通常=generally（原文没出现这个词但它不改变句意方向）——原文的语气是陈述事实，没有限定词。little difference = no clear differences。<strong>这道题很简单：找到"no clear economic differences"就确定了TRUE。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> In tribes, farmers typically grow a wide range of food plants.
+    <div class="trace"><strong>原文对应：</strong>"whose diet is mainly based on plants or domestic animals" → 只说以植物为基础，没说种植的植物种类是否"wide range"。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"部落农民种植多种食物植物"。原文说饮食以植物或家畜为主（mainly based on plants or domestic animals），但<strong>完全没有提到多样性（wide range）</strong>。考生容易犯的错：看到"plants"就选TRUE，但题目问的是"wide range"（多种多样），不是"有植物就行"。<strong>NOT GIVEN 的典型：原文提到了 A，但没说 A 的某个属性（wide range / many kinds）。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> A typical tribe has one settlement which is more important than others.
+    <div class="trace"><strong>原文对应：</strong>"Characteristically, no one settlement dominates any of the others in the region." → 没有任何一个聚落支配其他聚落。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"一个典型部落有一个比其他更重要的聚落"。原文说"没有一个聚落支配（dominates）其他聚落"。one more important = dominates，原文说了 no one dominates，所以是FALSE。注意对比<strong>酋邦的特征</strong>：Chiefdoms give indications that some sites were more important than others——酋邦才有更重要的遗址，部落没有。<strong>这道题考的是区分四种类型的特征差异。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> In a chiefdom, social status usually depends on the amount of land a person owns.
+    <div class="trace"><strong>原文对应：</strong>"Prestige and rank are determined by how closely related one is to the chief" → 由与酋长的亲疏关系决定，不是由土地决定。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"酋邦中社会地位通常取决于一个人拥有多少土地"。原文说由人与酋长的亲疏关系决定（how closely related one is to the chief）。原文提出了明确的决定因素（亲疏关系），和题目说的（土地）完全不同。<strong>注意原文用的是被动语态（are determined by），这是\"原因/决定因素\"的信号——看到 determined by 就能找到真正的决定因素。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> A chiefdom typically contains some workers who are engaged in making goods.
+    <div class="trace"><strong>原文对应：</strong>"Often, there is local specialisation in craft products such as pottery, cloth and leatherware" → 存在手工艺品的本地专业化。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"酋邦通常包含从事制造的工人"。原文说存在手工艺品的本地专业化（local specialisation in craft products），而且后面提到了craft specialists（手工艺专家）。making goods = craft products，workers = specialists。<strong>注意原文的 often（通常）和题目的 typically（典型地）是同义替换——两者都不表示"总是"，而是"通常情况"，意思吻合。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> An early state may depend on military power to maintain law and order.
+    <div class="trace"><strong>原文对应：</strong>"the ruler has explicit authority to establish laws and to enforce them by means of a standing army" → 通过常备军来执行法律。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"早期国家可能依赖军事力量来维持法律和秩序"。原文说统治者有权制定法律并通过常备军（standing army）来执行（enforce）。depend on = by means of，maintain law and order = enforce laws，military power = standing army。<strong>注意题目的may（可能）——原文是陈述事实（has authority to），但may不改变意思方向，只是语气更缓和。TRUE的判断不要求语气完全一致。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> Bureaucratic officials in early states receive higher salaries than any other workers.
+    <div class="trace"><strong>原文对应：</strong>"One of their main functions is to collect revenue and distribute it to government, army and craft specialists" → 官僚负责分配，但未提及工资水平比较。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"早期国家的官僚比任何其他工人的工资都高"。原文说了官僚的职能是分配资源（distribute revenue to government, army and craft specialists），但<strong>完全没有比较工资高低</strong>。<strong>这又是一个比较级/最高级陷阱：原文提到了官僚（bureaucratic officials）和工人（craft specialists），但没有比较谁的工资更高。\"higher... than any other\"是比较级+最高级的组合——这种结构在NG题中极其常见。</strong></div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 8–13 · 简答题（NO MORE THAN TWO WORDS AND / OR A NUMBER）</p>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> What items do bands produce at work sites?
+    <div class="trace"><strong>原文对应：</strong>"their sites consist mainly of seasonally occupied camps and some other sites, such as work sites, where <strong>tools</strong> are made or other specific activities are carried out."<br>
+    <strong>答案：tools</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问"游群在工作点生产什么"。原文说工作点（work sites）是制作工具（tools）或进行其他特定活动的地方。produce = are made，所以答案是 tools。<strong>注意：这类题找到原句后，答案通常是最直接的那个名词。这里\"tools\"就是最直接的名词。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Which way of life, apart from settled farming, may be followed by people in tribes?
+    <div class="trace"><strong>原文对应：</strong>"Typically, these people are settled farmers, but for some groups life is <strong>nomadic</strong>, with a mobile economy based on herds of animals."<br>
+    <strong>答案：nomadic</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问"除了定居农耕之外，部落人群还可能遵循什么生活方式"。原文说通常是定居农民（settled farmers），但有些群体过着 nomadic（游牧）生活。apart from = but for some groups，life = life。答案是 nomadic。<strong>注意题目要求不超过两个词，nomadic 正好一个词。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> How were houses arranged in the village of Catalhoyuk?
+    <div class="trace"><strong>原文对应：</strong>"their houses may be <strong>grouped together</strong>, as in the pueblos of the American Southwest, or the early farming village of Catalhoyuk in what is now Turkey."<br>
+    <strong>答案：grouped together</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问"Catalhoyuk的房屋是如何排列的"。原文说它们可能grouped together（聚集在一起）。arranged = grouped together。<strong>注意答案不超过两个词，\"grouped together\"正好是两个词。这是一道同义替换定位题——找到Catalhoyuk这个专有名词就能定位到答案句。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Which items, apart from craft goods, may be given by a chief to members of his chiefdom?
+    <div class="trace"><strong>原文对应：</strong>"any surplus of these and of <strong>foodstuffs</strong> is periodically paid to the chief. He uses these to pay his retainers and may also redistribute them to his subjects as rewards."<br>
+    <strong>答案：foodstuffs</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问"除了手工艺品之外，酋长还可能给酋邦成员什么"。原文说craft products和foodstuffs（食物）的剩余上交酋长，酋长重新分配给下属。apart from craft goods = 除了craft products之外，那就是 foodstuffs。<strong>注意并列结构：原文\"craft products and foodstuffs\" = 题目\"craft goods and ______\"。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> What is usually the maximum number of people living in a society which has a chief?
+    <div class="trace"><strong>原文对应：</strong>"Chiefdoms vary greatly in size, but the range is generally between 5,000 and <strong>20,000</strong> persons."<br>
+    <strong>答案：20,000</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问\"有酋长的社会（即酋邦）的最大人口数是多少\"。原文说范围在5000到20000之间。maximum = the range is between... and 中的上限。<strong>数字题往往是最简单的：找到数字附近的关键词（range between... and...），答案就是上限数字。注意题目要求\"NUMBER\"，所以写20000或20,000都行。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Apart from less wealthy inhabitants of cities, which group forms the lowest class in an early state?
+    <div class="trace"><strong>原文对应：</strong>"<strong>Agricultural workers</strong> and the poorer urban dwellers make up the base of the pyramid" → 农业工人和较穷的城市居民构成了金字塔的底座。<br>
+    <strong>答案：Agricultural workers</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目问\"除了较穷的城市居民之外，哪个群体构成了早期国家的最低阶级\"。原文说agricultural workers and the poorer urban dwellers make up the base of the pyramid。apart from = 除了...之外，less wealthy inhabitants of cities = the poorer urban dwellers，所以剩下的是 agricultural workers。<strong>又是并列结构：原文\"A and B\" = 题目\"B + apart from\"问A。注意大写开头（Agricultural workers）可以，但不要加冠词。</strong></div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">分类与等级</div>
+  <table class="vocab-table">
+    <tr><td class="en">categorizing <span class="ipa">/ˈkætəɡəraɪzɪŋ/</span> <span class="pos">v.</span></td><td class="cn">分类</td></tr>
+    <tr><td class="en">ranking <span class="ipa">/ˈræŋkɪŋ/</span> <span class="pos">n.</span></td><td class="cn">等级排序</td></tr>
+    <tr><td class="en">scale <span class="ipa">/skeɪl/</span> <span class="pos">n.</span></td><td class="cn">规模、尺度</td></tr>
+    <tr><td class="en">status <span class="ipa">/ˈsteɪtəs/</span> <span class="pos">n.</span></td><td class="cn">地位</td></tr>
+    <tr><td class="en">prestige <span class="ipa">/preˈstiːʒ/</span> <span class="pos">n.</span></td><td class="cn">声望</td></tr>
+    <tr><td class="en">stratification <span class="ipa">/ˌstrætɪfɪˈkeɪʃn/</span> <span class="pos">n.</span></td><td class="cn">分层</td></tr>
+    <tr><td class="en">stratified <span class="ipa">/ˈstrætɪfaɪd/</span> <span class="pos">adj.</span></td><td class="cn">分层的</td></tr>
+    <tr><td class="en">hierarchy <span class="ipa">/ˈhaɪərɑːki/</span> <span class="pos">n.</span></td><td class="cn">等级体系</td></tr>
+    <tr><td class="en">predominant <span class="ipa">/prɪˈdɒmɪnənt/</span> <span class="pos">adj.</span></td><td class="cn">占主导地位的</td></tr>
+  </table>
+
+  <div class="vocab-group">社会组织</div>
+  <table class="vocab-table">
+    <tr><td class="en">lineages <span class="ipa">/ˈlɪniɪdʒɪz/</span> <span class="pos">n.</span></td><td class="cn">世系</td></tr>
+    <tr><td class="en">kin <span class="ipa">/kɪn/</span> <span class="pos">n.</span></td><td class="cn">亲缘</td></tr>
+    <tr><td class="en">bureaucracy <span class="ipa">/bjʊˈrɒkrəsi/</span> <span class="pos">n.</span></td><td class="cn">官僚体系</td></tr>
+  </table>
+
+  <div class="vocab-group">经济与分配</div>
+  <table class="vocab-table">
+    <tr><td class="en">nomadic <span class="ipa">/nəʊˈmædɪk/</span> <span class="pos">adj.</span></td><td class="cn">游牧的</td></tr>
+    <tr><td class="en">surplus <span class="ipa">/ˈsɜːpləs/</span> <span class="pos">n.</span></td><td class="cn">剩余</td></tr>
+    <tr><td class="en">redistribute <span class="ipa">/ˌriːdɪˈstrɪbjuːt/</span> <span class="pos">v.</span></td><td class="cn">重新分配</td></tr>
+    <tr><td class="en">revenue <span class="ipa">/ˈrevənjuː/</span> <span class="pos">n.</span></td><td class="cn">税收、收入</td></tr>
+    <tr><td class="en">domestic <span class="ipa">/dəˈmestɪk/</span> <span class="pos">adj.</span></td><td class="cn">家养的、国内的</td></tr>
+  </table>
+
+  <div class="vocab-group">考古与聚落</div>
+  <table class="vocab-table">
+    <tr><td class="en">insubstantial <span class="ipa">/ˌɪnsəbˈstænʃl/</span> <span class="pos">adj.</span></td><td class="cn">不坚固的</td></tr>
+    <tr><td class="en">debris <span class="ipa">/ˈdebriː/</span> <span class="pos">n.</span></td><td class="cn">废弃物、碎片</td></tr>
+    <tr><td class="en">permanent <span class="ipa">/ˈpɜːmənənt/</span> <span class="pos">adj.</span></td><td class="cn">永久的</td></tr>
+    <tr><td class="en">ritual <span class="ipa">/ˈrɪtʃuəl/</span> <span class="pos">adj./n.</span></td><td class="cn">仪式的、仪式</td></tr>
+  </table>
+
+  <div class="vocab-group">重要动词与短语</div>
+  <table class="vocab-table">
+    <tr><td class="en">societies <span class="ipa">/səˈsaɪətiz/</span> <span class="pos">n.</span></td><td class="cn">社会</td></tr>
+    <tr><td class="en">associated with <span class="pos">phr.</span></td><td class="cn">与……相关</td></tr>
+    <tr><td class="en">lack <span class="ipa">/læk/</span> <span class="pos">v.</span></td><td class="cn">缺乏</td></tr>
+    <tr><td class="en">composed of <span class="pos">phr.</span></td><td class="cn">由……组成</td></tr>
+    <tr><td class="en">obligation <span class="ipa">/ˌɒblɪˈɡeɪʃn/</span> <span class="pos">n.</span></td><td class="cn">义务</td></tr>
+    <tr><td class="en">explicit <span class="ipa">/ɪkˈsplɪsɪt/</span> <span class="pos">adj.</span></td><td class="cn">明确的</td></tr>
+    <tr><td class="en">framework <span class="ipa">/ˈfreɪmwɜːk/</span> <span class="pos">n.</span></td><td class="cn">框架</td></tr>
+  </table>
+
+  <div class="vocab-group">其他重要表达</div>
+  <table class="vocab-table">
+    <tr><td class="en">organise our thoughts <span class="pos">phr.</span></td><td class="cn">整理思路</td></tr>
+    <tr><td class="en">emphasise <span class="ipa">/ˈemfəsaɪz/</span> <span class="pos">v.</span></td><td class="cn">强调</td></tr>
+  </table>
+
+  <p style="text-align:center;font-size:11px;color:#a09888;letter-spacing:1px;margin-top:16px;">PenguinBear English · 张老师</p>
+</div>
+
+</body>
+</html>

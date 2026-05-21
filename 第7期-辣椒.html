@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chili Peppers · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 7 期</div>
+  <div class="main-title">Chili Peppers</div>
+  <div class="main-sub">辣椒</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    辣不是味道，是痛觉。<br>
+    辣椒用八千年的进化，<br>
+    骗过了老鼠，骗过了真菌，没骗过鸟。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2><span class="section-num">读原文</span>英汉对照 · 逐句对标</h2>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第①段 辣椒的起源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> Chili peppers, the fruit of the capsicum plant, are believed to have <span class="hl-en">originated</span> in what is now Bolivia in South America, home to dozens of wild <span class="hl-en">species</span> that are probably the ancestors of each and every chili variety today.</div>
+    <div class="bilingual-cn">辣椒，辣椒属植物的果实，被认为<span class="hl-cn">起源</span>于今天的南美玻利维亚——这里有几十种野生<span class="hl-cn">物种</span>，可能是今天每一种辣椒的祖先。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The chili pepper contains a heat-generating <span class="hl-en">ingredient</span> known as <span class="hl-en">capsaicin</span>, which has long been known to affect human taste buds, nerve cells and nasal membranes.</div>
+    <div class="bilingual-cn">辣椒含有一种产生热量的<span class="hl-cn">成分</span>叫<span class="hl-cn">辣椒素</span>，长期以来被认为会影响人类的味蕾、神经细胞和鼻黏膜。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">People have been spicing their food with chilies for at least 8,000 years. At first they used wild chilies, adding them to potatoes, grain and corn, says Linda Perry, <span class="hl-en">archaeobotanist</span> at the Smithsonian Institution.</div>
+    <div class="bilingual-cn">人们用辣椒给食物调味至少已有8000年历史。史密森尼学会的<span class="hl-cn">考古植物学家</span>琳达·佩里说，起初他们使用野生辣椒，加入土豆、谷物和玉米中。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">She has found <span class="hl-en">traces</span> of chilies on ancient stones used to grind grains, and in vessels used in food preparation from the Bahamas to southern Peru.</div>
+    <div class="bilingual-cn">她在从巴哈马到秘鲁南部地区用来研磨谷物的古老石头上和食物制备容器中发现了辣椒的<span class="hl-cn">痕迹</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第②段 栽培的起源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> Based on her examination of ancient pieces of <span class="hl-en">pottery</span>, Ms Perry <span class="hl-en">concludes</span> that people in the Americas began <span class="hl-en">cultivating</span> chilies more than 6,000 years ago.</div>
+    <div class="bilingual-cn">基于对古代<span class="hl-cn">陶器</span>碎片的检查，佩里女士<span class="hl-cn">得出结论</span>：美洲人在6000多年前就开始<span class="hl-cn">栽培</span>辣椒。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">"Chilies were <span class="hl-en">domesticated</span> early and spread very quickly, just because people liked them," she says. The chilies made otherwise quite bland food more enjoyable to eat.</div>
+    <div class="bilingual-cn">"辣椒很早就被<span class="hl-cn">驯化</span>了，传播非常快，只因为人们喜欢它们。"辣椒让原本寡淡的食物变得更美味。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Other researchers argue that people learned early on that chilies could reduce food <span class="hl-en">spoilage</span>. And some scholars point to medical uses: ancient Mayan Indians incorporated chilies into medicinal preparations for treating wounds, stomach problems and earaches.</div>
+    <div class="bilingual-cn">其他研究者认为人们很早就发现辣椒可以减少食物<span class="hl-cn">腐败</span>。一些学者还指出其药用价值：古玛雅人将辣椒加入药物治疗伤口、胃痛和耳痛。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第③段 辣椒走遍世界</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Whatever the benefits, chilies spread around the world at astonishing speed, thanks in part to Christopher Columbus, who is <span class="hl-en">credited with</span> being the first European to reach America in 1492.</div>
+    <div class="bilingual-cn">无论好处是什么，辣椒以惊人的速度传遍世界，部分归功于克里斯托弗·哥伦布——他被<span class="hl-cn">公认为</span>1492年第一个到达美洲的欧洲人。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">When Columbus took chilies back to Spain, they were initially not popular, but soon became widely accepted throughout Europe. The Portuguese first <span class="hl-en">encountered</span> chilies in Brazil and carried them, along with tobacco and cotton, to Africa.</div>
+    <div class="bilingual-cn">哥伦布把辣椒带回西班牙时起初并不流行，但很快在整个欧洲被广泛接受。葡萄牙人第一次在巴西<span class="hl-cn">遇到</span>辣椒，然后和烟草、棉花一起带到了非洲。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">By 1550, chilies were being <span class="hl-en">cultivated</span> all over the world, including in India, Japan and China.</div>
+    <div class="bilingual-cn">到1550年，辣椒已在全球范围内被<span class="hl-cn">种植</span>，包括印度、日本和中国。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第④段 辣的真相</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> When people call chilies hot, they are not just speaking <span class="hl-en">metaphorically</span>. Capsaicin <span class="hl-en">stimulates</span> the neural sensors in the tongue and skin that also detect rising temperatures.</div>
+    <div class="bilingual-cn">当人们说辣椒"辣"的时候，不仅仅是<span class="hl-cn">比喻</span>。辣椒素<span class="hl-cn">刺激</span>舌头上也能检测温度升高的神经传感器。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">As far as these neurons and the brain are concerned, when someone eats a hot chili, the effect is the same as exposure to fire. With enough heat, adrenaline flows and the heart pumps faster.</div>
+    <div class="bilingual-cn">对这些神经元和大脑而言，吃辣椒的效果和接触到火是一样的。辣到一定程度，肾上腺素分泌，心跳加速。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The scale that scientists use to describe a chili's heat was developed in 1912 by Wilbur Scoville. He <span class="hl-en">diluted</span> a chili extract in sugar water until the heat was no longer detectable to a panel of trained tasters; that <span class="hl-en">threshold</span> is the basis of the Scoville rating.</div>
+    <div class="bilingual-cn">科学家用来描述辣椒辣度的标尺是1912年由威尔伯·斯科维尔开发的。他在糖水中<span class="hl-cn">稀释</span>辣椒提取物，直到训练有素的品尝者无法再察觉辣度；这个<span class="hl-cn">阈值</span>就是斯科维尔评分的依据。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A sweet bell pepper measures zero on the Scoville Heat Unit (SHU) scale, while a typical hot jalapeno chili falls between 2,500 and 8,000 SHUs. Last year, the naga jolokia chili was rated at one million SHUs.</div>
+    <div class="bilingual-cn">甜椒斯科维尔辣度单位为0，典型的墨西哥辣椒在2500到8000之间。去年印度的 naga jolokia 辣椒被评为100万SHU。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑤段 辣椒素的作用</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> But why would chilies have evolved to produce the varying degrees of heat of capsaicin? Chili peppers, like other fruit, <span class="hl-en">lure</span> birds and other animals to eat them and <span class="hl-en">disperse</span> their seeds.</div>
+    <div class="bilingual-cn">但为什么辣椒会进化产生不同程度的辣椒素辣度？辣椒和其他果实一样，<span class="hl-cn">吸引</span>鸟类和其他动物吃它们并<span class="hl-cn">传播</span>种子。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">But chilies also attract <span class="hl-en">predators</span>, largely rodents like packrats and cactus mice, that crush seeds and make <span class="hl-en">germination</span> impossible. In order to <span class="hl-en">deter</span> animals from eating their seeds, many plants produce toxic or foul-tasting chemicals, but these are usually found in the plant's leaves and roots as well as its fruit.</div>
+    <div class="bilingual-cn">但辣椒也会吸引<span class="hl-cn">捕食者</span>，主要是林鼠和仙人掌鼠等啮齿动物，它们会压碎种子使<span class="hl-cn">发芽</span>不可能。为了<span class="hl-cn">阻止</span>动物吃种子，许多植物产生有毒或难闻的化学物质，但这些通常存在于叶、根和果实中。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In chilies, however, capsaicin is found just in the fruit, and becomes much stronger with <span class="hl-en">ripening</span>. Joshua Tewksbury suspected that at least one role that capsaicin performs is to protect the chili seeds from rodents.</div>
+    <div class="bilingual-cn">但在辣椒中，辣椒素只存在于果实中，并随着<span class="hl-cn">成熟</span>而变得更强。乔舒亚·图克斯伯里怀疑辣椒素至少有一个作用是保护辣椒种子免受啮齿动物侵害。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑥段 Tewksbury 的实验</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> To test his <span class="hl-en">theory</span>, Tewksbury grew plants that produced hot, spicy chilies as well as plants that yielded mild chilies. When he offered the fruits to laboratory rats and mice, they ate the mild chilies but avoided the ones with a strong <span class="hl-en">concentration</span> of capsaicin.</div>
+    <div class="bilingual-cn">为验证<span class="hl-cn">理论</span>，图克斯伯里种植了产辣辣椒和温和辣椒的植株。他把果实喂给实验室大鼠和小鼠时，它们吃了温和的辣椒但避开了辣椒素<span class="hl-cn">浓度</span>高的那些。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">He later found that birds do not seem to mind eating even the hottest chilies and, in fact, that capsaicin had the strange effect of <span class="hl-en">retarding</span> birds' digestion, which helps some seeds germinate, possibly by softening the seed coat.</div>
+    <div class="bilingual-cn">他后来发现鸟类似乎不介意吃最辣的辣椒，而且辣椒素还有<span class="hl-cn">延缓</span>鸟类消化的奇特效果，有助于某些种子发芽——可能是通过软化种皮。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Even so, Tewksbury didn't believe that deterring rodents and slowing bird digestion were enough to explain why the spicy heat of chilies evolved. Instead, he thinks that a chili's heat protects it from disease that a certain <span class="hl-en">fungus</span> can trigger.</div>
+    <div class="bilingual-cn">即便如此，图克斯伯里不认为驱鼠和延缓鸟消化足以解释辣味的进化。他反而认为辣椒的辣度保护它免受某种<span class="hl-cn">真菌</span>引发的疾病。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In looking at chili populations that contain hot, spicy and mild plants, Tewksbury has found that the more capsaicin, the less fungal infection.</div>
+    <div class="bilingual-cn">在观察包含辣、温和两种辣椒的种群时，他发现辣椒素越多，真菌感染越少。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">"Capsaicin demonstrates the incredible elegance of <span class="hl-en">evolution</span>," says Tewksbury. "The capsaicin discourages rodents and <span class="hl-en">deters</span> microbes – and humans harness this ability when they use chilies to preserve food – but capsaicin doesn't prevent birds from eating chili fruit and spreading seeds."</div>
+    <div class="bilingual-cn">"辣椒素展示了<span class="hl-cn">进化</span>令人难以置信的精妙，"他说，"辣椒素驱赶啮齿动物、<span class="hl-cn">阻止</span>微生物——人类用辣椒保存食物就是利用这个能力——但辣椒素不阻止鸟类吃辣椒果实和传播种子。"</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">cultivate <span class="ipa">/ˈkʌltɪveɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 栽培、耕作</p>
+  <div class="word-use">
+    "people in the Americas began <strong>cultivating</strong> chilies more than 6,000 years ago."<br>
+    <span class="cn">美洲人在6000多年前就开始栽培辣椒。</span>
+  </div>
+  <p>cultivate 和 culture（文化）是同一词根——colere（耕种）。先有农耕（cultivate），后有文化（culture）。名词 cultivation。雅思阅读中既用于农业（种植物），也用于抽象意义（培养友谊/技能）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">grow / raise → "My grandmother cultivates vegetables in her garden."</p>
+  </div>
+  <div class="gen-quote">你有没有 cultivate 过什么东西？一盆花、一段友谊、还是一项技能？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">domesticate <span class="ipa">/dəˈmestɪkeɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 驯化</p>
+  <div class="word-use">
+    "Chilies were <strong>domesticated</strong> early and spread very quickly."<br>
+    <span class="cn">辣椒很早就被驯化，传播非常快。</span>
+  </div>
+  <p>domesticate 来自 domestic（家庭的）+ ate（使成为）= 使成为家里的东西。把野生植物/动物驯化后用来满足人类需求。名词 domestication。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">tame / make suitable for home → "Dogs were domesticated thousands of years ago."</p>
+  </div>
+  <div class="gen-quote">除了辣椒，还有什么被 domasticated 了？猫？狗？牛？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">deter <span class="ipa">/dɪˈtɜː(r)/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 阻止、威慑</p>
+  <div class="word-use">
+    "In order to <strong>deter</strong> animals from eating their seeds, many plants produce toxic chemicals."<br>
+    <span class="cn">为了阻止动物吃种子，许多植物产生有毒化学物质。</span>
+  </div>
+  <p>deter 比 prevent 更弱一些——deter 是"让人不想做"，prevent 是"让人做不了"。名词 deterrence，形容词 deterrent。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">stop someone from doing → "The fence deters dogs from entering the garden."</p>
+  </div>
+  <div class="gen-quote">什么东西 deter 你早上赖床？闹钟？妈妈的吼声？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">dilute <span class="ipa">/daɪˈluːt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 稀释</p>
+  <div class="word-use">
+    "He <strong>diluted</strong> a chili extract in sugar water until the heat was no longer detectable."<br>
+    <span class="cn">他在糖水中稀释辣椒提取物，直到无法再检测到辣度。</span>
+  </div>
+  <p>dilute = di（分开）+ lute（冲洗）= 通过加水使浓度降低。形容液体浓度用 dilute，形容抽象概念（如权力/影响）也可以用——稀释了就没有那么强了。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">make weaker by adding water → "I diluted the juice with water because it was too sweet."</p>
+  </div>
+  <div class="gen-quote">你喝果汁太浓的时候会不会 dilute 它？加多少水？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">evolve <span class="ipa">/ɪˈvɒlv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 进化、演化</p>
+  <div class="word-use">
+    "Why would chilies have <strong>evolved</strong> to produce the varying degrees of heat of capsaicin?"<br>
+    <span class="cn">为什么辣椒会进化产生不同程度的辣椒素辣度？</span>
+  </div>
+  <p>evolve = e（向外）+ volve（转）= 慢慢转出来。进化不是突变，是经过漫长的时间逐渐变化。名词 evolution，形容词 evolutionary。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">change slowly over time → "Animals evolve to adapt to their environment."</p>
+  </div>
+  <div class="gen-quote">你觉得智能手机有没有 evolve？从大哥大到iPhone用了多久？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">生态关系——"吃和被吃"</div>
+
+  <p>文章讲辣椒、动物、微生物之间的复杂关系——看这几个关键词：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">lure</strong> — "chilies lure birds to eat them" 吸引（正面）</p>
+    <p><strong style="color:#5a7a4a;">attract predators</strong> — "chilies attract predators" 吸引（负面：引来破坏者）</p>
+    <p><strong style="color:#5a7a4a;">deter</strong> — "capsaicin deters rodents" 阻止/威慑</p>
+    <p><strong style="color:#5a7a4a;">discourage</strong> — "discourages rodents" 使却步（比deter温和）</p>
+    <p><strong style="color:#5a7a4a;">disperse seeds</strong> — "birds disperse their seeds" 传播种子（正面结果）</p>
+    <p><strong style="color:#5a7a4a;">germination</strong> — "makes germination impossible" 发芽</p>
+  </div>
+
+  <p>辣椒的策略很聪明：lure（吸引）鸟来吃→鸟传播种子；deter（阻止）老鼠来吃→避免种子被破坏；fungus 也被 deter 了→减少感染。一个化学物质（capsaicin）完成了多重任务。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">attract / keep away / spread seeds / grow → "Birds eat chili and spread the seeds. Mice don't eat spicy chili."</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">辣度的描述——从温和到火爆</div>
+
+  <p>文章从温和胡椒到超级辣，用不同词汇来描述"辣"：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#7a5a3a;">mild</strong> — "mild peppers" 温和的</p>
+    <p><strong style="color:#7a5a3a;">hot</strong> — "hot chili" 辣的</p>
+    <p><strong style="color:#7a5a3a;">spicy</strong> — "spicy food" 辛辣的</p>
+    <p><strong style="color:#7a5a3a;">fiery</strong> — "fiery hot naga jolokia" 火辣的</p>
+    <p><strong style="color:#7a5a3a;">heat</strong> — "the heat of chilies" 辣度</p>
+    <p><strong style="color:#7a5a3a;">concentration</strong> — "strong concentration of capsaicin" 辣椒素浓度</p>
+  </div>
+
+  <p>从 mild 到 fiery，辣度递进。在雅思写作中描述食物或感觉时，不要只用 spicy，可以用这几个词来增加变化。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not spicy / a little spicy / very spicy → "This pepper is mild. That one is fiery hot!"</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · are believed to have originated</h4>
+    <p><strong>原文：</strong>"Chili peppers <span class="hl-en">are believed to have originated</span> in what is now Bolivia."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A + be believed to have + 过去分词 + 地点/时间</p>
+    <p>be believed to have done = "被认为曾经……"。这是学术写作中表达"不确定但学界倾向于认为"的标准结构。"what is now Bolivia" = "今天的玻利维亚"——一种常见的时间变迁表达。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The painting is believed to have been created in the 16th century."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · thanks in part to...</h4>
+    <p><strong>原文：</strong>"chilies spread around the world at astonishing speed, <span class="hl-en">thanks in part to</span> Christopher Columbus."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 结果 + thanks in part to + 原因/人物</p>
+    <p>"thanks in part to" = "部分归功于"。比简单的 "because of" 更优雅，同时承认了还有其他原因。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "English became a global language, thanks in part to the British Empire."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · As far as ... are concerned, the effect is the same as...</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">As far as</span> these neurons and the brain <span class="hl-en">are concerned</span>, when someone eats a hot chili, the effect is the same as exposure to fire."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> As far as + 主体 + are concerned, + 结论</p>
+    <p>"as far as X is/are concerned" = "就X而言"。"the same as exposure to fire"——吃辣椒和接触火在神经层面是一样的。"暴露于火"用了名词短语 exposure to fire，比动词表达更简洁。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "As far as my parents are concerned, video games are a waste of time."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · the more..., the less... / the more..., the fewer...</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">The more</span> capsaicin, <span class="hl-en">the less</span> fungal infection."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The more + A, the less/fewer + B</p>
+    <p>"The more..., the less..." 是"越……越不……"的比较结构。这里简洁到了极致——省略了谓语动词（"存在"）。完整的写法是 "The more capsaicin there is, the less fungal infection occurs."</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The more you practice, the fewer mistakes you make."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目做一遍，回原文找证据。每一题都帮你拆了：原文在哪、为什么对、错在哪、没说的就是没说的。</p>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin-bottom:8px;">Questions 1–6 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Archaeological evidence from pots has helped determine when people first began to grow chilies for food.
+    <div class="trace"><strong>原文对应：</strong>"Based on her examination of ancient pieces of <strong>pottery</strong>, Ms Perry concludes that people in the Americas began cultivating chilies more than 6,000 years ago."<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"来自陶器的考古证据帮助确定了人们何时开始种植辣椒当食物"。原文说基于对古代陶器的检查，佩里得出结论：美洲人在6000多年前开始栽培辣椒。pots = pottery，grow = cultivating。<strong>这道题考的是"考古证据帮助确定时间"——原文的 pottery + concludes + more than 6,000 years 完美对应。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Linda Perry thinks mankind began using chilies in cooking largely because they kept food from spoiling.
+    <div class="trace"><strong>原文对应：</strong>"just because people liked them" (佩里的观点) → 而"chilies could reduce food spoilage" 是 Other researchers 的观点，不是佩里的。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"佩里认为人类开始在烹饪中使用辣椒主要是因为它们能防止食物腐败"。原文①段佩里的观点是"just because people liked them"（只因为人们喜欢），②段却指出"people learned that chilies could reduce food spoilage"是<strong>其他研究者（Other researchers）</strong>的观点。题目把两个观点混淆了——"防腐败"的观点不属于佩里。<strong>张冠李戴是FALSE题的常见套路：原文说A做了X，但题目说B做了X。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Christopher Columbus is said to have enjoyed the new experience of eating food spiced with chilies.
+    <div class="trace"><strong>原文对应：</strong>"When Columbus took chilies back to Spain, they were initially not popular" → 提到辣椒在西班牙起初不流行，但未说哥伦布本人是否喜欢。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"据说哥伦布喜欢上了吃辣椒调味食物的新体验"。原文说辣椒被哥伦布带回西班牙后起初不流行（not popular），但<strong>完全没有提及哥伦布个人对辣椒的感受</strong>。考生容易犯的错：读到"Columbus"就去找关于他的信息，但原文只说了他的历史角色（credited with being the first European to reach America）和带了辣椒回西班牙，没有说他自己喜不喜欢吃。<strong>题目加了一个原文没有的"个人体验/感受"信息——这就是NG。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Explorers from Portugal were introduced to chilies in Africa.
+    <div class="trace"><strong>原文对应：</strong>"The Portuguese first encountered chilies in Brazil and carried them... to Africa." → 在巴西遇到的，不是非洲。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"葡萄牙探险者在非洲接触到辣椒"。原文说葡萄牙人第一次在巴西（Brazil）遇到辣椒，然后带到了非洲。in Africa 和 in Brazil 是完全不同的地点。<strong>地点混淆是FALSE的常见陷阱：原文明确说了X地点，题目换成Y地点。这篇阅读有三个地点混淆题（Q3感受/地点、Q4地点、Q6方法），很有雅思特色。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> The feeling of heat while eating chilies is a purely psychological effect rather than a physical one.
+    <div class="trace"><strong>原文对应：</strong>"they are not just speaking metaphorically" + "the effect is the same as exposure to fire" → 物理上的真实反应，不是纯粹心理作用。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"吃辣椒的辣感纯粹是心理作用而非生理反应"。原文明确说不是比喻（not just speaking metaphorically），而且效果和接触火一样（the same as exposure to fire）——这是<strong>真实的生理反应</strong>（肾上腺素分泌、心跳加速）。purely psychological（纯粹心理）和 physical response（生理反应）是相反的。<strong>方向反了就是FALSE——原文说"不是比喻"，题目说"只是比喻"。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> A chemist called Scoville created a heat scale based on the collective judgement of a group of individuals.
+    <div class="trace"><strong>原文对应：</strong>"He diluted a chili extract in sugar water until the heat was no longer detectable to a panel of trained tasters; that threshold is the basis of the Scoville rating."<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"化学家斯科维尔基于一组人的集体判断创建了辣度标尺"。原文说他稀释辣椒提取物直到训练有素的品尝者（a panel of trained tasters）无法察觉辣度——这就是集体判断（collective judgement of a group of individuals）。a panel of = a group of，tasters = individuals。<strong>注意原文的\"no longer detectable\"（不再能检测到）是一个主观阈值——每个人对辣的敏感度不同，所以需要一组人的平均判断。</strong></div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–13 · 笔记填空（ONE WORD ONLY）</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> some animals destroy the seeds, preventing <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"largely rodents... that crush seeds and make <strong>germination</strong> impossible."<br>
+    <strong>答案：germination</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"有些动物破坏种子，阻止______"。原文说啮齿类动物压碎种子使发芽（germination）不可能。preventing = make... impossible。<strong>注意题目要求 ONE WORD ONLY，所以不能写\"seed germination\"，只能写 germination。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> unlike many other plants, chilies contain an unpleasant chemical only in their <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"these are usually found in the plant's leaves and roots as well as its <strong>fruit</strong>. In chilies, however, capsaicin is found just in the <strong>fruit</strong>."<br>
+    <strong>答案：fruit</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"不像其他植物，辣椒只在______中含有不舒服的化学物质"。原文说其他植物的有毒物质分布在叶、根和果实中，而辣椒只在果实（fruit）中有辣椒素。unlike many other plants = in chilies, however, only in their = just in the。<strong>注意对比结构：其他植物是 leaves, roots and fruit，辣椒只是 fruit。题目问的就是那个\"不同的地方\"。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> the <strong>______</strong> of the chili causes an increase in capsaicin
+    <div class="trace"><strong>原文对应：</strong>"capsaicin is found just in the fruit, and becomes much stronger with <strong>ripening</strong>."<br>
+    <strong>答案：ripening</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"辣椒的______导致辣椒素增加"。原文说随着 ripening（成熟），辣椒素变得更强（stronger）。an increase in = becomes much stronger with。<strong>注意 ONE WORD 要求——ripening 是动名词形式。\"become stronger with\"表示因果关系：成熟→辣椒素变多。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> rodents avoided chilies with a high <strong>______</strong> of capsaicin
+    <div class="trace"><strong>原文对应：</strong>"they ate the mild chilies but avoided the ones with a strong <strong>concentration</strong> of capsaicin."<br>
+    <strong>答案：concentration</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"啮齿类动物避开了辣椒素______高的辣椒\"。原文说它们避开了辣椒素浓度（concentration）高的。a high = a strong。<strong>注意原文\"strong concentration\"，题目说\"high concentration\"——strong=high，这是同义替换。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> this may make the <strong>______</strong> of the seed softer
+    <div class="trace"><strong>原文对应：</strong>"possibly by softening the seed <strong>coat</strong>."<br>
+    <strong>答案：coat</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"这可能使种子的______变软\"。原文说通过软化种皮（softening the seed coat）。make... softer = softening。<strong>答案是 seed coat 中的 coat。注意 ONE WORD 要求，所以写 coat 而不是 seed coat。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> another role of capsaicin is in reducing infection caused by a <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"protects it from disease that a certain <strong>fungus</strong> can trigger."<br>
+    <strong>答案：fungus</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"辣椒素的另一个作用是减少由______引起的感染\"。原文说辣椒素保护辣椒免受某种真菌（fungus）引发的疾病。infection = disease, caused by = triggered by。<strong>注意原文\"a certain fungus\"——certain的意思是\"某种\"而不是\"确定的\"。答案是 fungus（真菌）。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Tewksbury considers the role of capsaicin in chilies to be an example in nature of the beauty of <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"Capsaicin demonstrates the incredible elegance of <strong>evolution</strong>."<br>
+    <strong>答案：evolution</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说\"图克斯伯里认为辣椒素在辣椒中的作用是大自然中______之美的一个例子\"。原文直接引用他说\"辣椒素展示了进化（evolution）令人难以置信的精妙\"。beauty of evolution = elegance of evolution。<strong>这是全篇的最后一句引文——作者用引用收尾，题目往往从引文中出题。注意 elegance = beauty 的同义替换。</strong></div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">起源与栽培</div>
+  <table class="vocab-table">
+    <tr><td class="en">originated <span class="ipa">/əˈrɪdʒɪneɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">起源</td></tr>
+    <tr><td class="en">capsaicin <span class="ipa">/kæpˈseɪɪsɪn/</span> <span class="pos">n.</span></td><td class="cn">辣椒素</td></tr>
+    <tr><td class="en">archaeobotanist <span class="ipa">/ˌɑːkiəʊˈbɒtənɪst/</span> <span class="pos">n.</span></td><td class="cn">考古植物学家</td></tr>
+    <tr><td class="en">cultivating <span class="ipa">/ˈkʌltɪveɪtɪŋ/</span> <span class="pos">v.</span></td><td class="cn">栽培</td></tr>
+    <tr><td class="en">domesticated <span class="ipa">/dəˈmestɪkeɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">驯化</td></tr>
+    <tr><td class="en">spoilage <span class="ipa">/ˈspɔɪlɪdʒ/</span> <span class="pos">n.</span></td><td class="cn">腐败</td></tr>
+    <tr><td class="en">species <span class="ipa">/ˈspiːʃiːz/</span> <span class="pos">n.</span></td><td class="cn">物种</td></tr>
+    <tr><td class="en">traces <span class="ipa">/ˈtreɪsɪz/</span> <span class="pos">n.</span></td><td class="cn">痕迹</td></tr>
+    <tr><td class="en">concludes <span class="ipa">/kənˈkluːdz/</span> <span class="pos">v.</span></td><td class="cn">得出结论</td></tr>
+    <tr><td class="en">pottery <span class="ipa">/ˈpɒtəri/</span> <span class="pos">n.</span></td><td class="cn">陶器</td></tr>
+  </table>
+
+  <div class="vocab-group">传播与发现</div>
+  <table class="vocab-table">
+    <tr><td class="en">credited with <span class="pos">phr.</span></td><td class="cn">被公认为</td></tr>
+    <tr><td class="en">encountered <span class="ipa">/ɪnˈkaʊntəd/</span> <span class="pos">v.</span></td><td class="cn">遇到</td></tr>
+    <tr><td class="en">cultivated <span class="ipa">/ˈkʌltɪveɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">种植</td></tr>
+    <tr><td class="en">ingredient <span class="ipa">/ɪnˈɡriːdiənt/</span> <span class="pos">n.</span></td><td class="cn">成分</td></tr>
+  </table>
+
+  <div class="vocab-group">感官与辣度</div>
+  <table class="vocab-table">
+    <tr><td class="en">metaphorically <span class="ipa">/ˌmetəˈfɒrɪkli/</span> <span class="pos">adv.</span></td><td class="cn">比喻地</td></tr>
+    <tr><td class="en">diluted <span class="ipa">/daɪˈluːtɪd/</span> <span class="pos">v.</span></td><td class="cn">稀释</td></tr>
+    <tr><td class="en">stimulates <span class="ipa">/ˈstɪmjuleɪts/</span> <span class="pos">v.</span></td><td class="cn">刺激</td></tr>
+    <tr><td class="en">threshold <span class="ipa">/ˈθreʃhəʊld/</span> <span class="pos">n.</span></td><td class="cn">阈值</td></tr>
+  </table>
+
+  <div class="vocab-group">生态与进化</div>
+  <table class="vocab-table">
+    <tr><td class="en">lure <span class="ipa">/lʊə(r)/</span> <span class="pos">v.</span></td><td class="cn">吸引</td></tr>
+    <tr><td class="en">predators <span class="ipa">/ˈpredətəz/</span> <span class="pos">n.</span></td><td class="cn">捕食者</td></tr>
+    <tr><td class="en">germination <span class="ipa">/ˌdʒɜːmɪˈneɪʃn/</span> <span class="pos">n.</span></td><td class="cn">发芽</td></tr>
+    <tr><td class="en">deter <span class="ipa">/dɪˈtɜː(r)/</span> <span class="pos">v.</span></td><td class="cn">阻止</td></tr>
+    <tr><td class="en">ripening <span class="ipa">/ˈraɪpənɪŋ/</span> <span class="pos">n.</span></td><td class="cn">成熟</td></tr>
+    <tr><td class="en">concentration <span class="ipa">/ˌkɒnsnˈtreɪʃn/</span> <span class="pos">n.</span></td><td class="cn">浓度</td></tr>
+    <tr><td class="en">retarding <span class="ipa">/rɪˈtɑːdɪŋ/</span> <span class="pos">v.</span></td><td class="cn">延缓</td></tr>
+    <tr><td class="en">fungus <span class="ipa">/ˈfʌŋɡəs/</span> <span class="pos">n.</span></td><td class="cn">真菌</td></tr>
+    <tr><td class="en">evolution <span class="ipa">/ˌiːvəˈluːʃn/</span> <span class="pos">n.</span></td><td class="cn">进化</td></tr>
+    <tr><td class="en">deters <span class="ipa">/dɪˈtɜːz/</span> <span class="pos">v.</span></td><td class="cn">阻止</td></tr>
+    <tr><td class="en">disperse <span class="ipa">/dɪˈspɜːs/</span> <span class="pos">v.</span></td><td class="cn">传播、分散</td></tr>
+    <tr><td class="en">theory <span class="ipa">/ˈθɪəri/</span> <span class="pos">n.</span></td><td class="cn">理论</td></tr>
+  </table>
+
+  <p style="text-align:center;font-size:11px;color:#a09888;letter-spacing:1px;margin-top:16px;">PenguinBear English · 张老师</p>
+</div>
+
+</body>
+</html>

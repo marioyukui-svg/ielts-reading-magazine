@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bird Intelligence · 松弛的雅思英语课</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:"PingFang SC","Hiragino Sans GB","Noto Serif SC","Times New Roman",Georgia,serif;background:#f5f0e8;color:#3a3228;line-height:1.8;max-width:210mm;margin:0 auto;padding:0;-webkit-font-smoothing:antialiased}@media print{body{background:#fff}.page{page-break-after:always;padding:14mm 16mm}.page:last-child{page-break-after:auto}}@media screen{body{padding:20px 0 60px}.page{padding:40px 36px;max-width:660px;margin:0 auto 20px;background:#fff;box-shadow:0 1px 8px rgba(0,0,0,.04);border-radius:2px}}h1{font-size:24px;font-weight:400;letter-spacing:2px;margin-bottom:6px}h2{font-size:20px;font-weight:400;letter-spacing:1px;margin-bottom:14px}h2 .section-num{font-size:11px;color:#8a9a7a;letter-spacing:2px;display:block;margin-bottom:2px}p{margin:6px 0}.cn{color:#6a5a4a;font-size:13px}hr{border:none;border-top:1px solid #e0d8cc;margin:14px 0}.cover{text-align:center;padding-top:50px}.cover .issue{font-size:10px;color:#8a9a7a;letter-spacing:3px;margin-bottom:40px}.cover .main-title{font-size:30px;color:#3a3228;font-weight:400;letter-spacing:3px;line-height:1.2;margin-bottom:8px}.cover .main-sub{font-size:16px;color:#6a7a5a;font-weight:300;letter-spacing:1px;margin-bottom:30px}.cover .badge{display:inline-block;font-size:10px;color:#8a9a7a;border:1px solid #d0c8b8;padding:3px 14px;border-radius:20px;letter-spacing:1px;margin-bottom:24px}.cover .divider{color:#c0b8a8;font-size:16px;margin-bottom:24px;letter-spacing:6px}.cover .brand{font-size:11px;color:#a09888;letter-spacing:2px;margin-top:20px}.bilingual-row{display:flex;gap:20px;padding:6px 0;border-bottom:1px solid #edebe7;align-items:flex-start}.bilingual-row:last-child{border-bottom:none}.bilingual-en{flex:1.15;font-size:13px;line-height:1.85}.bilingual-cn{flex:1;font-size:12.8px;line-height:1.85;color:#6a5a4a}.para-tag{display:inline-block;background:#dce4d4;color:#4a5a3a;font-size:10px;font-weight:600;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;margin-right:3px}.hl-en{color:#3a7a2a;font-weight:500}.hl-cn{color:#8a6a2a;font-weight:500}.word-big{font-size:22px;color:#2a3a5a;font-weight:500;margin:4px 0 2px}.word-use{background:#f0ece6;padding:8px 14px;border-radius:8px;margin:8px 0;font-size:13.5px;line-height:1.7}.gen-quote{font-size:13px;color:#8a7a6a;font-style:italic;margin:8px 0}.ipa{font-size:13px;color:#999080;font-weight:400;margin-left:6px}.card{border:1px solid #e0d8cc;border-radius:8px;padding:12px 16px;margin:10px 0;background:#faf8f5}.card h4{font-size:13px;color:#5a7a4a;font-weight:500;margin-bottom:4px}.card p{font-size:13px}.q-card{border:1px solid #e0d8cc;border-radius:8px;padding:10px 14px;margin:8px 0;background:#faf8f5}.q-card .q-label{font-size:10px;color:#fff;background:#5a7a4a;padding:1px 8px;border-radius:10px;display:inline-block;margin-right:6px;letter-spacing:1px}.q-card .trace{font-size:12px;color:#7a6a5a;margin-top:4px;padding-left:12px;border-left:2px solid #d0c8b8}.q-card .explain{font-size:12.5px;color:#5a4a3a;margin-top:6px;padding:6px 10px;background:#f4f0ea;border-radius:6px;line-height:1.7}.vocab-table{width:100%;border-collapse:collapse;margin:6px 0 14px}.vocab-table td{padding:4px 4px;border-bottom:1px solid #edebe7;font-size:13px}.vocab-table .en{color:#3a3228;width:60%}.vocab-table .ipa{color:#999080;font-size:12px}.vocab-table .pos{color:#b0a898;font-size:11px}.vocab-table .cn{color:#6a5a4a;text-align:right;width:40%}.vocab-group{font-size:12px;color:#5a7a4a;letter-spacing:2px;margin:14px 0 4px;font-weight:500}</style>
+</head>
+<body>
+
+<div class="page cover">
+<div class="issue">松弛的雅思英语课 · 第 41 期</div>
+<div class="main-title">Intelligent Behaviour in Birds</div>
+<div class="main-sub">鸟类的聪明才智</div>
+<div class="badge">雅思阅读 · 难度 中</div>
+<div class="divider">✦ ✦ ✦</div>
+<p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    人们以为只有人类会用工具——直到看见黑鸢扔火种烧草原。<br>
+    新喀鸦会存着最喜欢的工具随身携带，还会弯铁丝做钩子。<br>
+    白翅拟鸦为了社交形象假装喂幼鸟——鸟也有政治头脑。
+</p>
+<hr style="margin-top:30px;"><p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+<h2><span class="section-num">读</span>原文对照</h2>
+<p class="cn" style="font-size:13px;">左英右中，每句对照。</p>
+
+<div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · ÌôÕ½´«Í³¹ÛÄî</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">A</span> For centuries, many scholars maintained that humans were the only intelligent <span class="hl-en">organisms</span> on Earth.</div><div class="bilingual-cn">几个世纪以来，许多学者认为人类是地球上唯一有智慧的<span class="hl-cn">生物</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Many traits were considered to be exclusively human examples of <span class="hl-en">acumen</span>—for example, language, tool use, deception, and awareness of self and others.</div><div class="bilingual-cn">许多特征被认为是人类独有的<span class="hl-cn">敏锐</span>表现——如语言、工具使用、欺骗、自我和他人意识。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">However, exciting new research on a number of animals, particularly birds, has called into question the <span class="hl-en">uniqueness</span> of these traits, forcing us to reconsider this opinion.</div><div class="bilingual-cn">然而，对许多动物——尤其是鸟类——令人兴奋的新研究质疑了这些特征的<span class="hl-cn">独特性</span>，迫使我们重新考虑这一观点。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">In 1964, people were amazed when naturalist Jane Goodall first discovered chimpanzees making and using tools.</div><div class="bilingual-cn">1964年，博物学家珍·古道尔首次发现黑猩猩制造和使用工具时，人们震惊了。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">But ornithologists, people who study birds, were not overly surprised.</div><div class="bilingual-cn">但鸟类学家并不特别惊讶。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Almost 20 years earlier, a <span class="hl-en">renowned</span> ornithologist had shown that tool use was <span class="hl-en">commonplace</span> in populations of woodpecker finches residing on the Galápagos Islands.</div><div class="bilingual-cn">早在近20年前，一位<span class="hl-cn">著名的</span>鸟类学家就曾证明，加拉帕戈斯群岛上生活的啄木雀中工具使用很<span class="hl-cn">普遍</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">These tiny birds routinely used twigs to extract grubs from under bark.</div><div class="bilingual-cn">这些小鸟习惯用小树枝从树皮下取出幼虫。</div></div>
+
+<div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 更多工具使用案例</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">B</span> Since then, the <span class="hl-en">catalogue</span> of tool-using animals has grown.</div><div class="bilingual-cn">自那以后，使用工具的动物<span class="hl-cn">目录</span>不断增长。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">At least three Australian bird species make tools similar to those of the woodpecker finch, and when white-winged choughs come across shellfish, they have been known to use rocks as hammers to crack open the <span class="hl-en">recalcitrant</span> shells.</div><div class="bilingual-cn">至少三种澳大利亚鸟类会制造类似啄木雀的工具，白翅拟鸦遇到贝类时，会用石头当锤子敲开<span class="hl-cn">顽固的</span>贝壳。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Other birds show a more <span class="hl-en">sophisticated</span> level of <span class="hl-en">insight</span>.</div><div class="bilingual-cn">其他鸟类表现出更<span class="hl-cn">复杂的</span><span class="hl-cn">洞察力</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">For example, black kites have been reported dropping <span class="hl-en">bait</span> into lakes to bring fish to the surface of the water, thereby making them easier to catch.</div><div class="bilingual-cn">例如，据报道黑鸢会往湖里投放<span class="hl-cn">诱饵</span>，将鱼引到水面以便捕捉。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">A kite may also pick up a <span class="hl-en">smouldering</span> stick from an area recently burned by a bushfire and drop the stick on a patch of unburned grass.</div><div class="bilingual-cn">黑鸢还可能从刚被山火烧过的区域捡起一根<span class="hl-cn">冒烟的</span>树枝，扔到一片未燃的草地上。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">The bird then feasts on the small animals that flee from the <span class="hl-en">subsequent</span> fire.</div><div class="bilingual-cn">然后享用从<span class="hl-cn">随后</span>火灾中逃出的小动物。</div></div>
+
+<div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 工具使用与生存</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">C</span> Most tool-using behaviours are a means of extracting food, which may provide a clue as to how the mental abilities needed for tool use <span class="hl-en">evolved</span>.</div><div class="bilingual-cn">大多数工具使用行为是获取食物的手段，这可能为理解工具使用所需的智力能力如何<span class="hl-cn">演化</span>提供了线索。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">The <span class="hl-en">predominant</span> explanation is based on the proverb that 'necessity is the mother of invention'.</div><div class="bilingual-cn"><span class="hl-cn">主流的</span>解释基于谚语“需要是发明之母”。</div></div>
+<div class="bilingual-row"><div class="bilingual-en"><span class="hl-en">Essentially</span>, brain tissue is energetically expensive, so animals should have evolved only the intellectual capabilities required to overcome the challenges they face in their environment.</div><div class="bilingual-cn"><span class="hl-cn">本质上</span>，脑组织在能量上的代价很高，所以动物应该只演化出克服环境中挑战所需的智力能力。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Consider a <span class="hl-en">hypothetical</span> duck grazing on a seemingly endless supply of grass.</div><div class="bilingual-cn">想象一只<span class="hl-cn">假设的</span>鸭子在看似无尽的草地上吃草。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Being particularly intelligent will not help the duck eat more grass.</div><div class="bilingual-cn">特别聪明并不会帮助鸭子吃更多草。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">In <span class="hl-en">contrast</span>, other species, such as birds of prey, live in a more challenging environment, where food may be distributed <span class="hl-en">erratically</span>, hidden from view or highly mobile.</div><div class="bilingual-cn"><span class="hl-cn">相比之下</span>，其他物种如猛禽生活在更具挑战性的环境中，食物可能分布<span class="hl-cn">不规则</span>、藏起来或高度移动。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">So, if there are not enough resources to feed all individuals, then only the smartest in each generation will live and reproduce.</div><div class="bilingual-cn">因此，如果没有足够的资源养活所有个体，那么每代只有最聪明的才能生存和繁殖。</div></div>
+
+<div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 新喀鸦的工具箱</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">D</span> New Caledonian crows boast many different tools in their toolkit.</div><div class="bilingual-cn">新喀鸦拥有多种不同的工具。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">They use a hooked tool made by removing all but one of the side branches from a twig.</div><div class="bilingual-cn">它们使用钩状工具——由去掉小树枝上除一根以外的所有侧枝制成。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">They fashion serrated rakes (using their beaks as scissors) from stiff, leathery pandanus leaves.</div><div class="bilingual-cn">它们用坚硬的露兜树叶制作锯齿耙（用喙当剪刀）。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">They also make probes by modifying their own moulted feathers.</div><div class="bilingual-cn">它们还会通过改造自己换下的羽毛制作探针。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Each tool is used in slightly different ways to pull grubs from deep within tree trunks.</div><div class="bilingual-cn">每种工具以略微不同的方式从树干深处拉出幼虫。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">The crows carry their favourite tool from one <span class="hl-en">foraging</span> site to the next.</div><div class="bilingual-cn">乌鸦会随身携带最喜欢的工具从一处<span class="hl-cn">觅食</span>点到下一处。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">They also <span class="hl-en">store</span> their tools for later reuse in a secure place on their perch.</div><div class="bilingual-cn">它们还会将工具<span class="hl-cn">存放</span>在栖木上的安全地方以备后用。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Problem-solving abilities have traditionally been thought to be beyond the reach of animals.</div><div class="bilingual-cn">解决问题的能力传统上被认为超出动物的能力范围。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Nevertheless, birds are coming up with <span class="hl-en">innovative</span> solutions all the time.</div><div class="bilingual-cn">然而，鸟类一直在想出<span class="hl-cn">创新的</span>解决方案。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Recently, New Caledonian crows were observed <span class="hl-en">moulding</span> a piece of wire, something they had never seen before, into a hook and then using it to <span class="hl-en">retrieve</span> food.</div><div class="bilingual-cn">最近观察到新喀鸦将一根从未见过的铁丝<span class="hl-cn">弯成</span>钩子，然后用它<span class="hl-cn">取回</span>食物。</div></div>
+
+<div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 大脑大小与创新</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">E</span> Literally hundreds of such reports have <span class="hl-en">accumulated</span> in back copies of scientific journals.</div><div class="bilingual-cn">数百份这样的报告已<span class="hl-cn">累积</span>在科学期刊的过刊中。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Recently, a team of biologists from McGill University in Canada collated them and compared the frequency and size of <span class="hl-en">innovations</span> with the size of the birds' <span class="hl-en">forebrain</span> relative to the hindbrain.</div><div class="bilingual-cn">最近，加拿大麦吉尔大学的生物学团队整理了这些报告，比较了<span class="hl-cn">创新</span>的频率和规模与鸟类<span class="hl-cn">前脑</span>（相对于后脑）的大小。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">The team uncovered a clear relationship: birds with relatively large forebrains are able to invent fresh solutions to ecological challenges, and to exploit the discoveries and inventions of others, more often than birds with relatively small forebrains.</div><div class="bilingual-cn">该团队发现了一个明确的关系：前脑相对较大的鸟类能够比前脑相对较小的鸟类更频繁地发明应对生态挑战的新方案，并利用他人的发现和发明。</div></div>
+
+<div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 社群生活与智力</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">F</span> Intelligence in birds may also arise as a result of selection to overcome the dynamic challenges of <span class="hl-en">communal</span> living.</div><div class="bilingual-cn">鸟类的智力也可能是为克服<span class="hl-cn">社群</span>生活的动态挑战而选择的结果。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Since this involves competition between group members, to be successful a social animal may need to be able to reflect on its own intentions, as well as those of others.</div><div class="bilingual-cn">由于这涉及群体成员之间的竞争，一个社会性动物要成功，可能需要能够反思自己的意图以及他人的意图。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">The consequence of being part of a community may be the evolution of a distinctly 'political' brain.</div><div class="bilingual-cn">成为社群一员的结果可能是演化出一个明显“政治性”的大脑。</div></div>
+
+<div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+<p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · 白翅拟鸦的欺骗行为</p>
+<div class="bilingual-row"><div class="bilingual-en"><span class="para-tag">G</span> What better way to exercise a political brain than to be <span class="hl-en">deceitful</span>!</div><div class="bilingual-cn">有什么比<span class="hl-cn">欺骗</span>更好的方式来锻炼政治大脑呢！</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Perhaps the best example of deception among birds comes from the white-winged choughs.</div><div class="bilingual-cn">鸟类中欺骗行为最好的例子可能来自白翅拟鸦。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Choughs are cooperative breeders—that is, they form a communal group consisting of one breeding pair and up to 15 non-breeding 'helpers'.</div><div class="bilingual-cn">拟鸦是合作繁殖者——即它们形成一个由一对繁殖配偶和最多15只非繁殖“帮手”组成的社群群体。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">However, because young choughs have so little enthusiasm for foraging, they are often too hungry to help.</div><div class="bilingual-cn">然而，由于年轻拟鸦对觅食毫无热情，它们常常太饿而不愿意帮忙。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">And because it is socially unacceptable to be part of a group and provide little help, young choughs often act <span class="hl-en">deceptively</span>.</div><div class="bilingual-cn">而作为群体一员却不提供帮助在社会上是不可接受的，因此年轻拟鸦常常做出<span class="hl-cn">欺骗行为</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">For example, when an adult is watching, a young chough will place some food in the mouth of a hungry chick but not release it.</div><div class="bilingual-cn">例如，有成年鸟看着时，年轻拟鸦会将一些食物放入饥饿幼鸟的嘴里但不松开。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Instead, it waits until the adult departs and then eats the food itself.</div><div class="bilingual-cn">而是等到成年鸟离开后自己吃掉。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">A chough can also help the group by preening the chicks.</div><div class="bilingual-cn">拟鸦还可以通过帮幼鸟梳理羽毛来帮助群体。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Interestingly, it is more likely to preen the chicks if another bird can see it do so.</div><div class="bilingual-cn">有趣的是，如果有其他鸟能看到，它更可能去梳理幼鸟。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">A chough that has been sitting totally still on the nest will comically spring up and <span class="hl-en">frantically</span> start to preen the chicks as soon as some of its group members come into view.</div><div class="bilingual-cn">一只一直静静坐在巢上的拟鸦，看到群体成员出现时会滑稽地跳起来，<span class="hl-cn">疯狂地</span>开始梳理幼鸟。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">It is likely that these young choughs are only <span class="hl-en">motivated</span> to help when others are watching because they are concerned about their social <span class="hl-en">status</span>.</div><div class="bilingual-cn">这些年轻拟鸦很可能只在有其他鸟看着时才有<span class="hl-cn">动力</span>帮忙——因为它们在意的自己的社会<span class="hl-cn">地位</span>。</div></div>
+<div class="bilingual-row"><div class="bilingual-en">Choughs need other choughs to like them, as they cannot breed without them.</div><div class="bilingual-cn">拟鸦需要其他拟鸦喜欢它们，因为没有其他鸟它们就无法繁殖。</div></div>>
+</div>
+
+<div class="page">
+<h2><span class="section-num">词</span>慢慢养</h2>
+<p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+<div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+<div class="word-big">acumen <span class="ipa">/ˈækjəmən/</span></div>
+<p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 敏锐、才智</p>
+<div class="word-use">"Many traits were considered to be exclusively human examples of <strong>acumen</strong>—for example, language, tool use, deception."<br><span class="cn">许多特征被认为是人类独有的敏锐表现——如语言、工具使用、欺骗。</span></div>
+<p>acu（尖锐）+ men = 敏锐/尖锐的头脑。acumen 比 intelligence 更具体——指判断力和洞察力。同义词 sharpness / insight / shrewdness。文章说人类曾经认为acumen是we独有的——但后来发现鸟类也有。</p>
+<div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">the ability to make good judgments → "She has great business acumen."</p>
+</div>
+<div class="gen-quote">你觉得商业 acumen 和政治 acumen 是一回事吗？</div>
+
+<div style="margin:10px 0;"></div>
+
+<div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+<div class="word-big">evolve <span class="ipa">/ɪˈvɒlv/</span></div>
+<p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 演化、进化</p>
+<div class="word-use">"This may provide a clue as to how the mental abilities needed for tool use <strong>evolved</strong>."<br><span class="cn">这可能为理解工具使用所需的智力能力如何演化提供了线索。</span></div>
+<p>e（向外）+ volve（转/卷）= 展开 = 逐渐发展演化。名词 evolution（进化）。形容词 evolutionary（进化的）。文章的核心论点：智力不是凭空出现的，是演化出来解决生存挑战的。同义词 develop / progress。</p>
+<div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">develop gradually over time → "Birds evolved from dinosaurs millions of years ago."</p>
+</div>
+<div class="gen-quote">你觉得鸟类的智力正在 continue to evolve 吗？还是已经定型了？</div>
+
+<div style="margin:10px 0;"></div>
+
+<div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+<div class="word-big">innovative <span class="ipa">/ˈɪnəveɪtɪv/</span></div>
+<p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 创新的</p>
+<div class="word-use">"Birds are coming up with <strong>innovative</strong> solutions all the time."<br><span class="cn">鸟类一直在想出创新的解决方案。</span></div>
+<p>in（进入）+ nov（新）+ ative = 引入新的东西。名词 innovation（创新）。动词 innovate（创新）。E段发现前脑大小与 innovation 的频率直接相关。同义词 creative / original / groundbreaking。反义词 traditional / conventional。</p>
+<div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">new and creative → "She came up with an innovative way to solve the problem."</p>
+</div>
+<div class="gen-quote">你做过什么 innovative 的事吗？比如用别人没想到的方法解决问题？</div>
+
+<div style="margin:10px 0;"></div>
+
+<div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+<div class="word-big">deceitful <span class="ipa">/dɪˈsiːtfl/</span></div>
+<p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 欺骗的</p>
+<div class="word-use">"What better way to exercise a political brain than to be <strong>deceitful</strong>!"<br><span class="cn">有什么比欺骗更好的方式来锻炼政治大脑呢！</span></div>
+<p>de（离开）+ ceit（拿取）+ ful = 拿走不属于自己的 = 欺骗。名词 deceit（欺骗）。动词 deceive（欺骗）。同义词 deceptive / dishonest。反义词 honest / truthful。文章用这个词引出鸟类中最精彩的欺骗案例——白翅拟鸦假装喂食等。</p>
+<div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not honest, trying to trick → "Being deceitful will make others lose trust in you."</p>
+</div>
+<div class="gen-quote">你觉得鸟类的deceitful行为和人类的有什么本质区别吗？</div>
+
+<div style="margin:10px 0;"></div>
+
+<div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+<div class="word-big">forebrain <span class="ipa">/ˈfɔːbreɪn/</span></div>
+<p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 前脑</p>
+<div class="word-use">"The team compared the frequency and size of innovations with the size of the birds' <strong>forebrain</strong> relative to the hindbrain."<br><span class="cn">该团队比较了创新的频率和规模与鸟类前脑（相对于后脑）的大小。</span></div>
+<p>fore（前）+ brain（脑）= 大脑前部区域。前脑负责高级信息处理（higher-order information processing）。研究发现前脑相对越大的鸟类越有创新能力。反义词 hindbrain（后脑）。</p>
+<div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">the front part of the brain, for thinking → "Birds with larger forebrains are smarter."</p>
+</div>
+<div class="gen-quote">你猜人的 forebrain 占大脑的比例和鸟比谁更大？</div>
+
+<div style="margin:10px 0;"></div>
+
+<div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+<div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">三种聪明鸟的工具箱</div>
+<div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">Woodpecker finch</strong> — 啄木雀：用小树枝取幼虫</p>
+    <p><strong style="color:#5a7a4a;">White-winged chough</strong> — 白翅拟鸦：用石头敲贝壳、假装喂食、表演梳理</p>
+    <p><strong style="color:#5a7a4a;">Black kite</strong> — 黑鸢：投诱饵钓鱼、扔火种烧草原</p>
+    <p><strong style="color:#5a7a4a;">New Caledonian crow</strong> — 新喀鸦：钩子、锯齿耙、羽毛探针、弯铁丝</p>
+</div>
+<div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">birds that use sticks as tools / birds that use rocks as hammers / birds that start fires / birds that make hooks</p>
+</div>
+
+<div style="margin:10px 0;"></div>
+
+<div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+<div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">鸟类智力演化的两种理论</div>
+<div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong>理论一（C段）：</strong>生存驱动——食物获取困难→需要聪明才智→只有最聪明的生存繁殖</p>
+    <p><strong>理论二（F段）：</strong>社会驱动——社群生活→竞争和合作→需要\"政治大脑\"</p>
+</div>
+<div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">hard to find food → need to be smart / living in groups → need to understand others</p>
+</div>
+</div>
+
+<div class="page">
+<h2><span class="section-num">句</span>结构拆解</h2>
+<p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+<div class="card">
+<h4>句 ① · called into question the uniqueness of 质疑……的独特性</h4>
+<p><strong>原文：</strong>"However, exciting new research on a number of animals, particularly birds, has called into question the uniqueness of these traits, forcing us to reconsider this opinion."</p>
+<hr style="margin:4px 0;">
+<p><strong>骨架：</strong> 主语 + has called into question + 宾语 + forcing us to + 新认知</p>
+<p>"call into question" = 质疑/怀疑。比简单的"question"更正式。forcing us to reconsider 是结果状语。整句话是A段的核心论点：新研究动摇了"人类独有"的传统信念。</p>
+<p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Recent experiments have called into question the effectiveness of traditional teaching methods, forcing educators to rethink their approach."</p>
+</div>
+
+<div class="card">
+<h4>句 ② · necessity is the mother of invention 需要是发明之母</h4>
+<p><strong>原文：</strong>"The predominant explanation is based on the proverb that 'necessity is the mother of invention'."</p>
+<hr style="margin:4px 0;">
+<p><strong>骨架：</strong> The predominant explanation is based on the proverb that + 谚语</p>
+<p>is based on = 基于。the proverb that 引出谚语。文章用这句谚语解释鸟类智力演化的核心原因——不是聪明就有用，而是不聪明就活不下去。</p>
+<p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The company's success is based on the simple principle that 'the customer is always right'."</p>
+</div>
+
+<div class="card">
+<h4>句 ③ · the more...the more... 越……就越……</h4>
+<p><strong>原文：</strong>"birds with relatively large forebrains are able to invent fresh solutions... more often than birds with relatively small forebrains."</p>
+<hr style="margin:4px 0;">
+<p><strong>骨架：</strong> A are able to X more often than B</p>
+<p>隐含了对比关系"前脑越大→创新越多"。文章用这个发现为"鸟类智力"提供了生理证据（physiological evidence）。注意 not just "if" but "how much"。</p>
+<p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Students who read regularly are able to write better essays more often than those who only study textbooks."</p>
+</div>
+
+<div class="card">
+<h4>句 ④ · What better way to... than to... 有什么比……更好的方式呢</h4>
+<p><strong>原文：</strong>"What better way to exercise a political brain than to be deceitful!"</p>
+<hr style="margin:4px 0;">
+<p><strong>骨架：</strong> What better way to + 目的 + than to + 手段!</p>
+<p>这是一个修辞性反问句——答案是不言而喻的：没有更好的方式了。感叹号加强了语气。这句话是G段的开头，幽默地点出了"欺骗是锻炼政治大脑的最佳方式"。</p>
+<p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "What better way to learn a language than to live in a country where it is spoken!"</p>
+</div>
+
+<div class="card">
+<h4>句 ⑤ · It is likely that... because... 很可能……因为……</h4>
+<p><strong>原文：</strong>"It is likely that these young choughs are only motivated to help when others are watching because they are concerned about their social status."</p>
+<hr style="margin:4px 0;">
+<p><strong>骨架：</strong> It is likely that + 行为描述 + because + 原因</p>
+<p>文章结尾用"It is likely that"推测鸟的行为动机——不是确定结论，而是合理推断。only motivated to help when others are watching 揭示了"表演性帮助"的本质。</p>
+<p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is likely that students work harder when the teacher is watching because they are concerned about their grades."</p>
+</div>
+</div>
+
+<div class="page">
+<h2><span class="section-num">题</span>慢慢做</h2>
+<p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+<hr style="margin:10px 0;">
+
+<p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 14–20 · 段落标题匹配</p>
+
+<div class="q-card">
+<span class="q-label">Q14</span> Paragraph A
+<div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+    i Tool use & survival　ii Human influence　iii Social living & cognition<br>
+    iv Reviewing beliefs　v Intelligence & memory　vi Tricking each other<br>
+    vii Physiological evidence　viii Examples of tool use　ix One species' techniques
+</div>
+<div class="trace"><strong>原文对应：</strong>A段挑战了"只有人类才有智慧"的传统观念，用珍·古道尔和啄木雀的发现质疑人类独特性<br>
+<strong>答案：iv</strong> Reviewing long-held beliefs</div>
+<div class="explain"><strong>讲解：</strong>A段的核心是重新审视长期以来的信念（long-held beliefs）——人类不是唯一有智慧和使用工具的物种。iv最匹配。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q15</span> Paragraph B
+<div class="trace"><strong>原文对应：</strong>B段列出了多种使用工具的鸟类：白翅拟鸦用石头、黑鸢投诱饵和扔火种<br>
+<strong>答案：viii</strong> Several examples of birds that use tools</div>
+<div class="explain"><strong>讲解：</strong>B段是工具使用鸟类的"目录"——多个例子。viii（多个例子）最匹配。注意不要选ix（一个物种的多种技巧）——那是D段。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q16</span> Paragraph C
+<div class="trace"><strong>原文对应：</strong>C段提出了工具使用与生存的演化理论：大脑代价高，只演化所需能力，最聪明的生存繁殖<br>
+<strong>答案：i</strong> The theory linking capacity for tool use in birds and survival</div>
+<div class="explain"><strong>讲解：</strong>C段的核心理论：工具使用能力和生存之间的关系。用鸭子和猛禽的对比说明——环境越有挑战，越需要聪明。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q17</span> Paragraph D
+<div class="trace"><strong>原文对应：</strong>D段专门讲新喀鸦：钩子、锯齿耙、羽毛探针、随身携带工具、弯铁丝<br>
+<strong>答案：ix</strong> One species' multiple tool-using techniques</div>
+<div class="explain"><strong>讲解：</strong>D段只讲了一种鸟（新喀鸦）的多种工具使用技巧。ix精确匹配。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q18</span> Paragraph E
+<div class="trace"><strong>原文对应：</strong>E段：麦吉尔大学的研究发现前脑大小与创新频率直接相关<br>
+<strong>答案：vii</strong> Physiological evidence of birds' intelligence</div>
+<div class="explain"><strong>讲解：</strong>physiological evidence = 生理证据（前脑大小与新能力的相关性）。这是整篇文章最"科学"的一段，提供了数据支撑。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q19</span> Paragraph F
+<div class="trace"><strong>原文对应：</strong>F段：社群生活带来的动态挑战→需要"政治大脑"<br>
+<strong>答案：iii</strong> The theory linking cognitive ability and living in a society</div>
+<div class="explain"><strong>讲解：</strong>F段提出了智力演化的第二种理论：社会性（communal living）导致认知能力提升。注意这不是C段（生存驱动）而是社会驱动。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q20</span> Paragraph G
+<div class="trace"><strong>原文对应：</strong>G段：白翅拟鸦的欺骗行为——假装喂食和表演梳理羽毛<br>
+<strong>答案：vi</strong> How some birds trick each other</div>
+<div class="explain"><strong>讲解：</strong>trick each other = 互相欺骗。G段全段讲白翅拟鸦的各种欺骗策略。</div>
+</div>
+
+<hr style="margin:10px 0;">
+
+<p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 21–26 · 鸟类匹配</p>
+<p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">A = White-winged choughs &nbsp; B = Black kites &nbsp; C = New Caledonian crows</p>
+
+<div class="q-card">
+<span class="q-label">Q21</span> keeping tools that they like to use
+<div class="trace"><strong>原文对应：</strong>D段（Crow）："carry their <strong>favourite tool</strong> from one foraging site to the next. They also <strong>store</strong> their tools for later reuse"<br>
+<strong>答案：C</strong> New Caledonian crows</div>
+<div class="explain"><strong>讲解：</strong>keeping tools that they like to use = 随身携带和存放最喜欢的工具。新喀鸦会带着最喜欢的工具到处走，还会存起来备用。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q22</span> drawing out their prey by frightening it
+<div class="trace"><strong>原文对应：</strong>B段（Kite）："pick up a <strong>smouldering stick</strong>... drop the stick on unburned grass... small animals that <strong>flee from the subsequent fire</strong>"<br>
+<strong>答案：B</strong> Black kites</div>
+<div class="explain"><strong>讲解：</strong>drawing out prey by frightening = 用火吓出猎物。黑鸢扔火种烧草原，小动物被火吓跑时被捕食。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q23</span> the use of tools to remove the outer covering from food
+<div class="trace"><strong>原文对应：</strong>B段（Chough）："use rocks as <strong>hammers</strong> to <strong>crack open</strong> the recalcitrant shells"<br>
+<strong>答案：A</strong> White-winged choughs</div>
+<div class="explain"><strong>讲解：</strong>remove the outer covering = crack open shells。白翅拟鸦用石头当锤子敲开贝壳取食。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q24</span> using food to attract their prey
+<div class="trace"><strong>原文对应：</strong>B段（Kite）："dropping <strong>bait</strong> into lakes to <strong>bring fish to the surface</strong>"<br>
+<strong>答案：B</strong> Black kites</div>
+<div class="explain"><strong>讲解：</strong>using food to attract prey = 用诱饵（bait）吸引鱼到水面。注意Q22和Q24都是黑鸢——但用的是两种完全不同的策略。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q25</span> the use of unfamiliar materials to make tools
+<div class="trace"><strong>原文对应：</strong>D段（Crow）："moulding a piece of <strong>wire, something they had never seen before</strong>, into a hook"<br>
+<strong>答案：C</strong> New Caledonian crows</div>
+<div class="explain"><strong>讲解：</strong>unfamiliar materials = something they had never seen before。新喀鸦能将从未见过的铁丝弯成钩子——展示了惊人的适应能力和创造力。</div>
+</div>
+
+<div class="q-card">
+<span class="q-label">Q26</span> engaging in certain activities for the benefit of observers
+<div class="trace"><strong>原文对应：</strong>G段（Chough）："more likely to preen the chicks if <strong>another bird can see it</strong>... will spring up and frantically start to preen as soon as group members come into view"<br>
+<strong>答案：A</strong> White-winged choughs</div>
+<div class="explain"><strong>讲解：</strong>for the benefit of observers = 为了给观众看。拟鸦只在有其他鸟能看到时才表演梳理羽毛——为了维护社会地位。</div>
+</div>
+</div>
+
+<div class="page">
+<h2><span class="section-num">词汇表</span>文章高亮词汇</h2>
+
+<div class="vocab-group">智力与独特性</div>
+<table class="vocab-table">
+<tr><td class="en">organisms <span class="pos">n.</span></td><td class="cn">生物</td></tr>
+<tr><td class="en">acumen <span class="pos">n.</span></td><td class="cn">敏锐</td></tr>
+<tr><td class="en">uniqueness <span class="pos">n.</span></td><td class="cn">独特性</td></tr>
+<tr><td class="en">renowned <span class="pos">adj.</span></td><td class="cn">著名的</td></tr>
+</table>
+
+<div class="vocab-group">工具使用</div>
+<table class="vocab-table">
+<tr><td class="en">catalogue <span class="pos">n.</span></td><td class="cn">目录</td></tr>
+<tr><td class="en">recalcitrant <span class="pos">adj.</span></td><td class="cn">顽固的</td></tr>
+<tr><td class="en">sophisticated <span class="pos">adj.</span></td><td class="cn">复杂的</td></tr>
+<tr><td class="en">insight <span class="pos">n.</span></td><td class="cn">洞察力</td></tr>
+<tr><td class="en">bait <span class="pos">n.</span></td><td class="cn">诱饵</td></tr>
+<tr><td class="en">smouldering <span class="pos">adj.</span></td><td class="cn">冒烟的</td></tr>
+<tr><td class="en">subsequent <span class="pos">adj.</span></td><td class="cn">随后的</td></tr>
+<tr><td class="en">foraging <span class="pos">n.</span></td><td class="cn">觅食</td></tr>
+<tr><td class="en">store <span class="pos">v.</span></td><td class="cn">存放</td></tr>
+<tr><td class="en">moulding <span class="pos">v.</span></td><td class="cn">弯制</td></tr>
+<tr><td class="en">retrieve <span class="pos">v.</span></td><td class="cn">取回</td></tr>
+<tr><td class="en">innovative <span class="pos">adj.</span></td><td class="cn">创新的</td></tr>
+</table>
+
+<div class="vocab-group">演化与大脑</div>
+<table class="vocab-table">
+<tr><td class="en">evolved <span class="pos">v.</span></td><td class="cn">演化</td></tr>
+<tr><td class="en">predominant <span class="pos">adj.</span></td><td class="cn">主流的</td></tr>
+<tr><td class="en">erratically <span class="pos">adv.</span></td><td class="cn">不规则地</td></tr>
+<tr><td class="en">innovations <span class="pos">n.</span></td><td class="cn">创新</td></tr>
+<tr><td class="en">forebrain <span class="pos">n.</span></td><td class="cn">前脑</td></tr>
+<tr><td class="en">accumulated <span class="pos">v.</span></td><td class="cn">累积</td></tr>
+</table>
+
+<div class="vocab-group">一般学术词汇</div>
+<table class="vocab-table">
+<tr><td class="en">commonplace <span class="pos">adj.</span></td><td class="cn">普遍的</td></tr>
+<tr><td class="en">essentially <span class="pos">adv.</span></td><td class="cn">本质上</td></tr>
+<tr><td class="en">hypothetical <span class="pos">adj.</span></td><td class="cn">假设的</td></tr>
+<tr><td class="en">contrast <span class="pos">n.</span></td><td class="cn">对比</td></tr>
+</table>
+
+<div class="vocab-group">社群与行为</div>
+<table class="vocab-table">
+<tr><td class="en">communal <span class="pos">adj.</span></td><td class="cn">社群的</td></tr>
+<tr><td class="en">frantically <span class="pos">adv.</span></td><td class="cn">疯狂地</td></tr>
+<tr><td class="en">motivated <span class="pos">adj.</span></td><td class="cn">有动力的</td></tr>
+<tr><td class="en">status <span class="pos">n.</span></td><td class="cn">地位</td></tr>
+</table>
+
+<div class="vocab-group">欺骗与社会</div>
+<table class="vocab-table">
+<tr><td class="en">deceitful <span class="pos">adj.</span></td><td class="cn">欺骗的</td></tr>
+<tr><td class="en">deceptively <span class="pos">adv.</span></td><td class="cn">欺骗地</td></tr>
+</table>
+</div>
+
+</body>
+</html>

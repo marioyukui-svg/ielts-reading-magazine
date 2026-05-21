@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Trouble · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 13 期</div>
+  <div class="main-title">Sweet Trouble</div>
+  <div class="main-sub">甜蜜的麻烦</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    甘蔗和珊瑚礁共享同一片海岸，一个养活小镇，一个养活游客。<br>
+    糖价跌到成本线，政府花钱请农民离开。<br>
+    种了一辈子甘蔗的人说：不赚钱，但这是生活。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 糖厂的危机</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> The Australian town of Mossman sits in a <span class="hl-en">tropical</span> landscape between the rainforest and the Great Barrier Reef.</div>
+    <div class="bilingual-cn">澳大利亚的莫斯曼镇坐落在热带雨林和大堡礁之间的<span class="hl-cn">热带</span>景观中。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">For most of the town's history, forest and reef have been largely <span class="hl-en">irrelevant</span>: since the sugar mill was built in 1894, the town has <span class="hl-en">relied</span> on sugarcane.</div>
+    <div class="bilingual-cn">但在这个镇的大部分历史上，森林和礁石基本无关紧要——自1894年糖厂建成以来，小镇一直<span class="hl-cn">依赖</span>甘蔗。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Now Mossman is holding its breath. For two years the mill used by all the farms has been close to <span class="hl-en">bankruptcy</span>.</div>
+    <div class="bilingual-cn">现在莫斯曼在屏息等待。所有农场共用的糖厂已濒临<span class="hl-cn">破产</span>两年了。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It is at the centre of the economic shocks that have shaken Australia's sugar industry, and a way of life will disappear if the mill closes.</div>
+    <div class="bilingual-cn">糖厂是撼动澳大利亚糖业的经济冲击的中心，如果它关闭，一种生活方式将消失。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Mossman has roughly 160 growers, producing less than one million tonnes of the nation's annual cane harvest of 30–40 million tonnes. But it is a <span class="hl-en">microcosm</span> of the industry.</div>
+    <div class="bilingual-cn">莫斯曼约有160名种植者，年产不到100万吨，而全国甘蔗年收成为3000-4000万吨。但它是整个行业的<span class="hl-cn">缩影</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">All across Australia, the cane-growing business is being <span class="hl-en">squeezed</span> between the <span class="hl-en">pincers</span> of economics and the environment.</div>
+    <div class="bilingual-cn">全澳大利亚的甘蔗种植业正被经济和环境的两个<span class="hl-cn">钳夹</span>夹<span class="hl-cn">挤</span>在中间。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 糖价暴跌与政府干预</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> The ten-year average return to sugar growers throughout the 1990s was about $350 a tonne. In early 2004, sugar prices <span class="hl-en">plummeted</span>, resulting in a 25-year-low average price of about $232 a tonne.</div>
+    <div class="bilingual-cn">整个1990年代糖农的十年平均收益约为每吨350美元。2004年初糖价<span class="hl-cn">暴跌</span>，至每吨约232美元的25年最低均价。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">That was about what it cost to grow a tonne of sugar in Australia.</div>
+    <div class="bilingual-cn">这大约等于在澳大利亚种植一吨糖的成本。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">To <span class="hl-en">forestall</span> social and economic disaster, the Government offered more than $400 million to encourage growers to leave the industry.</div>
+    <div class="bilingual-cn">为了<span class="hl-cn">预防</span>社会和经济灾难，政府提供了4亿多美元鼓励种植者退出行业。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">By the end of the year, 21 farmers had taken up the offer to leave, but another 1,000 are thought to be seriously considering it, allowing those remaining to buy the <span class="hl-en">vacated</span> land and improve their economies of scale.</div>
+    <div class="bilingual-cn">到年底，21名农民接受了退出提议，但另有约1000人正在认真考虑——这让留下的人可以购买<span class="hl-cn">空出</span>的土地，改善规模经济。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 坚守者的抗争</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Fourth-generation Mossman grower Bill Phillips-Turner is one who plans to fight on. 'The consequences of losing the mill would be <span class="hl-en">catastrophic</span>,' Bill says.</div>
+    <div class="bilingual-cn">第四代莫斯曼种植者比尔计划继续抗争。"失去糖厂的后果将是<span class="hl-cn">灾难性</span>的，"比尔说。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">'Sugar has a big economic <span class="hl-en">multiplier</span> effect: for every dollar generated from sugar, an additional $7 is generated in the wider community.'</div>
+    <div class="bilingual-cn">"糖有巨大的经济<span class="hl-cn">乘数</span>效应：每从糖产生一美元，社区中就会额外产生7美元。"</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The farmer-shareholders have saved the mill by accepting cuts to cane payments, but this has come at a big cost. As chairman, Bill has presided over some tough decisions; the hardest was <span class="hl-en">slashing</span> the mill workforce.</div>
+    <div class="bilingual-cn">农民股东接受了甘蔗付款削减来挽救糖厂，但代价巨大。作为董事会主席，比尔做出了一些艰难的决定；最难的是<span class="hl-cn">大幅削减</span>糖厂员工。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The board has worked hard to find new ways of doing business. Ethanol production, using sugar to produce fuel, has <span class="hl-en">potential</span>, and <span class="hl-en">co-generation</span>, using cane waste to generate electric power, is another possibility.</div>
+    <div class="bilingual-cn">董事会努力寻找新的经营方式。用糖生产燃料的乙醇有<span class="hl-cn">潜力</span>，用甘蔗废料发电的<span class="hl-cn">热电联产</span>是另一种可能。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">However, the most <span class="hl-en">radical</span>—but <span class="hl-en">preferred</span>—alternative is to create a future for the mill as a food factory, turning out quality sugar-based foods.</div>
+    <div class="bilingual-cn">但最<span class="hl-cn">激进</span>也最<span class="hl-cn">受欢迎</span>的选择是让糖厂转型为食品工厂，生产优质糖基食品。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 环境难题与意外支持</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> In addition to the economic struggle, there is the environmental one. The sugar industry has the reputation of being environmentally <span class="hl-en">damaging</span>, but it has some surprising supporters.</div>
+    <div class="bilingual-cn">除了经济困境，还有环境困境。糖业以<span class="hl-cn">破坏</span>环境著称，但它有一些令人惊讶的支持者。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Douglas Shire mayor Mike Berwick says, 'There's no question of the past damage it's done to the reef through chemical and nutrient run-off. But there's a formula for <span class="hl-en">sustainable</span> cane production and Mossman has nearly reached it.'</div>
+    <div class="bilingual-cn">道格拉斯郡市长伯威克说："过去对珊瑚礁造成的化学和养分径流损害是毋庸置疑的。但存在一种<span class="hl-cn">可持续</span>甘蔗生产的方案，莫斯曼几乎达到了。"</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Another surprise <span class="hl-en">endorsement</span> for cane comes from the Queensland EPA's sugar liaison officer Karen Benn.</div>
+    <div class="bilingual-cn">对甘蔗的另一个意外<span class="hl-cn">认可</span>来自昆士兰环保局的糖业联络官卡伦·本。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">'I'm less worried about the effect of cane on the environment than I am about other agriculture,' she says. 'There are good growers everywhere, but at Mossman they seem to have taken up the challenges faster.'</div>
+    <div class="bilingual-cn">"我对甘蔗对环境影响的担忧不如对其他农业的担忧，"她说。"哪里都有好的种植者，但莫斯曼的人似乎更快地迎接了挑战。"</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">For example, <span class="hl-en">sediment</span> run-off, previously one of the main environmental problems, is now nothing like it once was. 'North Queensland used to hold the record for soil loss,' says Dr Roberts. 'Now cane country is <span class="hl-en">accumulating</span> soil.'</div>
+    <div class="bilingual-cn">例如，以前主要环境问题之一的<span class="hl-cn">沉积物</span>径流现在已大不如前。"北昆士兰曾是土壤流失的纪录保持者，"罗伯茨博士说。"现在甘蔗地在<span class="hl-cn">积累</span>土壤。"</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 种植者的代价与坚守</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> However, these improvements have been achieved at a great cost to growers. Tom Watters planted a 5,000-tree <span class="hl-en">buffer</span> along the edge of the creek, built up the edges with rocks to prevent <span class="hl-en">erosion</span>, and began exploring farming methods that cause minimal soil <span class="hl-en">disturbance</span>.</div>
+    <div class="bilingual-cn">然而，这些改善是以种植者的巨大代价实现的。沃特斯沿着溪边种植了5000棵树的<span class="hl-cn">缓冲</span>带，用石头加固边缘防止<span class="hl-cn">侵蚀</span>，并开始探索对土壤<span class="hl-cn">扰动</span>最小的耕作方法。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">None of these costly initiatives has helped him get better cane prices.</div>
+    <div class="bilingual-cn">这些昂贵的举措都没有帮他获得更好的甘蔗价格。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Another cane grower, Doug Crees, comments that 'Economically, it doesn't make much sense. But there's more to life than money.'</div>
+    <div class="bilingual-cn">另一位种植者克里斯说："从经济上讲，这没什么意义。但人生不仅仅是钱。"</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It's this <span class="hl-en">addiction</span> to the way of life that keeps many cane farmers growing an <span class="hl-en">underperforming</span> crop. 'It's a good lifestyle,' Doug says. 'I've been looking at alternative crops, like forestry and cocoa, and it turns out that working away from the farm is the best <span class="hl-en">diversification</span>. However, I still don't want to do that.'</div>
+    <div class="bilingual-cn">正是对这种生活方式的<span class="hl-cn">沉迷</span>让许多蔗农继续种植<span class="hl-cn">表现不佳</span>的作物。"这是一种好生活方式，"他说。"我一直在看替代作物，比如林业和可可，结果发现离开农场工作是最好的<span class="hl-cn">多元化</span>。但我仍然不想那么做。"</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 生活方式的消逝</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> It is difficult to see how anyone can deal <span class="hl-en">satisfactorily</span> with the passing of a way of life.</div>
+    <div class="bilingual-cn">很难想象有人能<span class="hl-cn">令人满意地</span>应对一种生活方式的消逝。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Cane farmers have been part of eastern Queensland for more than a century, but despite their environmental efforts, there is no <span class="hl-en">guarantee</span> that the new way of life <span class="hl-en">evolving</span> there will include cane.</div>
+    <div class="bilingual-cn">甘蔗种植者已成为昆士兰东部的一部分超过一个世纪，但尽管他们做出了环境努力，没有<span class="hl-cn">保证</span>正在那里<span class="hl-cn">演变</span>的新生活方式会包含甘蔗。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">microcosm <span class="ipa">/ˈmaɪkrəʊkɒzəm/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 缩影</p>
+  <div class="word-use">
+    "Mossman produces less than one million tonnes of the nation's 30–40 million. But it is a <strong>microcosm</strong> of the industry."<br>
+    <span class="cn">莫斯曼年产不到100万吨，全国3000-4000万吨。但它是行业的缩影。</span>
+  </div>
+  <p>micro（微小）+ cosm（宇宙）= 微缩宇宙。一个小地方的情况反映了整个大行业的问题。microcosm of = ……的缩影。反义词 macrocosm（宏观世界）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a small example of something bigger → "Our class is a microcosm of the whole school."</p>
+  </div>
+  <div class="gen-quote">你觉得你的班级是不是学校的一个 microcosm？有什么一样、有什么不一样？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">plummeted <span class="ipa">/ˈplʌmɪtɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 暴跌、猛跌</p>
+  <div class="word-use">
+    "In early 2004, sugar prices <strong>plummeted</strong>, resulting in a 25-year-low average price."<br>
+    <span class="cn">2004年初糖价暴跌，至25年最低均价。</span>
+  </div>
+  <p>plummet 原意是"铅垂线/铅锤"，作动词就是"像铅锤一样直直掉下去"。比 drop 或 fall 更猛——表示急剧、快速地下降。反义词 skyrocket（飙升）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">fall very fast → "The temperature plummeted overnight."</p>
+  </div>
+  <div class="gen-quote">还有什么东西 plummeted？比如你的考试成绩？手机电量？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">catastrophic <span class="ipa">/ˌkætəˈstrɒfɪk/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 灾难性的</p>
+  <div class="word-use">
+    "'The consequences of losing the mill would be <strong>catastrophic</strong>,' Bill says."<br>
+    <span class="cn">"失去糖厂的后果将是灾难性的，"比尔说。</span>
+  </div>
+  <p>cata（向下）+ strophe（转）= 天翻地覆。名词 catastrophe（灾难）。比 disaster 更强烈——暗示后果是毁灭性的、不可逆转的。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very bad / terrible → "Forgetting my lines would be catastrophic for my speech."</p>
+  </div>
+  <div class="gen-quote">你觉得什么对你来说是 catastrophic？考试忘带准考证？手机掉水里？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">sustainable <span class="ipa">/səˈsteɪnəbl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 可持续的</p>
+  <div class="word-use">
+    "'There's a formula for <strong>sustainable</strong> cane production and Mossman has nearly reached it.'"<br>
+    <span class="cn">"存在一种可持续甘蔗生产的方案，莫斯曼几乎达到了。"</span>
+  </div>
+  <p>sustain（维持/支撑）+ able（能够）= 能够长期维持的。核心含义：既满足当前需要，又不破坏未来的资源。名词 sustainability（可持续性），动词 sustain（维持）。雅思阅读环境类话题的常客。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">can keep going without damage → "We need sustainable ways to use water."</p>
+  </div>
+  <div class="gen-quote">你的学习方式 sustainable 吗？每天学10小时能坚持多久？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">diversification <span class="ipa">/daɪˌvɜːsɪfɪˈkeɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 多元化</p>
+  <div class="word-use">
+    "'I've been looking at alternative crops... and it turns out that working away from the farm is the best <strong>diversification</strong>.'"<br>
+    <span class="cn">"我一直在看替代作物……结果发现离开农场工作是最好的多元化。"</span>
+  </div>
+  <p>diverse（多样的）+ ification（使成为）= 变得多样。不把所有鸡蛋放在一个篮子里。动词 diversify（使多元化），形容词 diverse（多样的／不同的，文中形容不同的解读时也用这个词）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">doing different things to spread risk → "Investors use diversification to reduce risk."</p>
+  </div>
+  <div class="gen-quote">你的技能 diversification 怎么样？除了学习，你还会什么？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">经济类词汇</div>
+
+  <p>这篇文章的精髓是经济和环境的两面夹击。这些经济词是关键：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">bankruptcy</strong> — 破产：糖厂濒临的状态</p>
+    <p><strong style="color:#5a7a4a;">plummeted</strong> — 暴跌：糖价的走势</p>
+    <p><strong style="color:#5a7a4a;">multiplier effect</strong> — 乘数效应：一美元糖产生七美元社区价值</p>
+    <p><strong style="color:#5a7a4a;">economies of scale</strong> — 规模经济：扩大规模来降低成本</p>
+    <p><strong style="color:#5a7a4a;">underperforming</strong> — 表现不佳：种植甘蔗不赚钱了</p>
+    <p><strong style="color:#5a7a4a;">diversification</strong> — 多元化：分散风险</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">go broke / drop fast / one thing helps many / bigger is cheaper / not doing well / different ways</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">环境类词汇</div>
+
+  <p>甘蔗种植对环境的争议，以及种植者为环保付出的代价：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">sustainable</strong> — 可持续的：不破坏未来的生产方式</p>
+    <p><strong style="color:#5a7a4a;">run-off</strong> — 径流：农业用水流入水道</p>
+    <p><strong style="color:#5a7a4a;">sediment</strong> — 沉积物：土壤流失的物质</p>
+    <p><strong style="color:#5a7a4a;">erosion</strong> — 侵蚀：水土流失</p>
+    <p><strong style="color:#5a7a4a;">buffer</strong> — 缓冲带：树木种在溪边减少污染</p>
+    <p><strong style="color:#5a7a4a;">accumulating</strong> — 积累：现在甘蔗地在积累土壤，而非流失</p>
+  </div>
+
+  <p>有趣的是，环保主义者反而支持甘蔗种植——因为相比其他农业，甘蔗对环境的破坏已经大幅改善了。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">can keep going / water flowing away / dirt in water / washing away / tree wall / building up</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · be squeezed between... and... 被两面夹击</h4>
+    <p><strong>原文：</strong>"The cane-growing business is being squeezed between the pincers of economics and the environment."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A be squeezed between B and C</p>
+    <p>"be squeezed between" 原意是被夹在中间挤——这里用了 pincers（钳子/夹子）这个比喻，让画面特别生动：经济和环境像一把钳子的两个臂，把甘蔗种植业夹在中间。一个非常形象的雅思写作可用表达。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Many small businesses are being squeezed between rising costs and falling demand."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · to forestall... the government offered...</h4>
+    <p><strong>原文：</strong>"To forestall social and economic disaster, the Government offered more than $400 million to encourage growers to leave the industry."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> To forestall + 负面后果 + 主语 + 采取行动</p>
+    <p>"forestall" = 在……发生之前就阻止它，比 prevent 多了一层"抢先行动"的意思。政府花4亿美元不是补偿损失，而是预防更大的灾难。后面用不定式 "to encourage growers to leave" 说明钱的目标。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "To forestall a student protest, the school offered to revise the exam schedule."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · the most + 形容词 + but + 形容词 + alternative is...</h4>
+    <p><strong>原文：</strong>"However, the most radical—but preferred—alternative is to create a future for the mill as a food factory."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The most + [A] + but + [B] + alternative is to + do + C</p>
+    <p>两个矛盾的形容词用 but 连接：radical（激进的、冒险的）和 preferred（优先考虑的、受欢迎的）。通常"激进"和"受欢迎"是矛盾的，但这里偏偏结合了——说明虽然风险大但大家都想这么做。这种并置制造出张力。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The most expensive—but practical—option is to build a new library."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · There's more to life than money.</h4>
+    <p><strong>原文：</strong>"'Economically, it doesn't make much sense. But there's more to life than money.'"</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> There's more to + X + than + Y</p>
+    <p>一个简洁有力的口语表达——"人生不仅仅是钱"。结构 "there's more to A than B" 可以套用到很多话题：学习不仅仅是分数、旅行不仅仅是打卡、工作不仅仅是薪水。前面的 "Economically, it doesn't make much sense" 先承认事实，再用 but 转折亮出价值观。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "There's more to learning a language than passing an exam."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · It is difficult to see how... can...</h4>
+    <p><strong>原文：</strong>"It is difficult to see how anyone can deal satisfactorily with the passing of a way of life."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is difficult to see how + 任何人 + can + 动词 + 宾语</p>
+    <p>"It is difficult to see how..." = 很难想象……怎么可能……。这是一种委婉的悲观表达——不是直接说"不可能"，而是"很难看出来"。后面 "the passing of a way of life"（一种生活方式的消逝）是全文的主题句，整篇文章都在讲这件事。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is difficult to see how the company can survive without major changes."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–4 · 人物匹配</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Match each statement with the correct person, A–F.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Mossman cane-farming practices are close to an environmentally friendly model.
+    <div class="trace"><strong>答案：B</strong> Mike Berwick：④段 "Mossman has nearly reached the formula for sustainable cane production"<br></div>
+    <div class="explain"><strong>讲解：</strong>Mike Berwick 是道格拉斯郡长（市长），一个环保主义者。他承认甘蔗过去对珊瑚礁造成了损害，但补充说莫斯曼"几乎达到了"可持续生产的方案。close to an environmentally friendly model = has nearly reached the formula for sustainable cane production。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Financial return is not the only important factor for cane growers.
+    <div class="trace"><strong>答案：F</strong> Doug Crees：⑤段 "'Economically, it doesn't make much sense. But there's more to life than money.'"<br></div>
+    <div class="explain"><strong>讲解：</strong>financial return is not the only important factor = there's more to life than money。Doug Crees 直接说出了这句话——经济上不划算，但生活不仅仅是钱。他随后说自己考虑过种可可、林业，但最终不想离开农场。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Cane sugar may not harm the environment as much as other crops do.
+    <div class="trace"><strong>答案：C</strong> Karen Benn：④段 "I'm less worried about the effect of cane on the environment than I am about other agriculture."<br></div>
+    <div class="explain"><strong>讲解：</strong>may not harm the environment as much as other crops = less worried about cane than about other agriculture。Karen Benn 是环保局的糖业联络官，她的立场让人意外——她更担心其他农业而不是甘蔗。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> The local population would decline if the sugar-processing plant closed.
+    <div class="trace"><strong>答案：A</strong> Bill Phillips-Turner：③段 "'most people now employed by the industry would have to leave the area to find work.'"<br></div>
+    <div class="explain"><strong>讲解：</strong>local population would decline = most people would have to leave the area。Bill 说如果糖厂关闭，大多数从业者将不得不到别处找工作——人口自然会减少。他前面还提到乘数效应：一美元甘蔗产生七美元社区价值。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 5–8 · 选择题</p>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> In the first paragraph, the writer says the town is 'holding its breath' because
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. it has environmental problems.　B. its tourism business is threatened.<br>
+      C. most of its people have left the town.　D. a key processing plant may shut down.
+    </div>
+    <div class="trace"><strong>原文对应：</strong>①段："the mill... has been close to bankruptcy. It is at the centre of the economic shocks... a way of life will disappear if the mill closes."<br>
+    <strong>答案：D</strong></div>
+    <div class="explain"><strong>讲解：</strong>"holding its breath" = 屏息等待——因为糖厂濒临破产，如果关闭整个小镇的生活方式将消失。D（关键加工厂可能关闭）对应 mill closes。其他选项：A（环境问题）不是屏息的原因；B（旅游业受威胁）文中没说；C（多数人已离开）未发生。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Cane growers who refuse the Government offer are expected to
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. expand their farms.　B. sell their land at a low price.<br>
+      C. find jobs in other industries.　D. seek financial help from banks.
+    </div>
+    <div class="trace"><strong>原文对应：</strong>②段："allowing those remaining to buy the vacated land and improve their economies of scale."<br>
+    <strong>答案：A</strong></div>
+    <div class="explain"><strong>讲解：</strong>refuse the offer = those remaining（不接受退出提议的人）。expected to... buy vacated land and improve economies of scale = 扩大农场规模。A（expand their farms）是预期结果。<br>
+    <strong>陷阱提示：</strong>不要选B——卖地的是退出的人，不是留下的人。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> Which of the following did Bill Phillips-Turner find most difficult to do?
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. sell mill property　B. reduce spending on upkeep<br>
+      C. lower mill workers' wages　D. cut the number of mill staff
+    </div>
+    <div class="trace"><strong>原文对应：</strong>③段："the hardest was slashing the mill workforce."<br>
+    <strong>答案：D</strong></div>
+    <div class="explain"><strong>讲解：</strong>most difficult = the hardest。slashing the mill workforce = cut the number of mill staff（大幅裁员）。注意 slashing 这个词（砍掉）比 cutting 更狠，说明裁员的幅度和痛苦程度。<br>
+    <strong>陷阱提示：</strong>其他选项中提到了卖资产（Assets were sold）和削减维护成本（maintenance costs cut），但比尔明确指出'最难的是'裁员。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Cane grower Doug Crees says that he
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. would prefer to grow cocoa.　B. wants to remain on his farm.<br>
+      C. wants his family to live together.　D. will look for part-time work in town.
+    </div>
+    <div class="trace"><strong>原文对应：</strong>⑤段："I still don't want to do that [work away from the farm]."<br>
+    <strong>答案：B</strong></div>
+    <div class="explain"><strong>讲解：</strong>Doug 考虑了替代作物（可可、林业），也认识到离开农场工作是 best diversification，但他最后说"I still don't want to do that"——他不想离开。B（wants to remain on his farm）最准确。<br>
+    <strong>陷阱提示：</strong>A 不对——他考虑过 cocoa 但没说 prefer。C（一家人住一起）文中没提。D 他说离开农场是 best diversification 但他不想做。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 9–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> In 2004, the cost of producing sugar in Australia was similar to the selling price.
+    <div class="trace"><strong>原文对应：</strong>②段："$232 a tonne... about what it cost to grow a tonne of sugar in Australia."<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>cost of producing = cost to grow。selling price = $232 a tonne。原文说"大约等于种植成本"——成本≈售价，所以 similar。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Farmers who accepted the Government offer have mostly moved to the city.
+    <div class="trace"><strong>原文对应：</strong>②段只提到"21 farmers had taken up the offer to leave"，未提及搬去城市。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>政府出钱鼓励他们"离开行业"（leave the industry），但文章没说他们离开后去了哪里——可能是城市，可能去了别的农场，可能退休。moved to the city 这个信息原文没有。<br>
+    <strong>陷阱提示：</strong>"leave the industry"不等于"move to the city"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Fuel production is regarded as the most desirable alternative business for the sugar mill.
+    <div class="trace"><strong>原文对应：</strong>③段："the most radical—but preferred—alternative is to create a future for the mill as a food factory."<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>most desirable alternative = the most preferred alternative。原文明确说最受欢迎的选择是"food factory"（糖基食品工厂），而不是 fuel production（乙醇/燃料）。虽然乙醇也有潜力，但不是"最"想要的。<br>
+    <strong>陷阱提示：</strong>题目中的"most"是关键限定词——fuel production 只是有潜力，但 preferred alternative 是 food factory。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Tom Watters reduced his use of pesticides.
+    <div class="trace"><strong>原文对应：</strong>⑤段描述了 Tom 的环保措施：植树缓冲带、加固溪边、探索最小土壤扰动耕作——但未提及农药。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>Tom 确实做了很多环保措施（5000棵树、石头防侵蚀、最小土壤扰动），但文章完全没有提到他是否减少了农药使用。不能因为他做了其他环保措施就推断他也减少了农药。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Environmentally friendly farming practices have been profitable for Tom Watters.
+    <div class="trace"><strong>原文对应：</strong>⑤段："None of these costly initiatives has helped him get better cane prices."<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>profitable（盈利的）×。原文明确说"没有一项举措帮他获得更好的甘蔗价格"——成本花了，收益没增加。环保措施 costly（昂贵的）但没有带来更好的价格，所以不是 profitable。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">经济与压力</div>
+  <table class="vocab-table">
+    <tr><td class="en">bankruptcy <span class="ipa">/ˈbæŋkrʌptsi/</span> <span class="pos">n.</span></td><td class="cn">破产</td></tr>
+    <tr><td class="en">microcosm <span class="ipa">/ˈmaɪkrəʊkɒzəm/</span> <span class="pos">n.</span></td><td class="cn">缩影</td></tr>
+    <tr><td class="en">squeezed <span class="ipa">/skwiːzd/</span> <span class="pos">v.</span></td><td class="cn">挤压</td></tr>
+    <tr><td class="en">pincers <span class="ipa">/ˈpɪnsəz/</span> <span class="pos">n.</span></td><td class="cn">钳子、夹子</td></tr>
+    <tr><td class="en">plummeted <span class="ipa">/ˈplʌmɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">暴跌</td></tr>
+    <tr><td class="en">forestall <span class="ipa">/fɔːˈstɔːl/</span> <span class="pos">v.</span></td><td class="cn">预防、抢先</td></tr>
+    <tr><td class="en">relied <span class="ipa">/rɪˈlaɪd/</span> <span class="pos">v.</span></td><td class="cn">依赖</td></tr>
+    <tr><td class="en">vacated <span class="ipa">/vəˈkeɪtɪd/</span> <span class="pos">adj.</span></td><td class="cn">空出的</td></tr>
+  </table>
+
+  <div class="vocab-group">后果与抉择</div>
+  <table class="vocab-table">
+    <tr><td class="en">catastrophic <span class="ipa">/ˌkætəˈstrɒfɪk/</span> <span class="pos">adj.</span></td><td class="cn">灾难性的</td></tr>
+    <tr><td class="en">multiplier <span class="ipa">/ˈmʌltɪplaɪə(r)/</span> <span class="pos">n.</span></td><td class="cn">乘数、倍数</td></tr>
+    <tr><td class="en">slashing <span class="ipa">/ˈslæʃɪŋ/</span> <span class="pos">v.</span></td><td class="cn">大幅削减</td></tr>
+    <tr><td class="en">radical <span class="ipa">/ˈrædɪkl/</span> <span class="pos">adj.</span></td><td class="cn">激进的</td></tr>
+    <tr><td class="en">preferred <span class="ipa">/prɪˈfɜːd/</span> <span class="pos">adj.</span></td><td class="cn">优先的、更受欢迎的</td></tr>
+    <tr><td class="en">potential <span class="ipa">/pəˈtenʃl/</span> <span class="pos">n.</span></td><td class="cn">潜力</td></tr>
+    <tr><td class="en">diversification <span class="ipa">/daɪˌvɜːsɪfɪˈkeɪʃn/</span> <span class="pos">n.</span></td><td class="cn">多元化</td></tr>
+    <tr><td class="en">underperforming <span class="ipa">/ˌʌndəpəˈfɔːmɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">表现不佳的</td></tr>
+  </table>
+
+  <div class="vocab-group">环境类</div>
+  <table class="vocab-table">
+    <tr><td class="en">tropical <span class="ipa">/ˈtrɒpɪkl/</span> <span class="pos">adj.</span></td><td class="cn">热带的</td></tr>
+    <tr><td class="en">sustainable <span class="ipa">/səˈsteɪnəbl/</span> <span class="pos">adj.</span></td><td class="cn">可持续的</td></tr>
+    <tr><td class="en">endorsement <span class="ipa">/ɪnˈdɔːsmənt/</span> <span class="pos">n.</span></td><td class="cn">认可、支持</td></tr>
+    <tr><td class="en">sediment <span class="ipa">/ˈsedɪmənt/</span> <span class="pos">n.</span></td><td class="cn">沉积物</td></tr>
+    <tr><td class="en">accumulating <span class="ipa">/əˈkjuːmjəleɪtɪŋ/</span> <span class="pos">v.</span></td><td class="cn">积累</td></tr>
+    <tr><td class="en">buffer <span class="ipa">/ˈbʌfə(r)/</span> <span class="pos">n.</span></td><td class="cn">缓冲带</td></tr>
+    <tr><td class="en">damaging <span class="ipa">/ˈdæmɪdʒɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">造成损害的</td></tr>
+    <tr><td class="en">erosion <span class="ipa">/ɪˈrəʊʒn/</span> <span class="pos">n.</span></td><td class="cn">侵蚀</td></tr>
+    <tr><td class="en">disturbance <span class="ipa">/dɪˈstɜːbəns/</span> <span class="pos">n.</span></td><td class="cn">扰动</td></tr>
+  </table>
+
+  <div class="vocab-group">社会与生活方式</div>
+  <table class="vocab-table">
+    <tr><td class="en">irrelevant <span class="ipa">/ɪˈreləvənt/</span> <span class="pos">adj.</span></td><td class="cn">无关紧要的</td></tr>
+    <tr><td class="en">co-generation <span class="ipa">/ˌkəʊdʒenəˈreɪʃn/</span> <span class="pos">n.</span></td><td class="cn">热电联产</td></tr>
+    <tr><td class="en">addiction <span class="ipa">/əˈdɪkʃn/</span> <span class="pos">n.</span></td><td class="cn">沉迷、上瘾</td></tr>
+    <tr><td class="en">satisfactorily <span class="ipa">/ˌsætɪsˈfæktərəli/</span> <span class="pos">adv.</span></td><td class="cn">令人满意地</td></tr>
+    <tr><td class="en">guarantee <span class="ipa">/ˌɡærənˈtiː/</span> <span class="pos">n.</span></td><td class="cn">保证</td></tr>
+    <tr><td class="en">evolving <span class="ipa">/ɪˈvɒlvɪŋ/</span> <span class="pos">v.</span></td><td class="cn">演变</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

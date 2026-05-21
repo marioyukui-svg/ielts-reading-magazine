@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thomas Young · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 27 期</div>
+  <div class="main-title">Thomas Young</div>
+  <div class="main-sub">最后一个无所不知的人</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    2岁读书，20岁解释眼睛如何对焦，后来又破解了古埃及文字。<br>
+    他为大英百科全书写了63篇文章——从桥梁到语言到潮汐。<br>
+    他什么都知道，但传记作者找不到他的私人生活。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 最后一个无所不知的人</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> Thomas Young contributed 63 articles to <em>Encyclopaedia Britannica</em>, including 46 <span class="hl-en">biographical</span> entries and substantial essays on 'Bridge', 'Egypt', 'Languages' and 'Tides'.</div>
+    <div class="bilingual-cn">托马斯·杨为大英百科全书撰写了63篇文章，包括46篇<span class="hl-cn">传记</span>条目和关于"桥"、"埃及"、"语言"和"潮汐"的重要论文。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Was someone who could write authoritatively about so many subjects a genius, or a <span class="hl-en">dilettante</span>? Andrew Robinson argues that Young is a good <span class="hl-en">contender</span> to be described as "the last man who knew everything".</div>
+    <div class="bilingual-cn">一个能在这么多领域权威写作的人，是天才还是<span class="hl-cn">浅尝辄止者</span>？罗宾逊认为杨是"最后一个无所不知的人"的有力<span class="hl-cn">竞争者</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Young has competition: the phrase also serves as the <span class="hl-en">subtitle</span> of two other recent biographies.</div>
+    <div class="bilingual-cn">杨也有竞争者：这个短语也是另外两部近期传记的<span class="hl-cn">副标题</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 早期科学成就</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> He presented his first paper, on the human eye, to the <span class="hl-en">prestigious</span> Royal Society at the age of 20. He <span class="hl-en">hypothesised</span> that the eye focuses by changes in the shape of the <span class="hl-en">lens</span>.</div>
+    <div class="bilingual-cn">他20岁时向<span class="hl-cn">有声望的</span>皇家学会提交了关于人眼的第一篇论文。他<span class="hl-cn">假设</span>眼睛通过对<span class="hl-cn">晶状体</span>形状的改变来对焦。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">He also <span class="hl-en">theorised</span> that light travels in waves and believed there must be three <span class="hl-en">receptors</span> in the eye corresponding to the three principal colours, to which the <span class="hl-en">retina</span> could respond.</div>
+    <div class="bilingual-cn">他还<span class="hl-cn">从理论上提出</span>光以波的形式传播，认为眼中必须有三种<span class="hl-cn">受体</span>对应三原色，<span class="hl-cn">视网膜</span>才能做出反应。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">All these hypotheses were <span class="hl-en">subsequently</span> proved correct.</div>
+    <div class="bilingual-cn">所有这些假说<span class="hl-cn">后来</span>都被证明是正确的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 罗塞塔石碑与语言</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Later in his forties, Young was <span class="hl-en">instrumental</span> in <span class="hl-en">cracking</span> the code that unlocked the unknown script on the Rosetta Stone.</div>
+    <div class="bilingual-cn">四十多岁时，杨在<span class="hl-cn">破解</span>罗塞塔石碑上未知文字方面起了关键<span class="hl-cn">作用</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">He <span class="hl-en">deduced</span> that the unrecognisable script, now known as demotic, is directly related to Egyptian hieroglyphs.</div>
+    <div class="bilingual-cn">他<span class="hl-cn">推断</span>那种无法识别的文字（现称为世俗体）与埃及象形文字直接相关。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Young <span class="hl-en">coined</span> the term 'Indo-European' to describe the family of languages spoken throughout most of Europe and northern India.</div>
+    <div class="bilingual-cn">杨<span class="hl-cn">创造了</span>"印欧语系"一词，用于描述遍布欧洲大部分地区和印度北部的语系。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">These are landmark achievements for a man who was a child <span class="hl-en">prodigy</span> but who, unlike many remarkable children, did not fade into <span class="hl-en">obscurity</span> as an adult.</div>
+    <div class="bilingual-cn">对于一个曾是<span class="hl-cn">神童</span>但不像许多非凡儿童那样在成年后<span class="hl-cn">籍籍无名</span>的人来说，这些都是里程碑式的成就。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 早年与医学教育</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> Young <span class="hl-en">devoured</span> books from the age of two and <span class="hl-en">excelled</span> at Latin, Greek, mathematics and natural philosophy.</div>
+    <div class="bilingual-cn">杨从两岁起就<span class="hl-cn">如饥似渴地</span>读书，在拉丁语、希腊语、数学和自然哲学方面<span class="hl-cn">出类拔萃</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">He was greatly encouraged by Richard Brocklesby, a <span class="hl-en">physician</span> and Fellow of the Royal Society. Following Brocklesby's lead, Young decided to pursue a career in medicine.</div>
+    <div class="bilingual-cn">他得到了皇家学会会员、<span class="hl-cn">医生</span>布罗克尔斯比的大力鼓励。在布洛克尔斯比的引导下，杨决定从事医学事业。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 广泛的贡献</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> Young's skill as a physician did not equal his talent as a scholar of natural philosophy or <span class="hl-en">linguistics</span>.</div>
+    <div class="bilingual-cn">杨作为医生的技能不及他在自然哲学或<span class="hl-cn">语言学</span>上的天赋。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In 1801, he was appointed to a professorship of natural philosophy at the Royal Institution, where he delivered as many as 60 lectures a year.</div>
+    <div class="bilingual-cn">1801年，他被任命为皇家学院的 natural philosophy 教授，每年授课多达60次。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">His opinions were sought by <span class="hl-en">civic</span> and national authorities on matters such as the introduction of gas lighting to London streets and methods of <span class="hl-en">ship construction</span>.</div>
+    <div class="bilingual-cn"><span class="hl-cn">市政</span>和国家机构就伦敦街道煤气照明和船舶<span class="hl-cn">建造</span>方法等问题征求他的意见。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 传记与个性</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> Young is a perfect subject for a biography—perfect, but <span class="hl-en">daunting</span>. Robinson's aim is to introduce non-scientists to Young's work and life, providing clear <span class="hl-en">expositions</span> of the technical material.</div>
+    <div class="bilingual-cn">杨是传记的完美主题——完美，但令人<span class="hl-cn">生畏</span>。罗宾逊旨在向非科学家介绍杨的工作和生活，对专业材料提供了清晰的<span class="hl-cn">阐述</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">We catch <span class="hl-en">glimpses</span> of a playful Young, doodling Greek phrases in his notes and translating verses into Greek elegiacs. He attended the theatre, learned to dance and play the flute, and was an <span class="hl-en">accomplished</span> horseman.</div>
+    <div class="bilingual-cn">我们能捕捉到杨顽皮的一面——在笔记中涂写希腊短语，将诗句翻译成希腊挽歌。他去剧院，学习舞蹈和吹笛子，还是一位<span class="hl-cn">技艺高超</span>的骑手。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 婚姻与评价</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Young married Eliza Maxwell in 1804; she <span class="hl-en">sustained</span> him through some <span class="hl-en">acrimonious</span> <span class="hl-en">disputes</span> about optics and worried about money when his medical career was slow to take off.</div>
+    <div class="bilingual-cn">杨于1804年与麦克斯韦结婚；她在一些关于光学的<span class="hl-cn">激烈</span><span class="hl-cn">争论</span>中<span class="hl-cn">支持</span>他，并在他的医学生涯起步缓慢时担心经济状况。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Despite the lack of personal detail, anyone interested in what it means to be a genius should read this book.</div>
+    <div class="bilingual-cn">尽管缺乏个人细节，任何对"何为天才"感兴趣的人都应该读这本书。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">dilettante <span class="ipa">/ˌdɪləˈtænti/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 浅尝辄止者、半吊子</p>
+  <div class="word-use">
+    "Was someone who wrote about so many subjects a genius, or a <strong>dilettante</strong>?"<br>
+    <span class="cn">一个能在这么多领域写作的人，是天才还是浅尝辄止者？</span>
+  </div>
+  <p>dilettante 来自意大利语，原指"艺术爱好者"，后引申为"对很多事情有兴趣但都不精通的人"。文章一直在 genius 和 dilettante 之间摇摆——杨到底是天才还是什么都只懂一点？</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">someone who dabbles but is not an expert → "He's a dilettante who tries many hobbies but masters none."</p>
+  </div>
+  <div class="gen-quote">你觉得一个人应该是 specialist（专家）还是 generalist（通才）？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">hypothesise <span class="ipa">/haɪˈpɒθəsaɪz/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 假设、提出假说</p>
+  <div class="word-use">
+    "Young <strong>hypothesised</strong> that the eye focuses by changes in the shape of the lens."<br>
+    <span class="cn">杨假设眼睛通过晶状体形状的变化来对焦。</span>
+  </div>
+  <p>hypothesis（假说）+ ise（动词后缀）= 提出假说。名词 hypothesis，复数 hypotheses。文中杨提出了三个假说（眼睛对焦、光波、三原色受体），后来全部被证明正确——这在科学史上非常难得。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">make an educated guess → "Scientists hypothesised that the planet might have water."</p>
+  </div>
+  <div class="gen-quote">如果你要 hypothesise 一个问题，你会从什么开始？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">instrumental <span class="ipa">/ˌɪnstrəˈmentl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 起关键作用的</p>
+  <div class="word-use">
+    "Young was <strong>instrumental</strong> in cracking the code of the Rosetta Stone."<br>
+    <span class="cn">杨在破解罗塞塔石碑密码方面起了关键作用。</span>
+  </div>
+  <p>instrument（工具/乐器）+ al = 像工具一样有用的 = 起关键作用的。be instrumental in doing = 在做某事中起关键作用。杨虽然不是唯一破解者，但他的贡献是决定性的。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very important in making something happen → "She was instrumental in organising the event."</p>
+  </div>
+  <div class="gen-quote">你在团队项目中起过 instrumental 的作用吗？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">prodigy <span class="ipa">/ˈprɒdədʒi/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 神童、天才</p>
+  <div class="word-use">
+    "Young was a child <strong>prodigy</strong> who did not fade into obscurity as an adult."<br>
+    <span class="cn">杨是个神童，但没有像许多神童那样在成年后籍籍无名。</span>
+  </div>
+  <p>pro-（向前）+ digy（奇迹）= 小小年纪就创造了奇迹的人。许多神童长大后归于平凡，但杨没有——他在各个领域都做出了真正贡献。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a very talented young person → "Mozart was a child prodigy who composed music at age five."</p>
+  </div>
+  <div class="gen-quote">你知道哪些著名的 child prodigy？莫扎特？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">daunting <span class="ipa">/ˈdɔːntɪŋ/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 令人却步的、令人生畏的</p>
+  <div class="word-use">
+    "Young is a perfect subject for a biography—perfect, but <strong>daunting</strong>."<br>
+    <span class="cn">杨是传记的完美主题——完美，但令人却步。</span>
+  </div>
+  <p>因为他的知识范围太广了，任何传记作者都难以驾驭。daunting task = 艰巨的任务。比 difficult 更强烈——有"让人不敢开始"的意味。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">scary because it's so hard → "Learning 100 new words a day seemed like a daunting task."</p>
+  </div>
+  <div class="gen-quote">你做过什么 daunting 的事？比如第一次上台演讲？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">杨的三大贡献</div>
+
+  <p>文章着重描写了杨的三个主要成就：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">光学（②段）</strong> — hypothesised / theorised：眼睛对焦、光波、三色视觉</p>
+    <p><strong style="color:#5a7a4a;">文字破解（③段）</strong> — instrumental / cracking / deduced：罗塞塔石碑</p>
+    <p><strong style="color:#5a7a4a;">语言学（③段）</strong> — coined：创造"Indo-European"一词</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">how we see / ancient writing / language families</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">天才还是半吊子？</div>
+
+  <p>文章围绕 genius vs dilettante 的张力展开：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">prodigy</strong> — 神童：2岁读书，精通多门语言和数学</p>
+    <p><strong style="color:#5a7a4a;">dilettante</strong> — 浅尝辄止者：什么都懂但什么都不精</p>
+    <p><strong style="color:#5a7a4a;">contender</strong> — 竞争者：被认为是"最后一个无所不知的人"</p>
+    <p><strong style="color:#5a7a4a;">daunting</strong> — 令人生畏的：写他的传记太难了</p>
+  </div>
+
+  <p>作者罗宾逊给出的答案倾向于"天才"——杨的三大假说全部被证实，破解了古文字，开创了语言学新术语。这些是 "landmark achievements"。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">super smart kid / jack-of-all-trades / top candidate / very hard task</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · Was someone who could... a genius, or a dilettante?</h4>
+    <p><strong>原文：</strong>"Was someone who could write authoritatively about so many subjects a genius, or a dilettante?"</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Was + 某人 + who could + 多个领域 + A 还是 B？（两个极端选择）</p>
+    <p>这句话是整篇文章的核心问题——用问句引出 tension（张力）。genius（天才）和 dilettante（半吊子）是两个极端，中间没有中立地带。文章到结尾也没给出明确答案，让读者自己判断。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Was someone who could paint, compose music and write novels a true artist, or just a dabbler?"</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · who was a child prodigy but who, unlike many remarkable children, did not fade into obscurity</h4>
+    <p><strong>原文：</strong>"...a man who was a child prodigy but who, unlike many remarkable children, did not fade into obscurity as an adult."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A was + 早期辉煌 + but who + unlike + 同类 + did not + 常见负面结果</p>
+    <p>"fade into obscurity" 是一个固定搭配——"归于籍籍无名"。很多神童长大后沦为普通人，但杨没有。注意 "unlike many remarkable children" 插在中间，用来对比很简洁。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "He was a young athlete who, unlike many promising players, did not fade into obscurity after an early injury."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · Young's skill as... did not equal his talent as...</h4>
+    <p><strong>原文：</strong>"Young's skill as a physician, however, did not equal his talent as a scholar of natural philosophy or linguistics."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A's skill as + 角色1 + did not equal + B's talent as + 角色2</p>
+    <p>一个诚实的评价——杨当医生没那么出色。did not equal 比 "was worse than" 更委婉也更精准。文章在这种地方很平衡：既不过分吹捧也不贬低。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "His skill as a manager, however, did not equal his talent as a creative designer."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · His opinions were sought by... on matters such as... and...</h4>
+    <p><strong>原文：</strong>"His opinions were sought by civic and national authorities on matters such as the introduction of gas lighting to London streets and methods of ship construction."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A's opinions were sought by + 机构 + on matters such as + 例1 + and + 例2</p>
+    <p>"opinions were sought" 被动语态强调"别人主动来征求他的意见"，从侧面证明他的权威。两个例子（煤气照明和船舶建造）展示了杨的意见被征询的范围之广。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "His advice was sought by international organisations on matters such as climate change and sustainable development."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · Despite the lack of..., anyone interested in... should read this book</h4>
+    <p><strong>原文：</strong>"Despite the lack of personal detail, anyone interested in what it means to be a genius should read this book."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Despite + 不足 + anyone interested in + 主题 + should read + 书名</p>
+    <p>书评的结尾句式——先承认缺点（缺乏个人细节），再推荐它（"anyone interested in X should read this"）。"what it means to be a genius" 既总结了全书主题，也呼应了开头的 genius vs dilettante 之问。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Despite its length, anyone interested in the history of science should read this book."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–7 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Other people have been referred to as 'the last man who knew everything'.
+    <div class="trace"><strong>原文对应：</strong>①段："the phrase... also serves as the subtitle of two other recent biographies"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>other people = 约瑟夫·莱迪和阿塔纳修斯·基歇尔，两人的传记也用了这个短语作为副标题。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> The fact that Young's childhood brilliance continued into adulthood was normal.
+    <div class="trace"><strong>原文对应：</strong>③段："unlike many remarkable children, did not fade into obscurity"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>was normal × 。"unlike many" = 与许多不同——说明大多数神童成年后 fading into obscurity（归于平凡），所以杨的情况是"不寻常的"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Young's talents as a doctor are described as surpassing his other skills.
+    <div class="trace"><strong>原文对应：</strong>⑤段："Young's skill as a physician, however, did not equal his talent as a scholar"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>surpassing × 。他的医学技能不及他在自然科学和语言学上的天赋。did not equal = 不如/不及。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Young's advice was sought by several bodies responsible for local and national matters.
+    <div class="trace"><strong>原文对应：</strong>⑤段："opinions were sought by civic and national authorities"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>several bodies = civic and national authorities。responsible for local and national matters = 市政和国家机构就煤气照明和船舶建造等事务征求他的意见。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> All Young's written works were published in the Encyclopaedia Britannica.
+    <div class="trace"><strong>原文对应：</strong>⑤段："throughout his career he authored numerous other essays, papers and books"——还有 Britannica 之外的许多作品。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>All... were published in Britannica × 。他还在其他期刊和书籍上发表了许多作品。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Young was interested in a range of social pastimes.
+    <div class="trace"><strong>原文对应：</strong>⑥段："attended the theatre, learned to dance and play the flute... an accomplished horseman"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>social pastimes = 社交娱乐（剧院、舞蹈、笛子、骑马）。杨的兴趣爱好范围很广。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> Young suffered from poor health in his later years.
+    <div class="trace"><strong>原文对应：</strong>全文未提及杨晚年的健康状况。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章写了杨的工作、成就、兴趣、婚姻，但没有提他晚年的身体状况。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 8–13 · 简答题</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">NO MORE THAN THREE WORDS AND/OR A NUMBER.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> How many life stories did Thomas Young write for the Encyclopaedia Britannica?
+    <div class="trace"><strong>原文对应：</strong>①段："<strong>46</strong> biographical entries"<br>
+    <strong>答案：46</strong></div>
+    <div class="explain"><strong>讲解：</strong>life stories = biographical entries。他写了46篇传记条目（大多是科学家和古典学者）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> What was the subject of Thomas Young's first academic paper?
+    <div class="trace"><strong>原文对应：</strong>②段："his first paper, on <strong>the human eye</strong>"<br>
+    <strong>答案：the human eye</strong></div>
+    <div class="explain"><strong>讲解：</strong>他20岁时向皇家学会提交了第一篇论文，主题是人眼（如何对焦）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> What name did Young give to a group of languages?
+    <div class="trace"><strong>原文对应：</strong>③段："Young coined the term '<strong>Indo-European</strong>'"<br>
+    <strong>答案：Indo-European</strong></div>
+    <div class="explain"><strong>讲解：</strong>a group of languages = a family of languages。杨创造了"Indo-European"（印欧语系）这个术语。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Who inspired Young to enter the medical profession?
+    <div class="trace"><strong>原文对应：</strong>④段："encouraged by <strong>Richard Brocklesby</strong>"<br>
+    <strong>答案：Richard Brocklesby</strong></div>
+    <div class="explain"><strong>讲解：</strong>inspired = encouraged。布罗克尔斯比是医生兼皇家学会会员，引导杨走上了医学道路。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> At which place of higher learning did Young hold a teaching position?
+    <div class="trace"><strong>原文对应：</strong>⑤段："appointed to a professorship... at <strong>the Royal Institution</strong>"<br>
+    <strong>答案：the Royal Institution</strong></div>
+    <div class="explain"><strong>讲解：</strong>place of higher learning = 高等教育机构。杨被任命为皇家学院的自然哲学教授，每年授课多达60次。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> What was the improvement to London roads on which Young's ideas were sought?
+    <div class="trace"><strong>原文对应：</strong>⑤段："the introduction of <strong>gas lighting</strong> to London streets"<br>
+    <strong>答案：gas lighting</strong></div>
+    <div class="explain"><strong>讲解：</strong>improvement to London roads = 伦敦街道的改进。市政当局就引入煤气照明（gas lighting）征求杨的意见。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">天才 vs 半吊子</div>
+  <table class="vocab-table">
+    <tr><td class="en">biographical <span class="ipa">/ˌbaɪəˈɡræfɪkl/</span> <span class="pos">adj.</span></td><td class="cn">传记的</td></tr>
+    <tr><td class="en">dilettante <span class="ipa">/ˌdɪləˈtænti/</span> <span class="pos">n.</span></td><td class="cn">浅尝辄止者</td></tr>
+    <tr><td class="en">contender <span class="ipa">/kənˈtendə(r)/</span> <span class="pos">n.</span></td><td class="cn">竞争者</td></tr>
+    <tr><td class="en">subtitle <span class="ipa">/ˈsʌbtaɪtl/</span> <span class="pos">n.</span></td><td class="cn">副标题</span></td></tr>
+    <tr><td class="en">prodigy <span class="ipa">/ˈprɒdədʒi/</span> <span class="pos">n.</span></td><td class="cn">神童</td></tr>
+    <tr><td class="en">obscurity <span class="ipa">/əbˈskjʊərəti/</span> <span class="pos">n.</span></td><td class="cn">默默无闻</td></tr>
+  </table>
+
+  <div class="vocab-group">科学贡献</div>
+  <table class="vocab-table">
+    <tr><td class="en">prestigious <span class="ipa">/preˈstɪdʒəs/</span> <span class="pos">adj.</span></td><td class="cn">有声望的</td></tr>
+    <tr><td class="en">hypothesised <span class="ipa">/haɪˈpɒθəsaɪzd/</span> <span class="pos">v.</span></td><td class="cn">假设</td></tr>
+    <tr><td class="en">lens <span class="ipa">/lenz/</span> <span class="pos">n.</span></td><td class="cn">晶状体</td></tr>
+    <tr><td class="en">theorised <span class="ipa">/ˈθɪəraɪzd/</span> <span class="pos">v.</span></td><td class="cn">提出理论</td></tr>
+    <tr><td class="en">receptors <span class="ipa">/rɪˈseptəz/</span> <span class="pos">n.</span></td><td class="cn">受体</td></tr>
+    <tr><td class="en">retina <span class="ipa">/ˈretɪnə/</span> <span class="pos">n.</span></td><td class="cn">视网膜</td></tr>
+    <tr><td class="en">subsequently <span class="ipa">/ˈsʌbsɪkwəntli/</span> <span class="pos">adv.</span></td><td class="cn">随后</td></tr>
+  </table>
+
+  <div class="vocab-group">文字破解</div>
+  <table class="vocab-table">
+    <tr><td class="en">instrumental <span class="ipa">/ˌɪnstrəˈmentl/</span> <span class="pos">adj.</span></td><td class="cn">起关键作用的</td></tr>
+    <tr><td class="en">cracking <span class="ipa">/ˈkrækɪŋ/</span> <span class="pos">v.</span></td><td class="cn">破解</td></tr>
+    <tr><td class="en">deduced <span class="ipa">/dɪˈdjuːst/</span> <span class="pos">v.</span></td><td class="cn">推断</td></tr>
+    <tr><td class="en">coined <span class="ipa">/kɔɪnd/</span> <span class="pos">v.</span></td><td class="cn">创造（新词）</td></tr>
+  </table>
+
+  <div class="vocab-group">职业生涯</div>
+  <table class="vocab-table">
+    <tr><td class="en">devoured <span class="ipa">/dɪˈvaʊəd/</span> <span class="pos">v.</span></td><td class="cn">如饥似渴地读</td></tr>
+    <tr><td class="en">excelled <span class="ipa">/ɪkˈseld/</span> <span class="pos">v.</span></td><td class="cn">出类拔萃</td></tr>
+    <tr><td class="en">physician <span class="ipa">/fɪˈzɪʃn/</span> <span class="pos">n.</span></td><td class="cn">医生</td></tr>
+    <tr><td class="en">linguistics <span class="ipa">/lɪŋˈɡwɪstɪks/</span> <span class="pos">n.</span></td><td class="cn">语言学</td></tr>
+    <tr><td class="en">civic <span class="ipa">/ˈsɪvɪk/</span> <span class="pos">adj.</span></td><td class="cn">市政的</td></tr>
+    <tr><td class="en">ship construction <span class="pos">phr.</span></td><td class="cn">船舶建造</td></tr>
+  </table>
+
+  <div class="vocab-group">传记与个性</div>
+  <table class="vocab-table">
+    <tr><td class="en">daunting <span class="ipa">/ˈdɔːntɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">令人生畏的</td></tr>
+    <tr><td class="en">expositions <span class="ipa">/ˌekspəˈzɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">阐述</td></tr>
+    <tr><td class="en">glimpses <span class="ipa">/ɡlɪmpsɪz/</span> <span class="pos">n.</span></td><td class="cn">一瞥</td></tr>
+    <tr><td class="en">accomplished <span class="ipa">/əˈkʌmplɪʃt/</span> <span class="pos">adj.</span></td><td class="cn">技艺高超的</td></tr>
+    <tr><td class="en">sustained <span class="ipa">/səˈsteɪnd/</span> <span class="pos">v.</span></td><td class="cn">支持</td></tr>
+    <tr><td class="en">acrimonious <span class="ipa">/ˌækrɪˈməʊniəs/</span> <span class="pos">adj.</span></td><td class="cn">激烈的</td></tr>
+    <tr><td class="en">disputes <span class="ipa">/dɪˈspjuːts/</span> <span class="pos">n.</span></td><td class="cn">争论</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

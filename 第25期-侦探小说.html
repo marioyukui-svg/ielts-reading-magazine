@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective Stories · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 25 期</div>
+  <div class="main-title">Detective Stories</div>
+  <div class="main-sub">侦探小说的兴衰</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    爱伦·坡发明了侦探小说，柯南·道尔让它成了英国特产。<br>
+    福尔摩斯住在上流社会，真实罪犯却藏在伦敦的贫民窟。<br>
+    黄金时代过去后，人们不再相信邪恶一定会被惩罚。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 侦探小说的起源</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> The detective story is normally said to have begun in the <span class="hl-en">fertile</span> brain of the great American writer Edgar Allan Poe, especially in his stories featuring the detective C. Auguste Dupin.</div>
+    <div class="bilingual-cn">侦探小说通常被认为始于美国作家爱伦·坡<span class="hl-cn">丰富</span>的头脑，尤其是以侦探杜宾为主角的故事。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">From 1859, Dupin had a <span class="hl-en">counterpart</span> in Monsieur Lecoq, created by the French author Emile Gaboriau. Despite these American and French <span class="hl-en">origins</span>, it was to Britain that detective fiction <span class="hl-en">migrated</span>, where it took root and <span class="hl-en">flourished</span>, becoming a characteristically British <span class="hl-en">genre</span>.</div>
+    <div class="bilingual-cn">从1859年起，杜宾有了对应人物——法国作家加博里奥创造的勒科克先生。尽管起源于美国和法国，侦探小说却<span class="hl-cn">迁移</span>到了英国，扎根繁荣，成为一种典型英国<span class="hl-cn">类型</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 福尔摩斯</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> This <span class="hl-en">transition</span> occurred because of one author and his great detective. Sherlock Holmes was introduced by Sir Arthur Conan Doyle in 1887.</div>
+    <div class="bilingual-cn">这一<span class="hl-cn">转变</span>的发生归功于一位作家和他的伟大侦探。福尔摩斯由柯南·道尔爵士在1887年引入。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Nearly all of the Holmes stories are narrated by his friend Dr Watson, who is constantly <span class="hl-en">stupefied</span> by Holmes's genius, but never able to produce these insights himself.</div>
+    <div class="bilingual-cn">几乎所有福尔摩斯故事都由他的朋友华生讲述，华生不断被福尔摩斯的天才<span class="hl-cn">惊呆</span>，但自己却从未能产生这些洞察。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Holmes is memorably <span class="hl-en">eccentric</span>, with a range of endearing and less endearing habits. He is a <span class="hl-en">brilliant</span> private detective, categorically better than the <span class="hl-en">plodding</span> officials of Scotland Yard.</div>
+    <div class="bilingual-cn">福尔摩斯以<span class="hl-cn">古怪</span>著称，有一些可爱和不太可爱的习惯。他是一个出色的私家侦探，绝对比苏格兰场<span class="hl-cn">笨拙</span>的官员强得多。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This in itself is pure fiction: in real life there were never any brilliant private detectives to whom Scotland Yard turned when they failed. The Yard's CID had a remarkable clear-up rate and was highly <span class="hl-en">competent</span>.</div>
+    <div class="bilingual-cn">这本身就是纯粹虚构：在现实生活中，从没有过苏格兰场破不了案时去找的杰出私家侦探。苏格兰场的刑事调查局破案率很高，非常<span class="hl-cn">能干</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 不真实的犯罪描写</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Most of the Holmes stories are set among the higher levels of society—a world <span class="hl-en">inhabited</span> by professional men, retired army officers and country gentlemen. Few take place among the working classes, whereas in fact much crime was a product of the poverty and gangs in London's <span class="hl-en">underworld</span>.</div>
+    <div class="bilingual-cn">福尔摩斯故事大多设定在社会高层——一个<span class="hl-cn">住着</span>专业人士、退役军官和乡绅的世界。很少有发生在工人阶级中的故事，而事实上许多犯罪是伦敦<span class="hl-cn">黑社会</span>的贫困和帮派的产物。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 黄金时代</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> In the 20th century detective stories became increasingly popular. Reading these stories was one of the characteristic aspects of the British middle classes in the 'golden age'—the 1920s and 30s.</div>
+    <div class="bilingual-cn">20世纪侦探小说越来越流行。阅读这些故事是英国中产阶级在"黄金时代"（1920-30年代）的特征之一。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Their emphasis on <span class="hl-en">rationality</span>, the <span class="hl-en">inevitable</span> <span class="hl-en">triumph</span> of <span class="hl-en">justice</span>, and the existence of an unofficial super-detective tell us much about the society of the time.</div>
+    <div class="bilingual-cn">它们对理性的强调、正义的必然胜利以及非官方超级侦探的存在，告诉了我们很多关于那个社会的信息。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Women were often depicted in a <span class="hl-en">simplistic</span>, two-dimensional way, although a few female detective writers presented female characters in a more realistic manner.</div>
+    <div class="bilingual-cn">女性常常以<span class="hl-cn">简单化</span>、二维的方式呈现，尽管少数女性侦探作家以更现实的方式呈现女性角色。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 作者背景</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> Most of the well-known British authors were drawn from the middle classes. Conan Doyle was a doctor who turned to writing fiction while he awaited his patients.</div>
+    <div class="bilingual-cn">大多数知名英国作者来自中产阶级。柯南·道尔本来是医生，在等候病人时转向了写小说。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Apart from a few <span class="hl-en">superstars</span> such as Agatha Christie, financial <span class="hl-en">rewards</span> for these authors were rather <span class="hl-en">meagre</span>—a few hundred pounds per book, nothing princely.</div>
+    <div class="bilingual-cn">除了阿加莎·克里斯蒂等少数<span class="hl-cn">超级明星</span>外，这些作者的报酬相当<span class="hl-cn">微薄</span>——每本书几百英镑，并不丰厚。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 美国的发展</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> US writers attempted to recreate the British 'golden age' style, but their books were mere <span class="hl-en">imitations</span> of the British models, seldom wholly successful.</div>
+    <div class="bilingual-cn">美国作家试图复制英国的"黄金时代"风格，但他们的书只是英国模式的<span class="hl-cn">模仿</span>，很少完全成功。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In the 1920s and 1930s, America saw the rise of the 'hard-boiled' genre and its detective type: the tough private cop. Apart from the <span class="hl-en">violence</span>, these novels were often marked by a <span class="hl-en">political</span> agenda that sought to expose the <span class="hl-en">inequality</span> they saw at the heart of American life.</div>
+    <div class="bilingual-cn">1920-30年代，美国出现了"硬汉"流派及其侦探类型：强硬的私家警察。除了<span class="hl-cn">暴力</span>，这些小说通常带有<span class="hl-cn">政治</span>议程，旨在揭露美国生活核心的<span class="hl-cn">不平等</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 衰落</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> By around 1960, the classic British detective story was in serious <span class="hl-en">decline</span>. Writers had run out of ingenious plots. P. D. James eschewed private detectives for police inspectors, and straightforward puzzles for stories full of unexpected <span class="hl-en">twists</span>.</div>
+    <div class="bilingual-cn">到1960年左右，经典的英国侦探小说严重<span class="hl-cn">衰落</span>。作家们已经想不出精巧的情节了。詹姆斯抛弃了私家侦探，改写警探，放弃了直白的谜题，改写充满意外<span class="hl-cn">转折</span>的故事。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Today the detective story no longer exists in Britain, at least in its old form. The belief that scientific developments were invariably <span class="hl-en">beneficial</span> possibly reached its height during the period when the classic detective story flourished.</div>
+    <div class="bilingual-cn">如今侦探小说在英国已不复存在，至少不是旧形式了。认为科学发展总是<span class="hl-cn">有益的</span>信念在经典侦探小说繁荣时期可能达到了顶峰。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The central belief that evil-doers would inevitably get their just deserts through the <span class="hl-en">incorruptibility</span> of the judicial system was replaced by a questioning of that system.</div>
+    <div class="bilingual-cn">邪恶之人必将通过司法系统的<span class="hl-cn">廉洁</span>得到应有惩罚的核心信念，被对该系统的质疑所取代。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">genre <span class="ipa">/ˈʒɒnrə/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 类型、流派</p>
+  <div class="word-use">
+    "Detective fiction became a characteristically British <strong>genre</strong>."<br>
+    <span class="cn">侦探小说成了一种典型的英国类型。</span>
+  </div>
+  <p>genre 来自法语，指艺术作品的"类型/流派"。常见的有：detective genre（侦探类）、science fiction genre（科幻类）、horror genre（恐怖类）。注意发音 /ˈʒɒnrə/，g 不发音。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a type or style of book/movie → "What's your favourite genre of music?"</p>
+  </div>
+  <div class="gen-quote">你最喜欢的 genre 是什么？侦探？科幻？还是喜剧？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">eccentric <span class="ipa">/ɪkˈsentrɪk/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 古怪的</p>
+  <div class="word-use">
+    "Holmes is memorably <strong>eccentric</strong>, with a range of endearing and less endearing habits."<br>
+    <span class="cn">福尔摩斯以古怪著称，有一些可爱和不太可爱的习惯。</span>
+  </div>
+  <p>ec（向外）+ centric（中心）= 偏离中心/不正常。eccentric 常用于形容人行为古怪但通常无害甚至可爱——比如福尔摩斯拉小提琴、注射可卡因、在半夜弹琴。名词 eccentricity（古怪）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">strange in an interesting way → "My eccentric uncle collects antique typewriters."</p>
+  </div>
+  <div class="gen-quote">你认识什么 eccentric 的人？或者你自己有没有什么 eccentric 的习惯？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">rationality <span class="ipa">/ˌræʃəˈnæləti/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 理性</p>
+  <div class="word-use">
+    "The emphasis on <strong>rationality</strong>, the inevitable triumph of justice, tell us much about the society of the time."<br>
+    <span class="cn">对理性、正义必然胜利的强调，告诉了我们很多关于那个社会的信息。</span>
+  </div>
+  <p>rational（理性的）+ ity（名词后缀）。文章说侦探小说强调 rationality——犯罪一定有合理的解释，侦探一定能用逻辑破案。这种信念和当时英国教育体系推崇理性是相呼应的。形容词 rational，反义词 irrational。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">using logic and reason → "We need to approach this problem with rationality."</p>
+  </div>
+  <div class="gen-quote">你觉得福尔摩斯代表 rationality，那华生代表什么？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">imitations <span class="ipa">/ˌɪmɪˈteɪʃnz/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 模仿、仿制品</p>
+  <div class="word-use">
+    "US writers' books were mere <strong>imitations</strong> of the British models, seldom wholly successful."<br>
+    <span class="cn">美国作家的书只是英国模式的模仿，很少完全成功。</span>
+  </div>
+  <p>imitate（模仿）+ ion（名词）。美国作家试图复制英国黄金时代的侦探小说，但只是 imitations。真正创新的是 Hammett 和 Chandler 的"hard-boiled"（硬汉）类型——暴力+政治议程。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">copy → "The painting was a cheap imitation of the original."</p>
+  </div>
+  <div class="gen-quote">你有没有见过什么 imitation？比如仿冒的鞋包？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">decline <span class="ipa">/dɪˈklaɪn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词/动词 · 衰落、下降</p>
+  <div class="word-use">
+    "By around 1960, the classic British detective story was in serious <strong>decline</strong>."<br>
+    <span class="cn">到1960年左右，经典英国侦探小说严重衰落。</span>
+  </div>
+  <p>de（向下）+ cline（倾斜）= 向下倾斜。文中 decline 的原因：作家想不出新情节了（ran out of ingenious plots）、社会信念变了（不再相信理性一定胜出、正义一定得到伸张）。反义词 rise（兴起）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">fall or decrease → "There has been a decline in the number of students studying physics."</p>
+  </div>
+  <div class="gen-quote">你觉得纸质书是在 decline 还是 still popular？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">侦探小说的角色</div>
+
+  <p>文章比较了英美的侦探形象：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">Holmes</strong> — 英国：eccentric genius（古怪天才），中上层社会</p>
+    <p><strong style="color:#5a7a4a;">Scotland Yard</strong> — plodding, mediocre（笨拙平庸）</p>
+    <p><strong style="color:#5a7a4a;">Hard-boiled</strong> — 美国：tough private cop（强硬警官），充满 violence</p>
+    <p><strong style="color:#5a7a4a;">P. D. James</strong> — 后期：police inspectors（警探），取代了私家侦探</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">super smart / slow police / tough guy / regular police</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">兴衰的关键词</div>
+
+  <p>从兴起 to 衰落——文章的几个核心概念：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">fertile</strong> — 丰富的：爱伦·坡 fertile brain 创造了侦探小说</p>
+    <p><strong style="color:#5a7a4a;">migrated</strong> — 迁移：从美国法国→英国</p>
+    <p><strong style="color:#5a7a4a;">flourished</strong> — 繁荣：黄金时代 1920-30s</p>
+    <p><strong style="color:#5a7a4a;">imitations</strong> — 模仿：美国作家模仿英国</p>
+    <p><strong style="color:#5a7a4a;">decline</strong> — 衰落：1960年后</p>
+    <p><strong style="color:#5a7a4a;">questioning</strong> — 质疑：社会信念的改变</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">creative start / moved to / best time / copies / going down / doubting</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · is normally said to have begun in the fertile brain of...</h4>
+    <p><strong>原文：</strong>"The detective story is normally said to have begun in the fertile brain of the great American writer Edgar Allan Poe."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A is normally said to have + 过去分词 + in + 起源</p>
+    <p>"is normally said to have begun" = 通常被认为开始于。用被动语态表示这是一个公认的说法。"fertile brain" = 丰富的头脑/富有创造力的头脑——fertile 原意是"肥沃的"，比喻创意源源不断。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The computer is normally said to have been invented by Charles Babbage, though his machine was never fully built."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · Despite... it was to B that... migrated, where it took root and flourished</h4>
+    <p><strong>原文：</strong>"Despite these American and French origins, it was to Britain that detective fiction migrated, where it took root and flourished, becoming a characteristically British genre."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Despite + 起点 + it was to + 目的地 + that + 主语 + migrated + where + 结果</p>
+    <p>"Despite... it was to..." 强调对比：不是原地发展，而是迁移到了别处。"took root and flourished" = 扎根并繁荣——用植物生长的比喻。"becoming..." 分词短语补充结果。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Despite its Italian origins, it was to France that the Renaissance style of painting migrated, where it took root and flourished."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · This in itself is pure fiction: in real life there were never...</h4>
+    <p><strong>原文：</strong>"This in itself is pure fiction: in real life there were never any brilliant private detectives to whom Scotland Yard turned when they failed."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> This in itself is pure fiction + : + in real life + 相反事实</p>
+    <p>冒号前是总结（"这本身就是纯粹虚构"），冒号后是用事实反驳。"in real life there were never..." = 现实生活中从来没有过……。破除了读者可能有的误解——苏格兰场的警探其实很能干。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "This in itself is pure fantasy: in real life, hackers rarely work alone in dark basements."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · The belief that... was replaced by a questioning of...</h4>
+    <p><strong>原文：</strong>"The central belief that evil-doers would inevitably get their just deserts through the incorruptibility of the judicial system was replaced by a questioning of some of the procedures and decisions associated with that system."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The belief that + 旧信念 + was replaced by + 新态度</p>
+    <p>一个信念被另一种态度取代——这是社会价值观变化的标志。"just deserts"（应得的惩罚，注意 desert 不是"沙漠"而是"应得的东西"）。"incorruptibility" = 廉洁/不受腐蚀。过去人们相信司法系统绝对公正，现在开始质疑了。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The belief that technology would solve all our problems was replaced by a more cautious attitude towards its side effects."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · Apart from... financial rewards were rather meagre</h4>
+    <p><strong>原文：</strong>"Apart from a few superstars such as Agatha Christie, financial rewards for these interwar authors were rather meagre—a few hundred pounds per book—nothing princely."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Apart from + 例外 + 主语 + were rather + 形容词 + —具体数字— —结论</p>
+    <p>"Apart from" = 除了……之外（排除例外）。克里斯蒂是超级明星，但其他大多数作者的稿费 only a few hundred pounds——"nothing princely"（一点也不丰厚）。princely 原意"王侯般的"，这里用反讽：稿费少得和王子不沾边。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Apart from a few top athletes, the financial rewards for most professional runners are rather meagre."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–8 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> C. Auguste Dupin and Émile Gaboriau were both writers of detective stories.
+    <div class="trace"><strong>原文对应：</strong>①段：Dupin 是 Poe 笔下的侦探角色；Gaboriau 是作家（创作了 Lecoq）。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>both writers × 。Dupin 是小说人物（detective），不是作家。Gaboriau 才是作家。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> It was Conan Doyle's creation of Sherlock Holmes that made the detective story a typically British genre.
+    <div class="trace"><strong>原文对应：</strong>①段："it was to Britain that detective fiction migrated... becoming a characteristically British genre. This transition occurred because of one author and his great detective"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章明确说侦探小说迁移到英国后变成典型英国类型，而这一转变（this transition）归功于柯南·道尔和福尔摩斯。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> The positive qualities of the character of Sherlock Holmes outweigh the negative qualities.
+    <div class="trace"><strong>原文对应：</strong>②段提到"endearing and less endearing habits"——两者都提到了，但没比较哪个更多。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>outweigh（超过/比……多）。文章说福尔摩斯有可爱和不可爱的习惯，但没有称重——没说可爱的比不可爱的多（或相反）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Officials at Scotland Yard were unhappy at the way they were portrayed in the Sherlock Holmes stories.
+    <div class="trace"><strong>原文对应：</strong>②段只说苏格兰场官员被描绘为 plodding（笨拙的），但没说他们对此是否 unhappy。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章描写了苏格兰场在故事中的形象（平庸），但没提现实中他们对此的态度。unhappy 这个信息原文没有。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Sherlock Holmes is based on a real private detective who was consulted by Scotland Yard.
+    <div class="trace"><strong>原文对应：</strong>②段："This in itself is pure fiction: in real life there were never any brilliant private detectives to whom Scotland Yard turned"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>based on a real private detective × 。文章说这是"pure fiction"（纯粹虚构），现实中根本没有这种让苏格兰场求助的私家侦探。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Conan Doyle's work fails to reflect the reality of crime in 19th-century Britain.
+    <div class="trace"><strong>原文对应：</strong>③段：故事设定在上流社会，"whereas in fact much crime was a product of the poverty and gangs"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>fails to reflect = 没有反映。福尔摩斯的故事写的是上流社会，而真实的犯罪来自贫民窟和帮派——确实没有反映现实。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> In the 1920s and 1930s, most writers of detective stories started to include interesting female characters in their work.
+    <div class="trace"><strong>原文对应：</strong>④段："women were often depicted in a simplistic, two-dimensional way, although a few female detective writers would present female characters in a more realistic manner"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>most writers included interesting female characters × 。事实相反：女性常被 simplistic（简单化）描绘，只有"a few"（少数）女性作家不同。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Agatha Christie only earned a few hundred pounds for her books.
+    <div class="trace"><strong>原文对应：</strong>⑤段："Apart from a few superstars such as Agatha Christie, financial rewards... were rather meagre—a few hundred pounds per book"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>"only earned a few hundred pounds"是普通作者的待遇。克里斯蒂是"apart from"（除……之外）的例外——她是超级明星，收入远高于此。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 9–13 · 表格填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> US writers' works were mainly unsuccessful ______ of British detective fiction.
+    <div class="trace"><strong>原文对应：</strong>⑥段："their books were mere <strong>imitations</strong> of the British models, seldom wholly successful"<br>
+    <strong>答案：imitations</strong></div>
+    <div class="explain"><strong>讲解：</strong>unsuccessful imitations = were mere imitations, seldom wholly successful。美国作家的作品只是英国模式的模仿。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Hammett and Chandler's works were full of ______
+    <div class="trace"><strong>原文对应：</strong>⑥段："Apart from the <strong>violence</strong> that appeared throughout their works"<br>
+    <strong>答案：violence</strong></div>
+    <div class="explain"><strong>讲解：</strong>full of = throughout their works。暴力（violence）贯穿 Hammett 和 Chandler 的作品——这是硬汉派和英国侦探小说的重要区别。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> had a ______ message about the unfairness of society
+    <div class="trace"><strong>原文对应：</strong>⑥段："a <strong>political</strong> agenda that sought to expose the inequality"<br>
+    <strong>答案：political</strong></div>
+    <div class="explain"><strong>讲解：</strong>political message = political agenda。这些小说带有政治议程，揭露美国社会的不平等。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> P. D. James created stories with many ______
+    <div class="trace"><strong>原文对应：</strong>⑦段："stories that were full of unexpected <strong>twists</strong>"<br>
+    <strong>答案：twists</strong></div>
+    <div class="explain"><strong>讲解：</strong>many twists = full of unexpected twists。詹姆斯的故事充满了出人意料的转折。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> scientific progress is not always seen as ______
+    <div class="trace"><strong>原文对应：</strong>⑦段："scientific developments were invariably <strong>beneficial</strong>"——过去认为总是有益的，现在不这么认为了。<br>
+    <strong>答案：beneficial</strong></div>
+    <div class="explain"><strong>讲解：</strong>not always seen as beneficial = 不再认为科学进步总是有益的。文章说过去人们相信科学 invariably beneficial（总是有益的），现在这种信念被质疑了。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">起源与迁移</div>
+  <table class="vocab-table">
+    <tr><td class="en">fertile <span class="ipa">/ˈfɜːtaɪl/</span> <span class="pos">adj.</span></td><td class="cn">丰富的、肥沃的</td></tr>
+    <tr><td class="en">migrated <span class="ipa">/maɪˈɡreɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">迁移</td></tr>
+    <tr><td class="en">genre <span class="ipa">/ˈʒɒnrə/</span> <span class="pos">n.</span></td><td class="cn">类型、流派</td></tr>
+    <tr><td class="en">transition <span class="ipa">/trænˈzɪʃn/</span> <span class="pos">n.</span></td><td class="cn">转变</td></tr>
+    <tr><td class="en">counterpart <span class="ipa">/ˈkaʊntəpɑːt/</span> <span class="pos">n.</span></td><td class="cn">对应人物</td></tr>
+    <tr><td class="en">origins <span class="ipa">/ˈɒrɪdʒɪnz/</span> <span class="pos">n.</span></td><td class="cn">起源</td></tr>
+    <tr><td class="en">flourished <span class="ipa">/ˈflʌrɪʃt/</span> <span class="pos">v.</span></td><td class="cn">繁荣</td></tr>
+    <tr><td class="en">brilliant <span class="ipa">/ˈbrɪliənt/</span> <span class="pos">adj.</span></td><td class="cn">杰出的</td></tr>
+  </table>
+
+  <div class="vocab-group">人物与角色</div>
+  <table class="vocab-table">
+    <tr><td class="en">stupefied <span class="ipa">/ˈstjuːpɪfaɪd/</span> <span class="pos">adj.</span></td><td class="cn">惊呆的</td></tr>
+    <tr><td class="en">eccentric <span class="ipa">/ɪkˈsentrɪk/</span> <span class="pos">adj.</span></td><td class="cn">古怪的</td></tr>
+    <tr><td class="en">plodding <span class="ipa">/ˈplɒdɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">笨拙的</td></tr>
+    <tr><td class="en">competent <span class="ipa">/ˈkɒmpɪtənt/</span> <span class="pos">adj.</span></td><td class="cn">能干的</td></tr>
+    <tr><td class="en">inhabited <span class="ipa">/ɪnˈhæbɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">居住</td></tr>
+    <tr><td class="en">underworld <span class="ipa">/ˈʌndəwɜːld/</span> <span class="pos">n.</span></td><td class="cn">黑社会、犯罪世界</td></tr>
+  </table>
+
+  <div class="vocab-group">社会信念</div>
+  <table class="vocab-table">
+    <tr><td class="en">rationality <span class="ipa">/ˌræʃəˈnæləti/</span> <span class="pos">n.</span></td><td class="cn">理性</td></tr>
+    <tr><td class="en">simplistic <span class="ipa">/sɪmˈplɪstɪk/</span> <span class="pos">adj.</span></td><td class="cn">简单化的</td></tr>
+    <tr><td class="en">inevitable <span class="ipa">/ɪnˈevɪtəbl/</span> <span class="pos">adj.</span></td><td class="cn">不可避免的</td></tr>
+    <tr><td class="en">triumph <span class="ipa">/ˈtraɪʌmf/</span> <span class="pos">n.</span></td><td class="cn">胜利</td></tr>
+    <tr><td class="en">justice <span class="ipa">/ˈdʒʌstɪs/</span> <span class="pos">n.</span></td><td class="cn">正义</td></tr>
+    <tr><td class="en">superstars <span class="ipa">/ˈsuːpəstɑːz/</span> <span class="pos">n.</span></td><td class="cn">超级明星</td></tr>
+    <tr><td class="en">meagre <span class="ipa">/ˈmiːɡə(r)/</span> <span class="pos">adj.</span></td><td class="cn">微薄的</td></tr>
+    <tr><td class="en">rewards <span class="ipa">/rɪˈwɔːdz/</span> <span class="pos">n.</span></td><td class="cn">报酬</td></tr>
+    <tr><td class="en">imitations <span class="ipa">/ˌɪmɪˈteɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">模仿</td></tr>
+    <tr><td class="en">violence <span class="ipa">/ˈvaɪələns/</span> <span class="pos">n.</span></td><td class="cn">暴力</td></tr>
+    <tr><td class="en">political <span class="ipa">/pəˈlɪtɪkl/</span> <span class="pos">adj.</span></td><td class="cn">政治的</td></tr>
+    <tr><td class="en">inequality <span class="ipa">/ˌɪnɪˈkwɒləti/</span> <span class="pos">n.</span></td><td class="cn">不平等</td></tr>
+  </table>
+
+  <div class="vocab-group">衰落</div>
+  <table class="vocab-table">
+    <tr><td class="en">decline <span class="ipa">/dɪˈklaɪn/</span> <span class="pos">n.</span></td><td class="cn">衰落</td></tr>
+    <tr><td class="en">twists <span class="ipa">/twɪsts/</span> <span class="pos">n.</span></td><td class="cn">转折</td></tr>
+    <tr><td class="en">beneficial <span class="ipa">/ˌbenɪˈfɪʃl/</span> <span class="pos">adj.</span></td><td class="cn">有益的</td></tr>
+    <tr><td class="en">incorruptibility <span class="ipa">/ˌɪnkəˌrʌptəˈbɪləti/</span> <span class="pos">n.</span></td><td class="cn">廉洁</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

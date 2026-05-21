@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubber · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 12 期</div>
+  <div class="main-title">Rubber</div>
+  <div class="main-sub">橡胶</div>
+  <div class="badge">雅思阅读 · 难度 中低</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    阿兹特克人用它做球鞋和雨衣，欧洲人两百年后才正眼看它。<br>
+    加了硫磺一烤，从软塌塌变成万能材料。<br>
+    从此工厂、铁路、汽车，都离不开它。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 橡胶的早期历史</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> The plants that produce rubber are spread right across the globe, and grow in many different <span class="hl-en">habitats</span>.</div>
+    <div class="bilingual-cn">产生橡胶的植物遍布全球，生长在许多不同的<span class="hl-cn">栖息地</span>中。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">One might think it likely, therefore, that humankind has known about rubber for thousands of years.</div>
+    <div class="bilingual-cn">人们可能会认为，人类认识橡胶已有数千年之久。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Yet, unlike other crops of economic importance, rubber led a relatively <span class="hl-en">anonymous</span> life until the last 150 years or so.</div>
+    <div class="bilingual-cn">然而，与其他具有经济价值的作物不同，橡胶在最近约150年前一直过着相对<span class="hl-cn">默默无闻</span>的生活。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The Indians of South America appear to be the first people to have understood the <span class="hl-en">properties</span> of rubber, and the Aztecs were the first to be recorded using the substance; a wall painting dating back to the sixth century depicts a scene of a tribute offering of crude rubber.</div>
+    <div class="bilingual-cn">南美洲的印第安人似乎是第一个理解橡胶<span class="hl-cn">特性</span>的民族，阿兹特克人是第一个有记载使用橡胶的；一幅公元六世纪的壁画描绘了进贡生橡胶的场景。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Antonio de Herrera describes a ritual game played with a rubber ball at the court of the Aztec Emperor, and the Mayan and Toltec people are known to have taken part in similar activities.</div>
+    <div class="bilingual-cn">埃雷拉描述了阿兹特克皇帝宫廷中用橡胶球进行的仪式性球赛，玛雅人和托尔特克人也参与过类似活动。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Rubber was also used to make raincoats, shoes, jars, torches and musical instruments, all of which must have been made from the <span class="hl-en">indigenous</span> Castilla elastica, as the Para rubber plant now favoured for rubber cultivation does not grow in the Mexican region.</div>
+    <div class="bilingual-cn">橡胶还被用于制作雨衣、鞋、罐子、火把和乐器——所有这些都必定是用<span class="hl-cn">本土</span>的卡斯提拉橡胶树制成，因为现在受欢迎的帕拉橡胶树并不生长在墨西哥地区。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 欧洲人的发现</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> The first description of latex <span class="hl-en">extraction</span> was made by Juan de Torquemada, who noted that if a receptacle was not at hand the Native Americans would place the latex on their bodies to allow it to <span class="hl-en">solidify</span>.</div>
+    <div class="bilingual-cn">关于乳汁（液态橡胶）<span class="hl-cn">提取</span>的最早描述来自托尔克马达，他指出，如果没有容器，美洲原住民会把乳汁涂在身体上让它<span class="hl-cn">凝固</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">However, no real interest in rubber was shown by any European until Charles de la Condamine, a French mathematician, published an account of his journey to South America in 1735.</div>
+    <div class="bilingual-cn">然而，直到法国数学家孔达米纳在1735年出版了他的南美之行记述，欧洲人才真正对橡胶产生兴趣。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The journey was undertaken on behalf of the Paris Academy of Sciences to measure an arc of the meridian line on the equator, but the journey home was to turn out to be more significant than the true purpose of the trip.</div>
+    <div class="bilingual-cn">这次旅途是受巴黎科学院委托测量赤道上的子午线弧，但回程被证明比旅行的真正目的更为重要。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Condamine explored Brazil and Peru and discovered how the local people used one single piece of <span class="hl-en">coagulated</span> latex to make boots. The boots were <span class="hl-en">impervious</span> to water and, when smoked, looked like real leather.</div>
+    <div class="bilingual-cn">孔达米纳探索了巴西和秘鲁，发现当地人如何用一整块<span class="hl-cn">凝固</span>的乳汁制作靴子。靴子<span class="hl-cn">不透</span>水，烟熏后看起来像真皮。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In 1747 the first description of the rubber tree and latex tapping was made by a military engineer and <span class="hl-en">amateur</span> botanist, François Fresneau.</div>
+    <div class="bilingual-cn">1747年，军事工程师兼<span class="hl-cn">业余</span>植物学家弗雷斯诺首次描述了橡胶树和乳汁采集方法。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The publications of Condamine and Fresneau created considerable <span class="hl-en">excitement</span> among French scientists, and an attempt was made to discover a <span class="hl-en">solvent</span> that could turn the crude rubber into a substance for commercial <span class="hl-en">exploitation</span>.</div>
+    <div class="bilingual-cn">孔达米纳和弗雷斯诺的发表物在法国科学界引起了极大<span class="hl-cn">兴奋</span>，人们试图找到一种<span class="hl-cn">溶剂</span>，将生橡胶转化为可用于商业<span class="hl-cn">开发</span>的物质。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 早期工业尝试</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> In 1818 a British medical student named James Syme first used rubber to make <span class="hl-en">waterproof</span> cloth.</div>
+    <div class="bilingual-cn">1818年，英国医学生西姆首次用橡胶制作<span class="hl-cn">防水</span>布。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Another early use of the substance was as an eraser of pencil marks, hence the name 'rubber'.</div>
+    <div class="bilingual-cn">橡胶的另一个早期用途是擦除铅笔痕迹——"rubber"这个名称由此而来。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In 1820 Thomas Hancock invented a machine he called the 'masticator', which chewed up waste strips for re-use.</div>
+    <div class="bilingual-cn">1820年，汉考克发明了一台他称为"masticator"的机器，其将废料条嚼碎后重新利用。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It was discovered that the masticated rubber was more <span class="hl-en">malleable</span>, while maintaining much of its <span class="hl-en">elasticity</span>.</div>
+    <div class="bilingual-cn">人们发现，经此处理的橡胶更<span class="hl-cn">可塑</span>，同时保持了大部分<span class="hl-cn">弹性</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In Scotland, Charles Mackintosh had discovered a way of using rubber as waterproofing material, by a process he <span class="hl-en">patented</span> in 1823.</div>
+    <div class="bilingual-cn">在苏格兰，麦金托什发现了一种用橡胶做防水材料的方法，并于1823年获得<span class="hl-cn">专利</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Hancock and Mackintosh joined forces in 1834, and three years later Hancock invented a machine for spreading rubber onto material.</div>
+    <div class="bilingual-cn">汉考克和麦金托什于1834年联手，三年后汉考克发明了将橡胶涂布到布料上的机器。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 古德伊尔与硫化</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> Despite their beneficial qualities, rubber goods were still not particularly popular as they had some major <span class="hl-en">flaws</span>, including the fact that they dissolved <span class="hl-en">malodorously</span>.</div>
+    <div class="bilingual-cn">尽管有防水等优点，橡胶制品仍不算流行，因为存在一些重大<span class="hl-cn">缺陷</span>——包括溶解时会<span class="hl-cn">散发臭气</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">They also became pliant when warm and <span class="hl-en">rigid</span> when cold.</div>
+    <div class="bilingual-cn">它们还遇热变软、遇冷变<span class="hl-cn">硬</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Then in 1839 the American Charles Goodyear discovered that it was possible to <span class="hl-en">stabilise</span> rubber by mixing it with sulphur while exposing it to heat — a process he called <span class="hl-en">vulcanisation</span> — and the full <span class="hl-en">versatility</span> of this extraordinary substance became apparent.</div>
+    <div class="bilingual-cn">1839年，美国人古德伊尔发现可以通过将橡胶与硫磺混合并加热来<span class="hl-cn">稳定</span>橡胶——他称之为<span class="hl-cn">硫化</span>——这种非凡物质的全部<span class="hl-cn">多功能性</span>变得显而易见。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 工业革命与展示</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> Rubber goods could now be manufactured which had all the beneficial qualities, such as <span class="hl-en">durability</span>, elasticity and <span class="hl-en">variability</span>, but which were not sticky, soluble or governed by the <span class="hl-en">vagaries</span> of the weather.</div>
+    <div class="bilingual-cn">现在可以制造出具有所有优点的橡胶制品了——<span class="hl-cn">耐用</span>、弹性、<span class="hl-cn">可变</span>——且不粘、不溶、不受天气<span class="hl-cn">变幻</span>的影响。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The <span class="hl-en">economic potential</span> of rubber was now clearly evident.</div>
+    <div class="bilingual-cn">橡胶的<span class="hl-cn">经济潜力</span>现在已清晰可见。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It played an important role in the <span class="hl-en">Industrial Revolution</span>, being employed in the steam engines found in factories, mills, mines and railways.</div>
+    <div class="bilingual-cn">橡胶在<span class="hl-cn">工业革命</span>中发挥了重要作用，被用于工厂、磨坊、矿山和铁路中的蒸汽机。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It made a <span class="hl-en">triumphant</span> entrance as a new and innovative material at the Great Exhibition of 1851, where shoes, airbeds, furniture and clothing made out of newly improved rubber were proudly displayed.</div>
+    <div class="bilingual-cn">它在1851年的大博览会上以创新材料身份<span class="hl-cn">凯旋</span>登场，用改良后橡胶制成的鞋子、气床、家具和服装被自豪地展示。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 轮胎与汽车时代</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> One of the most important rubber inventions was made in 1888, when an Irishman called John Boyd Dunlop produced the first <span class="hl-en">pneumatic</span> tyre.</div>
+    <div class="bilingual-cn">最重要的橡胶发明之一出现在1888年，爱尔兰人邓洛普制造了第一个<span class="hl-cn">充气</span>轮胎。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Solid rubber tyres had been used for the previous 18 years, but Dunlop's new design, which he updated in 1890, immediately became popular.</div>
+    <div class="bilingual-cn">实心橡胶轮胎之前已用了18年，但邓洛普的新设计（1890年改进）立即流行起来。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In 1895 Dunlop's tyres were first used in motor cars, and with the <span class="hl-en">mass production</span> of cars just over the horizon the rubber industry had never looked healthier.</div>
+    <div class="bilingual-cn">1895年邓洛普轮胎首次用于汽车，随着汽车的<span class="hl-cn">大规模生产</span>就在眼前，橡胶行业从未如此健康。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The import levels of rubber over the nineteenth century bear witness to its <span class="hl-en">irrepressible</span> rise; from 211 kg in 1830 to 10,000 kg in 1857, and by 1874 levels were just under six times as much again.</div>
+    <div class="bilingual-cn">19世纪橡胶进口量见证了其<span class="hl-cn">不可抑制</span>的增长：从1830年的211公斤到1857年的10000公斤，到1874年又翻了近六倍。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">anonymous <span class="ipa">/əˈnɒnɪməs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 匿名的、默默无闻的</p>
+  <div class="word-use">
+    "Rubber led a relatively <strong>anonymous</strong> life until the last 150 years."<br>
+    <span class="cn">橡胶在最近约150年之前一直过着相对默默无闻的生活。</span>
+  </div>
+  <p>an（无）+ onym（名字）+ ous（形容词）= 没有名字的。文中用了 led a... life 这种拟人手法来说橡胶——就像一个人"过着默默无闻的生活"。反义词 famous / renowned。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">unknown / with no name → "The author of the diary chose to remain anonymous."</p>
+  </div>
+  <div class="gen-quote">你在网上发帖的时候，会用真名还是 anonymous？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">extraction <span class="ipa">/ɪkˈstrækʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 提取、抽取</p>
+  <div class="word-use">
+    "The first description of latex <strong>extraction</strong> was made by Juan de Torquemada."<br>
+    <span class="cn">关于乳汁提取的最早描述来自托尔克马达。</span>
+  </div>
+  <p>ex（向外）+ tract（拉/抽）= 拉出来。动词 extract。常用于描述从自然资源中提取有价值物质（石油提取、矿物提取、果汁提取等）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">taking out → "The extraction of juice from oranges is easy."</p>
+  </div>
+  <div class="gen-quote">你有没有 extract 过什么东西？比如从橙子里榨汁？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">stabilise <span class="ipa">/ˈsteɪbəlaɪz/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 稳定</p>
+  <div class="word-use">
+    "Goodyear discovered that it was possible to <strong>stabilise</strong> rubber by mixing it with sulphur while exposing it to heat."<br>
+    <span class="cn">古德伊尔发现可以通过将橡胶与硫磺混合加热来稳定橡胶。</span>
+  </div>
+  <p>stable（稳定的）+ ise（使成为）= 使稳定。未硫化的橡胶遇热变软、遇冷变硬——stabilise 就是要让它在各种温度下都保持稳定。名词 stabilisation（稳定化），形容词 stable（稳定的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">make steady → "The medicine helped stabilise his heartbeat."</p>
+  </div>
+  <div class="gen-quote">你觉得什么需要 stabilise？经济？关系？还是你房间的温度？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">vulcanisation <span class="ipa">/ˌvʌlkənaɪˈzeɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 硫化（橡胶工艺）</p>
+  <div class="word-use">
+    "He called the process <strong>vulcanisation</strong> — and the full versatility of this extraordinary substance became apparent."<br>
+    <span class="cn">他称这个过程为硫化——这种非凡物质的全部多功能性变得显而易见。</span>
+  </div>
+  <p>vulcan 来自罗马神话中的火神 Vulcan（伏尔甘），加 -isation（-ization）后缀。字面意思"用火神的方式处理"——因为需要加热。这个词是雅思阅读中典型的"专业术语给出定义后直接考"的词。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a way to make rubber stronger → "Vulcanisation made rubber useful for tyres."</p>
+  </div>
+  <div class="gen-quote">你知道还有哪些科学发现是以神话人物命名的？比如 volcano（火山）？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">versatility <span class="ipa">/ˌvɜːsəˈtɪləti/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 多功能性、多才多艺</p>
+  <div class="word-use">
+    "...the full <strong>versatility</strong> of this extraordinary substance became apparent."<br>
+    <span class="cn">这种非凡物质的全部多功能性变得显而易见。</span>
+  </div>
+  <p>versatile 来自 versus（转向），字面意思"可以转向多个方向的"——形容一个人多才多艺，或一个材料有多种用途。橡胶 after vulcanisation 就是一个典型例子：可以做鞋子、轮胎、垫圈、雨衣……什么都能做。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">can be used in many ways → "A smartphone is a versatile device."</p>
+  </div>
+  <div class="gen-quote">你觉得什么东西最有 versatility？纸？水？还是你自己的能力？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">橡胶的特性词汇</div>
+
+  <p>这篇文章的精髓在于：一种有缺点的天然材料，经过化学改造后变成了万能材料。理解这些特性词就能理解整条线索：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">elasticity</strong> — 弹性：橡胶的核心性质，能拉伸后恢复原状</p>
+    <p><strong style="color:#5a7a4a;">malleable</strong> — 可塑的：可以被塑造、改变形状</p>
+    <p><strong style="color:#5a7a4a;">durability</strong> — 耐用性：不易损坏</p>
+    <p><strong style="color:#5a7a4a;">waterproof</strong> — 防水的：不透水（橡胶最早的使用价值）</p>
+    <p><strong style="color:#5a7a4a;">impervious</strong> — 不透的：比 waterproof 更正式，"impervious to water"</p>
+  </div>
+
+  <p>硫化前：软硬随温度变化、溶解有臭味、粘手。硫化后：弹性+耐用+防水+不变形——versatility 就来了。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">stretchiness / shape-friendly / lasts long / keeps water out</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">发明与发现的时间线</div>
+
+  <p>这篇文章按时间顺序推进，记住这些发明者和时间就记住了内容：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">Condamine (1735)</strong> — 法国数学家，首次引发欧洲对橡胶的兴趣</p>
+    <p><strong style="color:#5a7a4a;">Syme (1818)</strong> — 防水布</p>
+    <p><strong style="color:#5a7a4a;">Hancock (1820)</strong> — masticator 碎胶机</p>
+    <p><strong style="color:#5a7a4a;">Mackintosh (1823)</strong> — 防水材料专利</p>
+    <p><strong style="color:#5a7a4a;">Goodyear (1839)</strong> — 硫化 vulcanisation</p>
+    <p><strong style="color:#5a7a4a;">Dunlop (1888)</strong> — 充气轮胎 pneumatic tyre</p>
+  </div>
+
+  <p>从 1735 年到 1888 年，一百五十年间橡胶从"默默无闻"变成了驱动工业革命的关键材料。这些名字和年份是雅思阅读时间线题和填空题的常见考点。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a scientist / a new way / a machine / a way to keep things dry / a way to make rubber strong / an air-filled wheel</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · One might think... Yet...</h4>
+    <p><strong>原文：</strong>"One might think it likely, therefore, that humankind has known about rubber for thousands of years. Yet, unlike other crops of economic importance, rubber led a relatively anonymous life until the last 150 years or so."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> One might think + 推测 + Yet + 相反事实</p>
+    <p>这是一个经典的"先设靶子再推翻"的开篇手法。先提出一个读者可能会有的合理推测（橡胶分布这么广，人类应该早知道了），然后用 Yet 转折给出意外的事实（实际上它一直默默无闻）。"led a... life"用拟人手法写橡胶，让它像一个有生命的人。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "One might think that studying abroad is the only way to learn a language. Yet, with the internet, it's possible to become fluent without ever leaving home."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · ...was to turn out to be more significant than...</h4>
+    <p><strong>原文：</strong>"The journey was undertaken on behalf of the Paris Academy of Sciences to measure an arc of the meridian line on the equator, but the journey home was to turn out to be more significant than the true purpose of the trip."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A was to turn out to be more + adj + than B</p>
+    <p>"turn out to be" = 结果证明是（一开始没想到的）。"true purpose" 暗示一个有趣的对比——官方的任务（测量子午线）反而不如顺带做的事（发现橡胶）重要。这种"意外收获比原计划更有价值"的叙述在科技史文章中非常常见。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "I took the class just to fill my schedule, but it turned out to be more valuable than any course I had planned to take."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · which + 特点 + 缺点 + but + 优点（对比结构）</h4>
+    <p><strong>原文：</strong>"Rubber goods could now be manufactured which had all the beneficial qualities, such as durability, elasticity and variability, but which were not sticky, soluble or governed by the vagaries of the weather."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> which had + 优点 + but which were not + 缺点</p>
+    <p>两个并列的 which 从句形成对比：之前做不到的（had 优点）vs 现在克服的（were not 缺点）。"governed by the vagaries of the weather" 意思是"被天气的任性所支配"——vagaries（反复无常）是个很生动的高级词。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The new app had all the features users wanted, but which were not complicated to use or slow to load."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · with... just over the horizon</h4>
+    <p><strong>原文：</strong>"...with the mass production of cars just over the horizon the rubber industry had never looked healthier."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> with + 事件 + just over the horizon + 结果</p>
+    <p>"just over the horizon" = 就在地平线不远处 = 即将到来。比 "coming soon" 更有画面感——让人想象汽车大规模生产像日出一样在地平线上浮现。"had never looked healthier" 是现在完成时的否定比较级，意思"从未如此健康/繁荣"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "With the summer vacation just over the horizon, the students had never been more excited."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · bear witness to = 见证了</h4>
+    <p><strong>原文：</strong>"The import levels of rubber over the nineteenth century bear witness to its irrepressible rise."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A bear witness to B = A 见证/证明了 B</p>
+    <p>"bear witness to" 原意是法庭上的"作证"，这里用拟人手法——进口数据像证人一样"作证"橡胶不可抑制的增长。后面用具体数字（211 kg → 10,000 kg → 六倍）来"证明"这个 irrepressible（不可抑制的）增长。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The growing number of electric cars on the roads bears witness to the shift away from fossil fuels."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–6 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Rubber plants grow only in certain regions of the world.
+    <div class="trace"><strong>原文对应：</strong>①段："The plants that produce rubber are spread right across the globe"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>only in certain regions × 。原文说 spread right across the globe（遍布全球），与题干"只生长在特定区域"完全相反。<br>
+    <strong>陷阱提示：</strong>"spread right across"是一种强调——right 在口语中加强语气，意为"遍及"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Rubber was extracted in Mexico as early as the sixth century.
+    <div class="trace"><strong>原文对应：</strong>①段：六世纪壁画 "depicts a scene of a tribute offering of crude rubber"——只说明橡胶作为贡品存在，未说明提取时间。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>六世纪壁画确实显示了橡胶作为贡品，但文章没有说橡胶是在六世纪（或更早）被提取的。知道橡胶存在 ≠ 知道它何时被提取。<br>
+    <strong>陷阱提示：</strong>"sixth century" 和 "rubber" 都在原文出现，但组合在一起的信息（extracted in Mexico as early as the 6th century）原文没给。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Rubber from the Castilla elastica plant is of poorer quality than that from the Para plant.
+    <div class="trace"><strong>原文对应：</strong>①段："must have been made from the indigenous Castilla elastica, as the Para rubber plant now favoured for rubber cultivation does not grow in the Mexican region"<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>"now favoured" 说明帕拉橡胶树现在更受青睐，但原文没有说它质量更好——可能只是因为产量更高、更易种植，不一定是因为质量。nor does it say Castilla is poorer quality.<br>
+    <strong>陷阱提示：</strong>"favoured" 不等于 "better quality"。雅思中常见这种"喜欢的/常用的≠质量更好的"的细微区别。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> A French mathematician inspired real interest in rubber amongst Europeans.
+    <div class="trace"><strong>原文对应：</strong>②段："no real interest in rubber was shown by any European until Charles de la Condamine, a French mathematician, published an account"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>inspired real interest = no real interest... until。孔达米纳（Condamine）的发表物引发了欧洲对橡胶的兴趣，后面还说"created considerable excitement among French scientists"。<br>
+    <strong>考试技巧：</strong>"not... until..." 结构 = "在……之前没有，之后才有"。孔达米纳就是那个"之后"的转折点。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> The process of vulcanisation was discovered by accident.
+    <div class="trace"><strong>原文对应：</strong>④段："Goodyear discovered that it was possible to stabilise rubber by mixing it with sulphur while exposing it to heat"——只描述方法，未说明是否偶然。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>原文只说古德伊尔"discovered"了硫化方法，但完全没有提这个发现是意外还是有意实验的结果。可能大家觉得科学史故事里很多发现是意外的，但文章没写就不能猜。<br>
+    <strong>陷阱提示：</strong>这是雅思TFNG的经典套路——常识推断可能认为"应该是偶然的"，但答案要看文章有没有说。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Imports of crude rubber into Britain fell during the nineteenth century.
+    <div class="trace"><strong>原文对应：</strong>⑥段：211 kg in 1830 → 10,000 kg in 1857 → 六倍于之前的量 in 1874<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>fell（下降）× 。数据明明显示快速增长：从211到10000再到约60000。题干说"fell"，完全与事实相反。<br>
+    <strong>考试技巧：</strong>数字题要在原文找到对应数字，对比趋势。涨就是涨（TRUE/上升），跌就是跌，不能凭印象。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–13 · 摘要填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Complete the summary. Choose NO MORE THAN THREE WORDS from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> In 1818, ______ was produced using rubber.
+    <div class="trace"><strong>原文对应：</strong>③段："first used rubber to make <strong>waterproof cloth</strong>"<br>
+    <strong>答案：waterproof cloth</strong></div>
+    <div class="explain"><strong>讲解：</strong>Syme 在 1818 年用橡胶制作防水布。was produced = was made。注意答案是两个词（NO MORE THAN THREE WORDS）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> in 1820 a machine was invented for recycling ______ of rubber.
+    <div class="trace"><strong>原文对应：</strong>③段："invented a machine... which chewed up <strong>waste strips</strong> for re-use"<br>
+    <strong>答案：waste strips</strong></div>
+    <div class="explain"><strong>讲解：</strong>recycling = chewed up for re-use。Hancock 的 masticator 机器就是用来回收 waste strips（废料条）的。"waste strips" 是两个词，完全符合要求。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> could turn either soft or ______ depending on the temperature.
+    <div class="trace"><strong>原文对应：</strong>④段："became pliant when warm and <strong>rigid</strong> when cold"<br>
+    <strong>答案：rigid</strong></div>
+    <div class="explain"><strong>讲解：</strong>soft or rigid = pliant or rigid。depending on temperature = when warm... when cold。注意题干中的 either... or... 结构，前面是 soft（对应 pliant），后面自然是 rigid。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> a new process to ______ the substance greatly increased its potential.
+    <div class="trace"><strong>原文对应：</strong>④段："discovered that it was possible to <strong>stabilise</strong> rubber"<br>
+    <strong>答案：stabilise</strong></div>
+    <div class="explain"><strong>讲解：</strong>new process = 硫化（vulcanisation）。to stabilise the substance = 使橡胶稳定。greatly increased its potential = the full versatility became apparent。注意 stabilise 可以写作 stabilize（美式拼写），拼写不算错。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> rubber was used in the creation of the ______ industry during the Industrial Revolution.
+    <div class="trace"><strong>原文对应：</strong>⑤段："being employed in the <strong>steam engines</strong> found in factories, mills, mines and railways"<br>
+    <strong>答案：steam engines</strong></div>
+    <div class="explain"><strong>讲解：</strong>橡胶被用于蒸汽机制造业（steam engine industry）。原文说橡胶在工业革命中发挥了重要作用，被用于工厂、矿山和铁路中的蒸汽机。the creation of the steam engine industry = 工业革命时期蒸汽机制造业的兴起，而橡胶在其中发挥了作用。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Then in 1888 the ______ was developed.
+    <div class="trace"><strong>原文对应：</strong>⑥段："Dunlop produced the first <strong>pneumatic tyre</strong>"<br>
+    <strong>答案：pneumatic tyre</strong></div>
+    <div class="explain"><strong>讲解：</strong>was developed = was produced。pneumatic tyre（充气轮胎）是 Dunlop 在1888年的发明。后面说"Solid rubber tyres had been used for the previous 18 years"——说明之前是实心胎，pneumatic tyre 是新产品。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> and a few years later the ______ of the motor car began.
+    <div class="trace"><strong>原文对应：</strong>⑥段："with the <strong>mass production</strong> of cars just over the horizon"<br>
+    <strong>答案：mass production</strong></div>
+    <div class="explain"><strong>讲解：</strong>a few years later = 1895年邓洛普轮胎首次用于汽车后。"mass production of the motor car began" = 汽车的大规模生产开始了。题干中 "the mass production of the motor car" 和原文 "the mass production of cars" 几乎一致。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">橡胶的特性</div>
+  <table class="vocab-table">
+    <tr><td class="en">properties <span class="ipa">/ˈprɒpətiz/</span> <span class="pos">n.</span></td><td class="cn">特性</td></tr>
+    <tr><td class="en">malleable <span class="ipa">/ˈmæliəbl/</span> <span class="pos">adj.</span></td><td class="cn">可塑的</td></tr>
+    <tr><td class="en">elasticity <span class="ipa">/ˌiːlæˈstɪsəti/</span> <span class="pos">n.</span></td><td class="cn">弹性</td></tr>
+    <tr><td class="en">durability <span class="ipa">/ˌdjʊərəˈbɪləti/</span> <span class="pos">n.</span></td><td class="cn">耐用性</td></tr>
+    <tr><td class="en">versatility <span class="ipa">/ˌvɜːsəˈtɪləti/</span> <span class="pos">n.</span></td><td class="cn">多功能性</td></tr>
+    <tr><td class="en">rigid <span class="ipa">/ˈrɪdʒɪd/</span> <span class="pos">adj.</span></td><td class="cn">僵硬的</td></tr>
+    <tr><td class="en">impervious <span class="ipa">/ɪmˈpɜːviəs/</span> <span class="pos">adj.</span></td><td class="cn">不透的</td></tr>
+  </table>
+
+  <div class="vocab-group">发现与发明</div>
+  <table class="vocab-table">
+    <tr><td class="en">anonymous <span class="ipa">/əˈnɒnɪməs/</span> <span class="pos">adj.</span></td><td class="cn">默默无闻的</td></tr>
+    <tr><td class="en">extraction <span class="ipa">/ɪkˈstrækʃn/</span> <span class="pos">n.</span></td><td class="cn">提取</td></tr>
+    <tr><td class="en">coagulated <span class="ipa">/kəʊˈæɡjuleɪtɪd/</span> <span class="pos">adj.</span></td><td class="cn">凝固的</td></tr>
+    <tr><td class="en">solvent <span class="ipa">/ˈsɒlvənt/</span> <span class="pos">n.</span></td><td class="cn">溶剂</td></tr>
+    <tr><td class="en">patented <span class="ipa">/ˈpætntɪd/</span> <span class="pos">v.</span></td><td class="cn">获得专利</td></tr>
+    <tr><td class="en">stabilise <span class="ipa">/ˈsteɪbəlaɪz/</span> <span class="pos">v.</span></td><td class="cn">稳定</td></tr>
+    <tr><td class="en">vulcanisation <span class="ipa">/ˌvʌlkənaɪˈzeɪʃn/</span> <span class="pos">n.</span></td><td class="cn">硫化</td></tr>
+    <tr><td class="en">solidify <span class="ipa">/səˈlɪdɪfaɪ/</span> <span class="pos">v.</span></td><td class="cn">凝固</td></tr>
+    <tr><td class="en">excitement <span class="ipa">/ɪkˈsaɪtmənt/</span> <span class="pos">n.</span></td><td class="cn">兴奋</td></tr>
+  </table>
+
+  <div class="vocab-group">背景与人物</div>
+  <table class="vocab-table">
+    <tr><td class="en">habitats <span class="ipa">/ˈhæbɪtæts/</span> <span class="pos">n.</span></td><td class="cn">栖息地</td></tr>
+    <tr><td class="en">indigenous <span class="ipa">/ɪnˈdɪdʒənəs/</span> <span class="pos">adj.</span></td><td class="cn">本土的</td></tr>
+    <tr><td class="en">amateur <span class="ipa">/ˈæmətə(r)/</span> <span class="pos">adj.</span></td><td class="cn">业余的</span></td></tr>
+    <tr><td class="en">exploitation <span class="ipa">/ˌeksplɔɪˈteɪʃn/</span> <span class="pos">n.</span></td><td class="cn">开发</td></tr>
+  </table>
+
+  <div class="vocab-group">工业与应用</div>
+  <table class="vocab-table">
+    <tr><td class="en">waterproof <span class="ipa">/ˈwɔːtəpruːf/</span> <span class="pos">adj.</span></td><td class="cn">防水的</td></tr>
+    <tr><td class="en">variability <span class="ipa">/ˌveəriəˈbɪləti/</span> <span class="pos">n.</span></td><td class="cn">可变性</td></tr>
+    <tr><td class="en">vagaries <span class="ipa">/ˈveɪɡəriz/</span> <span class="pos">n.</span></td><td class="cn">变幻莫测</td></tr>
+    <tr><td class="en">flaws <span class="ipa">/flɔːz/</span> <span class="pos">n.</span></td><td class="cn">缺陷</td></tr>
+    <tr><td class="en">triumphant <span class="ipa">/traɪˈʌmfnt/</span> <span class="pos">adj.</span></td><td class="cn">凯旋的</td></tr>
+    <tr><td class="en">Industrial Revolution <span class="pos">phr.</span></td><td class="cn">工业革命</td></tr>
+    <tr><td class="en">economic potential <span class="pos">phr.</span></td><td class="cn">经济潜力</td></tr>
+    <tr><td class="en">pneumatic <span class="ipa">/njuːˈmætɪk/</span> <span class="pos">adj.</span></td><td class="cn">充气的</td></tr>
+    <tr><td class="en">mass production <span class="pos">phr.</span></td><td class="cn">大规模生产</td></tr>
+    <tr><td class="en">irrepressible <span class="ipa">/ˌɪrɪˈpresəbl/</span> <span class="pos">adj.</span></td><td class="cn">不可抑制的</td></tr>
+    <tr><td class="en">malodorously <span class="ipa">/mælˈəʊdərəsli/</span> <span class="pos">adv.</span></td><td class="cn">散发臭气地</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

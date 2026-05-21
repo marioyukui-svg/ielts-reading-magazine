@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maori Fish Hooks · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 10 期</div>
+  <div class="main-title">Maori Fish Hooks</div>
+  <div class="main-sub">毛利鱼钩</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    欧洲水手笑它长得奇怪，说它根本钓不到鱼。<br>
+    两百年后，博物馆替它平了反。<br>
+    如今全球渔船在用同一个设计——一个圆转的鱼钩。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 毛利鱼钩的设计哲学</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">A</span> Maori fish hooks, made from wood, bone, stone and flax, are <span class="hl-en">intended</span> to have the best possible design and function.</div>
+    <div class="bilingual-cn">毛利鱼钩用木、骨、石和亚麻制成，<span class="hl-cn">旨在</span>达到最佳设计和功能。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The hooks are designed to <span class="hl-en">target</span> specific species with <span class="hl-en">precision</span>.</div>
+    <div class="bilingual-cn">这些鱼钩<span class="hl-cn">精确</span><span class="hl-cn">针对</span>特定鱼种。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In the industry of commercial long-line fishing, there are some Maori hook designs that are <span class="hl-en">making a splash</span>.</div>
+    <div class="bilingual-cn">在商业延绳钓鱼行业，一些毛利鱼钩设计正在<span class="hl-cn">引起轰动</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 没有金属，如何做鱼钩</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">B</span> When Polynesians first came to New Zealand, they didn't have the technology necessary to melt and <span class="hl-en">manipulate</span> metal from ore.</div>
+    <div class="bilingual-cn">当波利尼西亚人首次来到新西兰时，他们没有从矿石熔炼和<span class="hl-cn">加工</span>金属的技术。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Fish were the settlers' main food source, so fishermen made their hooks and fishing gear out of wood, bone, stone and shells.</div>
+    <div class="bilingual-cn">鱼是定居者的主要食物来源，所以渔民用水、骨、石和贝壳做鱼钩和渔具。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Other plants native to New Zealand, such as flax, cabbage tree, and astelia, provided the necessary fibrous material to make fishing-lines of greater or equal strength to the jute used by Europeans at the time.</div>
+    <div class="bilingual-cn">新西兰本土植物如亚麻、 cabbage tree、astelia 提供了纤维材料，制成的钓线强度不亚于当时欧洲人用的黄麻。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Metal is more <span class="hl-en">malleable</span> and can be shaped in various ways, whereas natural materials are limited in the forms they can take; the Maori fish hooks needed to be <span class="hl-en">innovative</span> in <span class="hl-en">overcoming</span> these limitations.</div>
+    <div class="bilingual-cn">金属更<span class="hl-cn">可塑</span>，能做成各种形状，而天然材料形态有限；毛利鱼钩需要<span class="hl-cn">创新</span>来<span class="hl-cn">克服</span>这些局限。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 欧洲人眼中的"奇怪"鱼钩</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">C</span> Early European explorers claimed that Maori hooks, known as <em>matau</em>, were "odd", "of doubtful <span class="hl-en">efficacy</span>", "very clumsy affairs", or "impossible looking".</div>
+    <div class="bilingual-cn">早期的欧洲探险家声称毛利鱼钩 <em>matau</em> "奇怪"、"<span class="hl-cn">效果</span>可疑"、"非常笨拙"、"看起来不可能"。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Archaeologists from recent times have also described the round hook as odd, with comments such as "shaped in a manner which makes it very difficult to imagine could ever be <span class="hl-en">effective</span> in catching a fish".</div>
+    <div class="bilingual-cn">近代考古学家也认为圆形鱼钩奇怪，评论说"形状让人很难想象它能<span class="hl-cn">有效</span>钓到鱼"。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">William Anderson, a ship's surgeon on Cook's third voyage, remarked that the Maori "live chiefly by fishing, making use ... of wooden fish hooks pointed with bone, but so oddly made that a stranger is at a loss to know how they can answer such a purpose."</div>
+    <div class="bilingual-cn">库克第三次航行中的随船医生安德森说毛利人"主要以捕鱼为生，用的却是骨头尖的木鱼钩——做得如此奇怪，外人完全想不通它们怎么能派上用场。"</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 两百三十年后真相大白</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">D</span> The Museum of New Zealand Te Papa Tongarewa conducted a study on Maori fish hooks 230 years later and <span class="hl-en">demonstrated</span> that the unique hook design was a matter of function.</div>
+    <div class="bilingual-cn">230年后，新西兰国家博物馆对毛利鱼钩进行了研究，<span class="hl-cn">证明</span>其独特设计完全出于功能需要。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The hook's design allowed it to catch fish by spinning away from the direction of the point and catching their jaws, instead of poking a hole through the fish or being used as a lever.</div>
+    <div class="bilingual-cn">鱼钩的设计原理是旋转避开钩尖方向、卡住鱼的嘴巴，而非刺穿鱼身或用作杠杆。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It appears that the design of the Maori fish hook is perhaps the world's most <span class="hl-en">efficiently</span> and masterfully designed, likely <span class="hl-en">superior</span> to any modern metal fish hook today.</div>
+    <div class="bilingual-cn">毛利鱼钩的设计或许是世界上最<span class="hl-cn">高效</span>、最精妙的，可能<span class="hl-cn">优于</span>任何现代金属鱼钩。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 大鱼钩的制作工艺</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">E</span> To make larger hooks, Maori used shanks made of strong wood, with <span class="hl-en">stout</span> points made of bone or shell.</div>
+    <div class="bilingual-cn">为了做大鱼钩，毛利人用坚固的木头做钩柄，<span class="hl-cn">粗壮</span>的钩尖用骨或贝壳。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">They tied tree branches and saplings together to grow them into ideal shapes for building, then harvested the plants when they reached the appropriate size.</div>
+    <div class="bilingual-cn">他们把树枝和树苗绑在一起生长成理想的形状，长到合适尺寸时再收割。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">They <span class="hl-en">hardened</span> wood by carefully drying it and burying it underground with fires lit above.</div>
+    <div class="bilingual-cn"><span class="hl-cn">硬化</span>木材的方法是把木头晾干后埋在地下，上面生火。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Human bone was often used for bone points, which were securely lashed to a groove at the end of the shank using pre-made flax materials ( <em>muka</em> ).</div>
+    <div class="bilingual-cn">人骨常被用来做骨钩尖，用预先准备好的亚麻材料（<em>muka</em>）牢固绑在钩柄末端的凹槽处。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">When they wanted to catch larger species like sharks, groper and ling, they used <span class="hl-en">composite</span> hooks.</div>
+    <div class="bilingual-cn">捕捞鲨鱼等大型鱼种时他们使用<span class="hl-cn">复合</span>鱼钩。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">However, on average, the traditional hook was usually no longer than a three-finger breadth (128 mm in length).</div>
+    <div class="bilingual-cn">但传统鱼钩平均不超过三指宽（128毫米）。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 捕海鸟的钩子</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">F</span> To <span class="hl-en">capture</span> seabirds for food and feathers, like albatross, the islanders used <span class="hl-en">slender</span> hooks that can be <span class="hl-en">differentiated</span> from other hooks intended for fish by their lighter build and lack of an in-turned point.</div>
+    <div class="bilingual-cn">为了<span class="hl-cn">捕捉</span>信天翁等海鸟获取食物和羽毛，岛民使用<span class="hl-cn">细长</span>的钩子。这些钩子与捕鱼钩的<span class="hl-cn">区别</span>在于结构更轻、没有内弯钩尖。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Many of these hooks were collected by early explorers, suggesting that seabird catching with hook and line was an important source of food and feathers for the Maori (105 mm in length).</div>
+    <div class="bilingual-cn">早期探险家收集了大量这种钩子，说明用钩线捕海鸟是毛利人食物和羽毛的重要来源（长105毫米）。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · 新材料的到来</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">G</span> The Maori quickly <span class="hl-en">adopted</span> new materials once they became available through European explorers, sealers and whalers who began arriving towards the end of the 1700s.</div>
+    <div class="bilingual-cn">一旦通过18世纪末到达的欧洲探险家、海豹捕猎者和捕鲸者获得新材料，毛利人很快<span class="hl-cn">采用</span>了它们。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">At this point, the Maori were still making their fish hooks but were now using metals and imported materials.</div>
+    <div class="bilingual-cn">此时毛利人仍在制作鱼钩，但开始使用金属和进口材料。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Wooden and flax components of old, abandoned fish hooks <span class="hl-en">decomposed</span> quickly as traditional hooks were discarded in favour of new ones.</div>
+    <div class="bilingual-cn">旧鱼钩的木和亚麻部分快速<span class="hl-cn">分解</span>，传统鱼钩被丢弃、让位给新式鱼钩。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tools made of <span class="hl-en">luxury</span> materials such as ivory or greenstone may have been kept as <span class="hl-en">decorative</span> items, with stylised Maori fish hooks today serving as a symbol of cultural <span class="hl-en">revitalisation</span>.</div>
+    <div class="bilingual-cn"><span class="hl-cn">奢侈</span>材料如象牙或绿玉制成的工具被保留为<span class="hl-cn">装饰</span>品，风格化的毛利鱼钩今天已成为文化<span class="hl-cn">复兴</span>的象征。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">H段 · 传统还是被取代了</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">H</span> The Maori continued to recreate traditional designs even as new materials became available, preferring hook shapes introduced by Pakeha in the 1800s.</div>
+    <div class="bilingual-cn">即使在获得新材料后，毛利人仍继续重现传统设计，偏好19世纪欧洲人引入的钩形。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">By <span class="hl-en">maintaining</span> the tradition of the rotating hook design, they remained connected to an essential part of their cultural <span class="hl-en">heritage</span>.</div>
+    <div class="bilingual-cn">通过<span class="hl-cn">保持</span>旋转钩设计的传统，他们与自身文化<span class="hl-cn">遗产</span>的核心部分保持连接。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In the end, however, mass-produced European metal hooks eventually <span class="hl-en">dominated</span>, making it difficult to continue crafting hooks from nails, horseshoes and other metal objects.</div>
+    <div class="bilingual-cn">但最终，大规模生产的欧洲金属钩<span class="hl-cn">占据了主导</span>，用钉子、马蹄铁等金属物件制作鱼钩变得难以为继。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Eventually, traditional designs fell out of favour.</div>
+    <div class="bilingual-cn">传统设计最终失宠了。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">I段 · 假鱼钩泛滥</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">I</span> By the late 19th and early 20th centuries, tourist and collector demand for Maori artefacts had grown, leading manufacturers to produce large quantities of <span class="hl-en">forged</span> hooks.</div>
+    <div class="bilingual-cn">到19世纪末20世纪初，游客和收藏家对毛利工艺品的需求增长，导致制造商大量生产<span class="hl-cn">伪造</span>鱼钩。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">These <span class="hl-en">replicas</span> were then traded with both Maori and Europeans as <span class="hl-en">forgeries</span> of the real thing, sometimes directly <span class="hl-en">commissioned</span> by artefact dealers.</div>
+    <div class="bilingual-cn">这些<span class="hl-cn">复制品</span>作为<span class="hl-cn">赝品</span>与毛利人和欧洲人交易，有时由文物商人直接<span class="hl-cn">委托</span>制造。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Fake hooks can be identified by their cheap construction, inconsistent materials, rudimentary lashings, odd or overly elaborate decorative carvings, and the absence of in-turned points or angled grooves used to attach the fishing-line properly.</div>
+    <div class="bilingual-cn">假鱼钩可通过廉价构造、不一致的材料、粗糙的绑扎、奇怪或过度繁复的装饰雕刻来识别——还缺少正确连接钓线的内弯钩尖或角度凹槽。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">J段 · 现代回归</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">J</span> The evolution of <em>matau</em> throughout history symbolises how the Maori have <span class="hl-en">adapted</span> to European tools, materials and technology over time.</div>
+    <div class="bilingual-cn"><em>Matau</em>的演变象征着毛利人如何随时间<span class="hl-cn">适应</span>了欧洲的工具、材料和技术。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It also reflects how European influence <span class="hl-en">contributed</span> to, rather than completely replaced, traditional Maori skills, as native materials were replaced or complemented by metals and, more recently, <span class="hl-en">artificial</span> materials.</div>
+    <div class="bilingual-cn">它也反映了欧洲影响如何<span class="hl-cn">促进</span>而非完全取代了传统毛利手艺——天然材料被金属和<span class="hl-cn">人造</span>材料替代或补充。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Today, commercial long-line fishermen around the world have begun using the circle-hook design—one that is nearly identical in appearance and function to the traditional <em>matau</em>.</div>
+    <div class="bilingual-cn">今天，全球商业延绳钓鱼的渔民开始使用圆形钩——外观和功能几乎与传统 <em>matau</em> 一致。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It appears that the advantages and improved catch-rates of this Maori technology have once again been <span class="hl-en">recognised</span>.</div>
+    <div class="bilingual-cn">这种毛利技术的优势和更高渔获量似乎再次得到了<span class="hl-cn">认可</span>。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">efficacy <span class="ipa">/ˈefɪkəsi/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 效力、功效</p>
+  <div class="word-use">
+    "Early European explorers claimed that Maori hooks were of doubtful <strong>efficacy</strong>."<br>
+    <span class="cn">早期欧洲探险家声称毛利鱼钩"效果可疑"。</span>
+  </div>
+  <p>efficacy 比 effectiveness 更正式、更学术。它强调某个东西在实际应用中的效果如何。文章里欧洲人完全没看懂毛利鱼钩的设计原理，就说它"功效可疑"——两百年后被狠狠打脸。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">how well something works → "I'm not sure about the efficacy of this method."</p>
+  </div>
+  <div class="gen-quote">你觉得什么东西的 efficacy 被很多人怀疑过？比如某种减肥方法？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">manipulate <span class="ipa">/məˈnɪpjuleɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 加工、操控</p>
+  <div class="word-use">
+    "When Polynesians first came to New Zealand, they didn't have the technology necessary to melt and <strong>manipulate</strong> metal from ore."<br>
+    <span class="cn">波利尼西亚人首次到新西兰时，没有从矿石熔炼和加工金属的技术。</span>
+  </div>
+  <p>manipulate 有两个常见意思：一是"操控"（贬义，比如 manipulate the data 操纵数据），二是"加工/操作"（中性，指娴熟地处理材料）。这里用的是中性义——没有能力"加工"金属。名词 manipulation。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">handle / control with skill → "He can manipulate clay into beautiful pots."</p>
+  </div>
+  <div class="gen-quote">你能 manipulate 什么东西？比如黏土、绳子、或者你爸妈的手机？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">superior <span class="ipa">/suːˈpɪəriə(r)/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 优于</p>
+  <div class="word-use">
+    "The design of the Maori fish hook is likely <strong>superior</strong> to any modern metal fish hook today."<br>
+    <span class="cn">毛利鱼钩的设计可能优于任何现代金属鱼钩。</span>
+  </div>
+  <p>superior to = 比……好。注意介词是 to，不是 than。文章用 superior 不是夸大——现代圆形钩（circle hook）的设计确实和毛利人的 matau 几乎一样。两百年后人类重新发明了同一个东西。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">better than → "Homemade cookies are superior to store-bought ones."</p>
+  </div>
+  <div class="gen-quote">什么东西是你觉得 superior 的？妈妈的饭 vs 外卖？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">composite <span class="ipa">/ˈkɒmpəzɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 复合的</p>
+  <div class="word-use">
+    "When they wanted to catch larger species like sharks, groper and ling, they used <strong>composite</strong> hooks."<br>
+    <span class="cn">捕捞鲨鱼等大型鱼种时，他们使用复合鱼钩。</span>
+  </div>
+  <p>composite = 由不同材料组合而成的。毛利人没有金属，所以用木钩柄 + 骨钩尖 + 亚麻绑扎做成 composite hook。今天飞机和网球拍用的 carbon composite（碳纤维复合材料）也是同一个道理。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">made of different parts → "A salad is a composite of vegetables."</p>
+  </div>
+  <div class="gen-quote">你家有什么东西是 composite 的？手机？三明治？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">heritage <span class="ipa">/ˈherɪtɪdʒ/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 遗产</p>
+  <div class="word-use">
+    "By maintaining the tradition of the rotating hook design, they remained connected to an essential part of their cultural <strong>heritage</strong>."<br>
+    <span class="cn">通过保持旋转钩设计的传统，他们与文化遗产的核心部分保持连接。</span>
+  </div>
+  <p>heritage 不是"遗产"（inheritance 才是钱和财产的继承）。cultural heritage = 文化遗产，包括传统、语言、工艺、信仰。对毛利人来说，做鱼钩不只是捕鱼工具，更是和祖先手艺的连接。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">things from the past that people keep → "Dragon boat racing is part of our cultural heritage."</p>
+  </div>
+  <div class="gen-quote">你的文化 heritage 里有什么？比如某种食物、节日、或者手艺？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">鱼钩类型</div>
+  <p>这篇文章讲了各种钩子，每种都有自己的名字和功能：</p>
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">matau</strong> — 毛利鱼钩。文章核心，传统毛利语称呼</p>
+    <p><strong style="color:#5a7a4a;">circle hook</strong> — 圆形钩。现代商业渔船的标配，形状和 matau 几乎一样</p>
+    <p><strong style="color:#5a7a4a;">composite hook</strong> — 复合钩。木柄+骨尖组合的钩子</p>
+    <p><strong style="color:#5a7a4a;">slender hook</strong> — 细长钩。专门用来捕海鸟，比鱼钩更轻、没有内弯钩尖</p>
+  </div>
+  <p>这些钩子的共同点：都利用了"旋转—卡住"的原理，而非传统的"刺穿"方式。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">hook types / fishing hook / bird hook</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">考古与鉴别</div>
+  <p>文章后半段讲到真假鱼钩的鉴别，这些词在考古和鉴定领域常一起出现：</p>
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#7a5a3a;">forged</strong> — 伪造的。forge 本意是"锻造"，但 forged 作形容词就是"假的"</p>
+    <p><strong style="color:#7a5a3a;">forgeries</strong> — 赝品（复数）。单数 forgery。比 fake 更正式，专指艺术/文物的假冒品</p>
+    <p><strong style="color:#7a5a3a;">replicas</strong> — 复制品。replica 不一定违法，可以只是"仿制"；forgery 一定是"冒充真品"</p>
+    <p><strong style="color:#7a5a3a;">archaeological evidence</strong> — 考古证据。文章里博物馆用考古研究证明了毛利鱼钩的设计原理</p>
+  </div>
+  <p>replica 和 forgery 的区别：你去博物馆买一个缩小版的 matau 当纪念品，那是 replica；有人把它当真品卖给收藏家，那就是 forgery。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">fake / copy / real vs. not real</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · so... that... 的总结性评论</h4>
+    <p><strong>原文：</strong>"...but so oddly made that a stranger is at a loss to know how they can answer such a purpose."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> so + adj/adv + that + 结果</p>
+    <p>这是 so...that... 结构的典型用法——"如此...以至于..."。注意 "at a loss" = 困惑、不知所措。"answer a purpose" = 达到目的、派上用场。整句话语气带着一种旁观者的困惑，很有历史现场感。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The instructions were so confusing that a first-time user was at a loss to know how to begin."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · rather than... 否定替代</h4>
+    <p><strong>原文：</strong>"...by spinning away from the direction of the point and catching their jaws, instead of poking a hole through the fish."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> by + A + instead of + B</p>
+    <p>instead of = 而不是 = rather than。这个结构常用于纠正一个常见的错误认知。先给出真相（spinning and catching），再否定旧的误解（poking a hole）。学术写作中这种"纠正误解"的写法很常见。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The new drug works by boosting the immune system, instead of attacking the virus directly."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · be differentiated from... by...</h4>
+    <p><strong>原文：</strong>"...slender hooks that can be differentiated from other hooks intended for fish by their lighter build and lack of an in-turned point."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A be differentiated from B by + 特征</p>
+    <p>differentiate A from B = 区分A和B。by后面说出区分的依据。这个结构在科学、分类学文章中经常出现。同义替换：distinguish A from B / tell A apart from B。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "This species can be differentiated from similar birds by its distinctive call and brighter plumage."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · it appears that... 谨慎的结论</h4>
+    <p><strong>原文：</strong>"It appears that the advantages of this Maori technology have once again been recognised."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It appears that + 结论</p>
+    <p>"It appears that..." = "似乎……"——比"X is..."更谨慎，不把话说死。这是学术英语中非常实用的表达：当你有一个合理的推断但不想绝对肯定时用它。文章结尾用这句话，留下一种"历史绕了一圈又回到原点"的余味。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It appears that the old methods were more effective than we originally thought."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–8 · 段落匹配</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Which paragraph contains the following information? Write the correct letter A–J.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Instruction on how to recognise authentic Maori hooks from counterfeit ones
+    <div class="trace"><strong>答案：I</strong> I段详细列出假冒鱼钩的特征：cheap construction, inconsistent materials, rudimentary lashings等。</div>
+    <div class="explain"><strong>讲解：</strong>recognise authentic hooks from counterfeit ones = 区分真伪鱼钩。I段最后一句用"Fake hooks can be identified by..."直接给出了鉴别方法。注意原文用了 "forged"、"forgeries" 表达"伪造"的概念。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> A description of a different type of hooks that are not used to catch fish
+    <div class="trace"><strong>答案：F</strong> F段描述用于捕捉海鸟的 slender hooks，区别在于 lighter build 和 lack of an in-turned point。</div>
+    <div class="explain"><strong>讲解：</strong>different type of hooks that are not used to catch fish = 不是用来捕鱼的另一种钩子。F段讲的是捕海鸟的钩子。"differentiated from other hooks intended for fish"直接对应。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> An acknowledgement that Maori design and craftsmanship are still relevant in the modern world
+    <div class="trace"><strong>答案：J</strong> J段：全球商业渔民开始使用 circle-hook design，与传统的 matau 几乎相同。</div>
+    <div class="explain"><strong>讲解：</strong>still relevant in the modern world = 在现代世界仍然相关。"commercial long-line fishermen around the world have begun using the circle-hook design"——一个古代设计被现代商业渔业采用，这就是"still relevant"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> An investigation into how the hooks functioned so effectively
+    <div class="trace"><strong>答案：D</strong> D段：博物馆研究证明鱼钩通过旋转卡住鱼嘴而非刺穿。</div>
+    <div class="explain"><strong>讲解：</strong>investigation into how the hooks functioned = 对鱼钩工作原理的调查。"The Museum conducted a study and demonstrated that the unique hook design..." 230年后的研究揭示了鱼钩的工作原理。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> A description of how modern technology began to dominate and eventually took over from traditional hook construction
+    <div class="trace"><strong>答案：H</strong> H段：mass-produced European metal hooks eventually dominated。</div>
+    <div class="explain"><strong>讲解：</strong>modern technology... took over from traditional = 现代技术取代传统。"mass-produced European metal hooks eventually dominated, making it difficult to continue crafting hooks... traditional designs fell out of favour."</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> A list of raw materials used to construct hooks
+    <div class="trace"><strong>答案：B</strong> B段：wood, bone, stone, shells, flax 等材料列表。</div>
+    <div class="explain"><strong>讲解：</strong>list of raw materials = 原材料列表。B段明确列出了："fish hooks... made out of wood, bone, stone and shells"以及制作钓线的植物纤维。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> An outline of how different styles of hooks and types of materials were employed to catch larger fish
+    <div class="trace"><strong>答案：E</strong> E段：larger hooks, stout points, composite hooks, human bone 等——专门针对 larger species。</div>
+    <div class="explain"><strong>讲解：</strong>different styles of hooks... employed to catch larger fish = 使用不同鱼钩捕大鱼。E段讲的是做大鱼钩的材料和工艺，明确提到"larger hooks"和"larger species like sharks"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> An account of how the Maori employed new technology and adapted it
+    <div class="trace"><strong>答案：G</strong> G段：Maori quickly adopted new materials (metals, imported materials) from European explorers。</div>
+    <div class="explain"><strong>讲解：</strong>employed new technology and adapted it = 采用并适应新技术。G段讲毛利人得到新材料后"quickly adopted"并融合到自己的制作中。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 9–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> The early European settlers quickly understood how the Maori fish hook worked.
+    <div class="trace"><strong>原文对应：</strong>C段：早期欧洲探险家称其为 "odd", "of doubtful efficacy", "very clumsy affairs", "impossible looking"。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>quickly understood × 。C段明确说欧洲人认为这些鱼钩"奇怪"、"效果可疑"、"看起来根本不可能"——显然没有 understand how it worked。注意题干与原文的矛盾：如果真理解了就不会说它 impossible looking。<br>
+    <strong>陷阱提示：</strong>题干里的 quickly 和 understood 都有反向证据。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> The hook works by making a hole and embedding itself in the mouth of the fish.
+    <div class="trace"><strong>原文对应：</strong>D段："instead of poking a hole through the fish"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>by making a hole × 。D段明确否定了这一说法：不是 poking a hole，而是 spinning away from the direction of the point and catching their jaws。题干恰恰说的是考古学家的误解。<br>
+    <strong>陷阱提示：</strong>这是考生自己的common sense推断（鱼钩应该刺穿鱼嘴），但文章明确否定了。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> The Maoris catch seabirds by their feet.
+    <div class="trace"><strong>原文对应：</strong>F段描述使用 slender hooks 捕捉 seabirds，但未提到捕鸟方式（用脚还是用嘴）。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章F段只说了用钩子捕捉海鸟获取食物和羽毛，但完全没提到"by their feet"这个细节。信息未给出，选 NOT GIVEN。<br>
+    <strong>陷阱提示：</strong>不要凭常识推测"钩子当然是钩住脚"。文章没有说的事就是 NOT GIVEN。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> There used to be a demand for Maori fish hooks and many counterfeit ones were produced.
+    <div class="trace"><strong>原文对应：</strong>I段："tourist and collector demand... leading manufacturers to produce large quantities of forged hooks."<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>demand for Maori hooks → large quantities of forged hooks。I段明确说了"游客和收藏家的需求增长，导致制造商大量生产伪造鱼钩"。这里的 counterfeit 对应原文的 forged / forgeries。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Today European-style hooks have completely replaced the traditional styles used by the Maoris.
+    <div class="trace"><strong>原文对应：</strong>H段："Eventually, traditional designs fell out of favour." J段：circle-hook design 是"nearly identical in appearance and function to the traditional matau"。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>completely replaced × 。H段说传统设计失宠了，但J段说现代商业渔业用的圆形钩与传统毛利鱼钩几乎一样——实际上传统设计以另一种形式回归了。题干中的"completely"太绝对。<br>
+    <strong>考试技巧：</strong>题干含 completely / entirely / always / never 等绝对词时，选项很可能为 FALSE，因为雅思阅读很少说"完全"怎样。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">设计与功能</div>
+  <table class="vocab-table">
+    <tr><td class="en">intended <span class="ipa">/ɪnˈtendɪd/</span> <span class="pos">adj.</span></td><td class="cn">旨在、预期的</td></tr>
+    <tr><td class="en">target <span class="ipa">/ˈtɑːɡɪt/</span> <span class="pos">v.</span></td><td class="cn">以……为目标</td></tr>
+    <tr><td class="en">precision <span class="ipa">/prɪˈsɪʒn/</span> <span class="pos">n.</span></td><td class="cn">精确</td></tr>
+    <tr><td class="en">making a splash <span class="pos">phr.</span></td><td class="cn">引起轰动</td></tr>
+    <tr><td class="en">innovative <span class="ipa">/ˈɪnəveɪtɪv/</span> <span class="pos">adj.</span></td><td class="cn">创新的</td></tr>
+    <tr><td class="en">superior <span class="ipa">/suːˈpɪəriə(r)/</span> <span class="pos">adj.</span></td><td class="cn">优于</td></tr>
+  </table>
+
+  <div class="vocab-group">材料与工艺</div>
+  <table class="vocab-table">
+    <tr><td class="en">manipulate <span class="ipa">/məˈnɪpjuleɪt/</span> <span class="pos">v.</span></td><td class="cn">加工、操纵</td></tr>
+    <tr><td class="en">malleable <span class="ipa">/ˈmæliəbl/</span> <span class="pos">adj.</span></td><td class="cn">可塑的</td></tr>
+    <tr><td class="en">overcoming <span class="ipa">/ˌəʊvəˈkʌmɪŋ/</span> <span class="pos">v.</span></td><td class="cn">克服</td></tr>
+    <tr><td class="en">stout <span class="ipa">/staʊt/</span> <span class="pos">adj.</span></td><td class="cn">粗壮的</td></tr>
+    <tr><td class="en">hardened <span class="ipa">/ˈhɑːdnd/</span> <span class="pos">v.</span></td><td class="cn">硬化</td></tr>
+    <tr><td class="en">composite <span class="ipa">/ˈkɒmpəzɪt/</span> <span class="pos">adj.</span></td><td class="cn">复合的</td></tr>
+    <tr><td class="en">decomposed <span class="ipa">/ˌdiːkəmˈpəʊzd/</span> <span class="pos">v.</span></td><td class="cn">分解</td></tr>
+  </table>
+
+  <div class="vocab-group">评价与证明</div>
+  <table class="vocab-table">
+    <tr><td class="en">efficacy <span class="ipa">/ˈefɪkəsi/</span> <span class="pos">n.</span></td><td class="cn">效力、功效</td></tr>
+    <tr><td class="en">effective <span class="ipa">/ɪˈfektɪv/</span> <span class="pos">adj.</span></td><td class="cn">有效的</td></tr>
+    <tr><td class="en">demonstrated <span class="ipa">/ˈdemənstreɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">证明</td></tr>
+    <tr><td class="en">efficiently <span class="ipa">/ɪˈfɪʃntli/</span> <span class="pos">adv.</span></td><td class="cn">高效地</td></tr>
+  </table>
+
+  <div class="vocab-group">海鸟钩与文化</div>
+  <table class="vocab-table">
+    <tr><td class="en">capture <span class="ipa">/ˈkæptʃə(r)/</span> <span class="pos">v.</span></td><td class="cn">捕获</td></tr>
+    <tr><td class="en">slender <span class="ipa">/ˈslendə(r)/</span> <span class="pos">adj.</span></td><td class="cn">细长的</td></tr>
+    <tr><td class="en">differentiated <span class="ipa">/ˌdɪfəˈrenʃieɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">区分</td></tr>
+    <tr><td class="en">luxury <span class="ipa">/ˈlʌkʃəri/</span> <span class="pos">adj.</span></td><td class="cn">奢侈的</td></tr>
+    <tr><td class="en">decorative <span class="ipa">/ˈdekərətɪv/</span> <span class="pos">adj.</span></td><td class="cn">装饰的</td></tr>
+    <tr><td class="en">revitalisation <span class="ipa">/ˌriːvaɪtəlaɪˈzeɪʃn/</span> <span class="pos">n.</span></td><td class="cn">复兴</td></tr>
+  </table>
+
+  <div class="vocab-group">历史变迁</div>
+  <table class="vocab-table">
+    <tr><td class="en">adopted <span class="ipa">/əˈdɒptɪd/</span> <span class="pos">v.</span></td><td class="cn">采纳</td></tr>
+    <tr><td class="en">maintaining <span class="ipa">/meɪnˈteɪnɪŋ/</span> <span class="pos">v.</span></td><td class="cn">保持</td></tr>
+    <tr><td class="en">heritage <span class="ipa">/ˈherɪtɪdʒ/</span> <span class="pos">n.</span></td><td class="cn">遗产</td></tr>
+    <tr><td class="en">dominated <span class="ipa">/ˈdɒmɪneɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">占据主导</td></tr>
+    <tr><td class="en">adapted <span class="ipa">/əˈdæptɪd/</span> <span class="pos">v.</span></td><td class="cn">适应</td></tr>
+    <tr><td class="en">contributed <span class="ipa">/kənˈtrɪbjuːtɪd/</span> <span class="pos">v.</span></td><td class="cn">促进、贡献</td></tr>
+    <tr><td class="en">artificial <span class="ipa">/ˌɑːtɪˈfɪʃl/</span> <span class="pos">adj.</span></td><td class="cn">人造的</td></tr>
+    <tr><td class="en">recognised <span class="ipa">/ˈrekəɡnaɪzd/</span> <span class="pos">v.</span></td><td class="cn">认可</td></tr>
+  </table>
+
+  <div class="vocab-group">赝品相关</div>
+  <table class="vocab-table">
+    <tr><td class="en">forged <span class="ipa">/fɔːdʒd/</span> <span class="pos">adj.</span></td><td class="cn">伪造的</td></tr>
+    <tr><td class="en">replicas <span class="ipa">/ˈreplɪkəz/</span> <span class="pos">n.</span></td><td class="cn">复制品</td></tr>
+    <tr><td class="en">forgeries <span class="ipa">/ˈfɔːdʒəriz/</span> <span class="pos">n.</span></td><td class="cn">赝品</td></tr>
+    <tr><td class="en">commissioned <span class="ipa">/kəˈmɪʃnd/</span> <span class="pos">v.</span></td><td class="cn">委托</td></tr>
+  </table>
+
+  <p style="text-align:center;font-size:11px;color:#a09888;letter-spacing:1px;margin-top:16px;">PenguinBear English · 张老师</p>
+</div>
+
+</body>
+</html>

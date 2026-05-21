@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The History of Tea · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 18 期</div>
+  <div class="main-title">The History of Tea</div>
+  <div class="main-sub">茶叶的历史</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    几片叶子飘进神农的开水，一个皇帝喝下了第一杯茶。<br>
+    日本僧侣把它带回寺庙，荷兰商人把它装船运往欧洲。<br>
+    英国人为它走私、掺假、打税务战，最终开启了飞剪船的时代。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 茶的起源与传播</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> According to <span class="hl-en">legend</span>, in 2737 BC the Chinese emperor Shen Nung was sitting beneath a tree while his servant boiled water, when some leaves blew into the water.</div>
+    <div class="bilingual-cn">据<span class="hl-cn">传说</span>，公元前2737年，中国皇帝神农坐在树下，仆人正在烧水，几片叶子飘进了水中。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Shen Nung, a renowned <span class="hl-en">herbalist</span>, decided to try the <span class="hl-en">infusion</span> that his servant had <span class="hl-en">accidentally</span> created. The tree was a Camellia sinensis, and the resulting drink was what we now call tea.</div>
+    <div class="bilingual-cn">神农是一位著名的<span class="hl-cn">草药学家</span>，决定尝试仆人<span class="hl-cn">意外</span>泡出的<span class="hl-cn">浸泡液</span>。那棵树是茶树，所得的饮料就是我们现在所说的茶。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tea-drinking became <span class="hl-en">established</span> in China many centuries before it had even been heard of in the West.</div>
+    <div class="bilingual-cn">饮茶在中国<span class="hl-cn">确立</span>了数个世纪之后，西方才听说它。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Containers for tea have been found in <span class="hl-en">tombs</span> dating from the Han Dynasty (206 BC–220 AD), but it was under the Tang Dynasty that tea became firmly established as the national drink.</div>
+    <div class="bilingual-cn">汉代的<span class="hl-cn">墓葬</span>中发现了茶具，但直到唐代，茶才被牢固确立为国饮。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It became such a favourite that during the late eighth century Lu Yu wrote the first <span class="hl-en">book</span> entirely about tea, the Ch'a Ching. Shortly after, tea was first introduced to Japan, by Japanese Buddhist <span class="hl-en">monks</span> who had travelled to China to study.</div>
+    <div class="bilingual-cn">茶太受欢迎了，以至于8世纪末陆羽写了第一本关于茶的书——《茶经》。不久后，来中国学习的日本佛教<span class="hl-cn">僧侣</span>将茶首次传入日本。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tea received almost instant <span class="hl-en">imperial</span> <span class="hl-en">sponsorship</span> and spread rapidly from the royal court and <span class="hl-en">monasteries</span> to other sections of Japanese society.</div>
+    <div class="bilingual-cn">茶几乎立即获得了<span class="hl-cn">皇室</span><span class="hl-cn">赞助</span>，从宫廷和<span class="hl-cn">寺庙</span>迅速传播到日本社会的其他阶层。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 欧洲的初遇</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> In the latter half of the 16th century there are the first brief mentions of tea as a drink among Europeans, mostly from Portuguese living in the East as traders and <span class="hl-en">missionaries</span>.</div>
+    <div class="bilingual-cn">16世纪下半叶，最早有关于茶作为饮料的简短提及，主要来自在东方的葡萄牙商人和<span class="hl-cn">传教士</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">But it was not the Portuguese who were the first to ship back tea as a <span class="hl-en">commercial</span> <span class="hl-en">import</span>. This was done by the <span class="hl-en">Dutch</span>.</div>
+    <div class="bilingual-cn">但最先以<span class="hl-cn">商业</span><span class="hl-cn">进口</span>方式运回茶叶的不是葡萄牙人，而是<span class="hl-cn">荷兰人</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The Dutch began to <span class="hl-en">encroach</span> on Portuguese trading routes, established a trading post on Java, and via Java in 1606 the first <span class="hl-en">consignment</span> of tea was shipped from China to Holland.</div>
+    <div class="bilingual-cn">荷兰人开始<span class="hl-cn">蚕食</span>葡萄牙贸易路线，在爪哇建立了贸易站，1606年第一批<span class="hl-cn">茶叶</span>经爪哇从中国运往荷兰。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tea soon became a <span class="hl-en">fashionable</span> drink among the Dutch, and from there spread to other countries in continental western Europe.</div>
+    <div class="bilingual-cn">茶在荷兰人中很快成为一种<span class="hl-cn">时尚</span>饮品，并从那里传播到西欧大陆其他国家。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 英国人的怀疑</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Britain, always a little suspicious of continental trends, had yet to become the nation of tea-drinkers. The British East India Company had a <span class="hl-en">monopoly</span> on importing goods from outside Europe.</div>
+    <div class="bilingual-cn">英国人总是对欧洲大陆潮流持怀疑态度，尚未变成今日的饮茶国家。英国东印度公司<span class="hl-cn">垄断</span>了欧洲以外商品的进口。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tea was still somewhat <span class="hl-en">unfamiliar</span> to most, so it is fair to assume that the drink was still something of a <span class="hl-en">curiosity</span>.</div>
+    <div class="bilingual-cn">茶对大多数人来说仍然<span class="hl-cn">陌生</span>，所以可以认为这只是一种<span class="hl-cn">新奇</span>事物。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 咖啡屋与茶税</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> Gradually, tea became a popular drink in coffee-houses, which were as much locations for the <span class="hl-en">transaction</span> of business as they were for relaxation.</div>
+    <div class="bilingual-cn">逐渐地，茶在咖啡馆里流行起来——那里既是谈生意的地方，也是放松的地方。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">They were the <span class="hl-en">preserve</span> of middle- and upper-class men; women drank tea in their own homes, and tea was still too expensive to be widespread among the working classes, due to a punitive system of <span class="hl-en">taxation</span>.</div>
+    <div class="bilingual-cn">它们是中上层男性的<span class="hl-cn">专属</span>领地；女性在自己家里喝茶，而由于惩罚性的<span class="hl-cn">税收</span>制度，茶对工人阶级来说仍然太贵。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 走私与掺假</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> One unforeseen consequence of the taxation of tea was the growth of methods to avoid it—<span class="hl-en">smuggling</span> and <span class="hl-en">adulteration</span>.</div>
+    <div class="bilingual-cn">茶税的一个未预见的后果是避税手段的增长——<span class="hl-cn">走私</span>和<span class="hl-cn">掺假</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">What began as a small-time illegal trade developed by the late 18th century into an astonishing <span class="hl-en">organised-crime</span> network, importing as much as seven million lb annually.</div>
+    <div class="bilingual-cn">从小规模的非法贸易发展到18世纪末惊人的<span class="hl-cn">有组织犯罪</span>网络，每年进口量高达700万磅。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Worse for drinkers was that taxation encouraged adulteration of tea, which was not quality-controlled through <span class="hl-en">customs</span> and <span class="hl-en">excise</span>.</div>
+    <div class="bilingual-cn">对饮茶者来说更糟的是，税收鼓励了茶叶掺假——这些茶叶没有经过<span class="hl-cn">海关</span>和<span class="hl-cn">消费税</span>的质量控制。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">By 1784 the government realised that enough was enough. The new Prime Minister, William Pitt the Younger, <span class="hl-en">slashed</span> the tax from 119 per cent to 12.5 per cent. Suddenly legal tea was affordable, and smuggling stopped virtually overnight.</div>
+    <div class="bilingual-cn">到1784年，政府意识到够了。新首相小皮特将税从119%大幅<span class="hl-cn">削减</span>到12.5%。合法茶叶突然变得负担得起，走私几乎在一夜之间停止了。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 印度种茶</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> The end of the East India Company's monopoly on trade with China in 1834 <span class="hl-en">stimulated</span> the Company to consider growing tea outside China. India had always been the centre of its operations, which led to the increased <span class="hl-en">cultivation</span> of tea in India, beginning in Assam.</div>
+    <div class="bilingual-cn">1834年东印度公司对华贸易垄断终结，<span class="hl-cn">刺激</span>公司考虑在中国以外种茶。印度一直是其经营中心，这导致了印度茶叶<span class="hl-cn">种植</span>的增加，始于阿萨姆。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">There were a few false starts, including the destruction by cattle of one of the earliest tea <span class="hl-en">nurseries</span>, but by 1888 British tea imports from India were for the first time greater than those from China.</div>
+    <div class="bilingual-cn">期间有过几次挫折，包括最早的一批茶叶<span class="hl-cn">苗圃</span>被牛毁坏，但到1888年，英国从印度进口的茶叶首次超过从中国进口的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 飞剪船竞赛</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> The end of the monopoly also <span class="hl-en">ushered in</span> the era of the tea clippers. After 1834 the tea trade became a virtual free-for-all.</div>
+    <div class="bilingual-cn">垄断终结也<span class="hl-cn">开启了</span>飞剪船的时代。1834年后茶叶贸易变成了几乎是自由竞争。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Individual merchants raced to bring home the tea and make the most money, using fast new <span class="hl-en">clippers</span> which had <span class="hl-en">sleek</span> lines, tall masts and huge sails.</div>
+    <div class="bilingual-cn">个体商人们竞相运回茶叶以赚最多的钱，使用的是线条<span class="hl-cn">流畅</span>、高桅杆、大帆的快速新式<span class="hl-cn">飞剪船</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In particular, there was competition between British and American merchants, leading to the famous clipper races of the 1860s. But these races soon came to an end with the opening of the Suez Canal, which made the trade routes <span class="hl-en">viable</span> for steamships for the first time.</div>
+    <div class="bilingual-cn">特别是英美商人之间的竞争，导致了1860年代著名的飞剪船竞赛。但这些竞赛很快随着苏伊士运河的开通而终结，运河首次使蒸汽船在贸易航线上变得<span class="hl-cn">可行</span>。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">legend <span class="ipa">/ˈledʒənd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 传说、传奇</p>
+  <div class="word-use">
+    "According to <strong>legend</strong>, in 2737 BC the Chinese emperor Shen Nung was sitting beneath a tree when some leaves blew into the water."<br>
+    <span class="cn">据传说，公元前2737年，中国皇帝神农坐在树下，几片叶子飘入了水中。</span>
+  </div>
+  <p>文章用 "According to legend" 开头，明确指出神农发现茶只是一个传说，不是历史事实。紧接着说 "It is impossible to know whether there is any truth in this story"——不确定真假。形容词 legendary（传奇的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">an old story that may not be true → "According to legend, a dragon lived in the lake."</p>
+  </div>
+  <div class="gen-quote">你知道还有哪些关于食物的 legend？比如巧克力是怎么被发现的？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">established <span class="ipa">/ɪˈstæblɪʃt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词/动词 · 确立的、建立的</p>
+  <div class="word-use">
+    "Tea-drinking became <strong>established</strong> in China many centuries before it had even been heard of in the West."<br>
+    <span class="cn">饮茶在中国确立数个世纪之后，西方才听说它。</span>
+  </div>
+  <p>establish（建立/确立）的过去分词作形容词。文中出现了三次：becoming established（被确立）、firmly established as the national drink（牢固确立为国饮）、established a trading post（建立贸易站）。同一个词在不同语境下灵活使用。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">set up / made to last → "The company was established in 1998."</p>
+  </div>
+  <div class="gen-quote">你觉得要多久才能"establish"一个习惯？21天？还是更久？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">monopoly <span class="ipa">/məˈnɒpəli/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 垄断</p>
+  <div class="word-use">
+    "The British East India Company had a <strong>monopoly</strong> on importing goods from outside Europe."<br>
+    <span class="cn">东印度公司垄断了欧洲以外商品的进口。</span>
+  </div>
+  <p>mono（单一）+ poly（销售）。这是这套杂志里第三次出现 monopoly——第16期（东印度公司垄断茶叶贸易）、第17期（中国垄断丝绸生产）、第18期（东印度公司再次出现）。同一概念在不同文章里反复出现，就是最好的复习。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">only one company controls it → "The company had a monopoly on train services."</p>
+  </div>
+  <div class="gen-quote">你玩过大富翁（Monopoly）吗？名字就是从这个词来的。</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">smuggling <span class="ipa">/ˈsmʌɡlɪŋ/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 走私</p>
+  <div class="word-use">
+    "One unforeseen consequence of the taxation was smuggling—importing as much as seven million lb annually, compared to a legal import of five million lb."<br>
+    <span class="cn">茶税的一个未预见的后果是走私——每年进口量高达700万磅，而合法进口才500万磅。</span>
+  </div>
+  <p>走私茶叶的量比合法进口还大——说明高税收下走私是多么猖獗。smuggling 是名词，动词 smuggle。"organized-crime network" 是关键词：从零星偷运变成了有组织犯罪。当税率从119%降到12.5%，走私"virtually stopped overnight"。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">secretly moving things across borders → "Smuggling of endangered animals is illegal."</p>
+  </div>
+  <div class="gen-quote">你觉得如果税率太高，人们会怎么反应？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">cultivation <span class="ipa">/ˌkʌltɪˈveɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 种植、培育</p>
+  <div class="word-use">
+    "The end of the monopoly led to the increased <strong>cultivation</strong> of tea in India, beginning in Assam."<br>
+    <span class="cn">垄断终结导致了印度（始自阿萨姆）茶叶种植的增加。</span>
+  </div>
+  <p>这也是重复出现的词——上一期丝绸文章也出现过 cultivation of the silkworm。cultivate 的用法很灵活：种植作物、培养习惯、培养关系都可以用。名词 cultivation，动词 cultivate。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">growing → "The cultivation of tea requires the right climate."</p>
+  </div>
+  <div class="gen-quote">你觉得 cultivation 除了种地还能用在哪些地方？比如"培养友谊"？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">茶叶贸易的历史节点</div>
+
+  <p>这篇文章是一条从中国到世界的茶叶传播路线图：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">legend</strong> — 传说：神农发现茶的故事</p>
+    <p><strong style="color:#5a7a4a;">monks</strong> — 僧侣：把茶带到日本的人</p>
+    <p><strong style="color:#5a7a4a;">missionaries</strong> — 传教士：最早提到茶的欧洲人</p>
+    <p><strong style="color:#5a7a4a;">Dutch</strong> — 荷兰人：第一个商业进口茶叶的欧洲国家</p>
+    <p><strong style="color:#5a7a4a;">smuggling</strong> — 走私：高茶税带来的犯罪</p>
+    <p><strong style="color:#5a7a4a;">clippers</strong> — 飞剪船：快速运茶的竞赛工具</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">old story / holy men / people who spread religion / people from Holland / secret trade / fast ships</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">政策与经济词汇</div>
+
+  <p>高税收引发了走私和掺假，政策变化改变了整个产业：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">taxation</strong> — 税收：政府征的税</p>
+    <p><strong style="color:#5a7a4a;">monopoly</strong> — 垄断：独家经营权</p>
+    <p><strong style="color:#5a7a4a;">customs</strong> — 海关：进出境检查</p>
+    <p><strong style="color:#5a7a4a;">excise</strong> — 消费税：对特定商品征的税</p>
+    <p><strong style="color:#5a7a4a;">slashed</strong> — 大幅削减：税率从119%降到12.5%</p>
+    <p><strong style="color:#5a7a4a;">free-for-all</strong> — 自由竞争：垄断后的市场</p>
+  </div>
+
+  <p>注意这些词之间的联系：monopoly → no rush → slow ships → 高 taxation → smuggling → slashed tax → free-for-all → clipper races。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">money paid to government / only seller / border check / special tax / cut a lot / open competition</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · It is impossible to know whether... but...</h4>
+    <p><strong>原文：</strong>"It is impossible to know whether there is any truth in this story, but tea-drinking certainly became established in China many centuries before it had even been heard of in the West."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is impossible to know whether + 不确定的事 + but + 确定的事实</p>
+    <p>一个"先承认不确定，再给出确定事实"的经典学术写作手法。先用 impossible 表示"我们不确定传说是否真实"，然后用 but 转折引出板上钉钉的事实：茶的确在中国确立了很久。类似的用法：It is unclear whether..., but... / Whether... is unknown, but...。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is impossible to know whether the story is true, but the city has certainly existed for over a thousand years."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · It became such a favourite that...</h4>
+    <p><strong>原文：</strong>"It became such a favourite that during the late eighth century a writer called Lu Yu wrote the first book entirely about tea."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It became such + 名词 + that + 结果</p>
+    <p>"such a + 名词 + that" = 如此……以至于……。注意 such 后接名词（such a favourite），so 后接形容词。favourtie 在这里不是"最喜欢的人/物"而是"受欢迎的东西"。因为太受欢迎了，所以有了世界上第一本茶专著——《茶经》。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The game became such a hit that it was downloaded over a million times in the first week."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · What began as... developed into...</h4>
+    <p><strong>原文：</strong>"What began as a small-time illegal trade, selling a few pounds of tea to personal contacts, developed by the late eighteenth century into an astonishing organised-crime network."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> What began as + 小规模 + developed into + 大规模</p>
+    <p>"What began as... developed into..." 是一个"从……发展到……"的结构。两个对比的信息：small-time（小规模零散）vs astonishing organised-crime network（惊人的有组织犯罪网络）。中间插入的 "selling a few pounds to personal contacts" 更具体地说明"小"到何种程度。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "What began as a small blog sharing travel tips developed into a full-time career as a travel writer."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · enough was enough</h4>
+    <p><strong>原文：</strong>"By 1784, the government realised that enough was enough, and that heavy taxation was creating more problems than it was worth."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 主语 + realised that enough was enough + and that + 原因</p>
+    <p>"enough was enough" 是一个固定口语表达 = "受够了/够了够了/忍无可忍"。后面 "more problems than it was worth" 解释了为什么受够了——问题的代价超过了收益。这句话简洁有力地表达了政策转折点。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "After the third system failure, the company realised that enough was enough and decided to rebuild the entire software."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · ushered in the era of...</h4>
+    <p><strong>原文：</strong>"The end of the East India Company's monopoly... ushered in the era of the tea clippers."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 事件 + ushered in the era of + 新时代</p>
+    <p>"usher in" 原意是"引领入座"，引申为"开启/开创"。ushered in the era of = 开启了……的时代。这个短语在雅思阅读中常出现在历史转折点的描述中。后面说 tea trade became a free-for-all——垄断结束后，谁都可以参与竞争了。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The invention of the smartphone ushered in the era of mobile internet."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–7 · 句子填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Researchers believe the tea containers detected in ______ from the Han Dynasty were the first evidence of the use of tea.
+    <div class="trace"><strong>原文对应：</strong>①段："Containers for tea have been found in <strong>tombs</strong> dating from the Han Dynasty"<br>
+    <strong>答案：tombs</strong></div>
+    <div class="explain"><strong>讲解：</strong>detected in = found in。汉代墓葬（tombs）中发现了茶具，是最早的饮茶证据之一。注意题干说"first evidence"——容器发现于汉墓，但茶在唐代才成为国饮。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Lu Yu wrote a ______ about tea before anyone else in the eighth century.
+    <div class="trace"><strong>原文对应：</strong>①段："Lu Yu wrote the first <strong>book</strong> entirely about tea"<br>
+    <strong>答案：book</strong></div>
+    <div class="explain"><strong>讲解：</strong>wrote a book about tea before anyone else = wrote the first book entirely about tea。8世纪的陆羽写了世界上第一本关于茶的书《茶经》。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> It was ______ from Japan who brought tea to their native country from China.
+    <div class="trace"><strong>原文对应：</strong>①段："introduced to Japan, by Japanese Buddhist <strong>monks</strong>"<br>
+    <strong>答案：monks</strong></div>
+    <div class="explain"><strong>讲解：</strong>It was... who... 强调句式。来自日本的僧侣（monks）来中国学习后把茶带回了日本。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Tea was carried from China to Europe by the ______.
+    <div class="trace"><strong>原文对应：</strong>②段："the first consignment of tea was shipped... to Holland. This was done by the <strong>Dutch</strong>"<br>
+    <strong>答案：Dutch</strong></div>
+    <div class="explain"><strong>讲解：</strong>carried from China to Europe = shipped from China to Holland。荷兰人（the Dutch）是第一个商业进口茶叶的欧洲国家。葡萄牙人最早提到茶，但荷兰人最先运回来卖。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> The British government had to cut the taxation on tea because of the serious crime of ______.
+    <div class="trace"><strong>原文对应：</strong>⑤段："unforeseen consequence of the taxation was... <strong>smuggling</strong>... an astonishing organised-crime network"<br>
+    <strong>答案：smuggling</strong></div>
+    <div class="explain"><strong>讲解：</strong>serious crime = organised-crime network。高税导致走私泛滥（走私量超过合法进口），最终政府被迫大幅减税。减税后"smuggling stopped virtually overnight"——直接证明税是走私的原因。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Tea was planted in ______ besides China in the 19th century.
+    <div class="trace"><strong>原文对应：</strong>⑥段："the increased cultivation of tea in <strong>India</strong>, beginning in Assam"<br>
+    <strong>答案：India</strong></div>
+    <div class="explain"><strong>讲解：</strong>planted in = cultivation in。besides China = outside China。中国之外的茶叶种植在印度阿萨姆开始。到1888年，英国从印度进口的茶叶首次超过从中国进口的。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> In order to compete in shipping speed, traders used ______ for the race.
+    <div class="trace"><strong>原文对应：</strong>⑦段："using fast new <strong>clippers</strong> which had sleek lines, tall masts and huge sails" + "the famous clipper races"<br>
+    <strong>答案：clippers</strong></div>
+    <div class="explain"><strong>讲解：</strong>shipping speed = fast。used for the race = clipper races。飞剪船（clippers）是速度竞赛的工具。这与第16期讲的是同一个历史故事——从茶叶的角度再看一次。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 8–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Tea was popular in Britain in the 16th century.
+    <div class="trace"><strong>原文对应：</strong>②段："In the latter half of the 16th century there are the first brief mentions of tea" ③段："tea was still somewhat <strong>unfamiliar</strong>"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>popular × 。16世纪只有"brief mentions"（简短提及），而且进入17世纪后茶对大多数人来说仍然"unfamiliar"（陌生）。popular 意味着广泛流行，与原文矛盾。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Tea was more fashionable than coffee in Europe in the late 16th century.
+    <div class="trace"><strong>原文对应：</strong>②段说茶在荷兰人中"fashionable"，③段提到咖啡屋1652年才在伦敦出现，但未比较两者流行程度。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章没有在茶和咖啡之间做流行程度比较。虽然说了荷兰人觉得茶时尚、咖啡屋后来也卖茶，但没有"more fashionable than"这样的对比。<br>
+    <strong>陷阱提示：</strong>不要因为两个东西都出现在文中就认为它们被比较了。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Tea was enjoyed by all classes in Britain in the 17th century.
+    <div class="trace"><strong>原文对应：</strong>④段："tea was still too expensive to be widespread among the working classes"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>all classes × 。17世纪茶因为高税太贵，工人阶级喝不起。咖啡屋是中上层男性的专属领地，女性在家喝茶但也不是 all classes。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> The adulteration of tea also prompted William Pitt the Younger to reduce the tax.
+    <div class="trace"><strong>原文对应：</strong>⑤段："Worse for drinkers was that taxation encouraged <strong>adulteration</strong>... By 1784, the government realised that enough was enough... slashed the tax"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>also prompted = 也是原因之一。文章说"worse for drinkers was adulteration"紧接着说"government realised enough was enough"，说明掺假问题也促使政府减税。题干中的"also"很重要——暗示走私和掺假都是原因。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Initial problems occurred when tea was planted outside China by the East India Company.
+    <div class="trace"><strong>原文对应：</strong>⑥段："There were a few false starts, including the destruction by cattle of one of the earliest tea <strong>nurseries</strong>"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>initial problems = a few false starts。最早的一批茶苗圃被牛毁掉了——这就是"initial problems"的具体例子。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> The fastest vessels were owned by America during the 19th-century clipper races.
+    <div class="trace"><strong>原文对应：</strong>⑦段只提到"competition between British and American merchants"，未说谁的船最快。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说了英美之间有竞争，也有著名的飞剪船竞赛，但没有说谁的船最快。第16期（飞剪船竞赛）里英国 Challenger 号以两天优势赢了美国 Challenge 号，但那只是某一次比赛的结果，不能说"the fastest vessels were owned by America"。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">起源与传播</div>
+  <table class="vocab-table">
+    <tr><td class="en">legend <span class="ipa">/ˈledʒənd/</span> <span class="pos">n.</span></td><td class="cn">传说</td></tr>
+    <tr><td class="en">herbalist <span class="ipa">/ˈhɜːbəlɪst/</span> <span class="pos">n.</span></td><td class="cn">草药学家</td></tr>
+    <tr><td class="en">infusion <span class="ipa">/ɪnˈfjuːʒn/</span> <span class="pos">n.</span></td><td class="cn">浸泡液</td></tr>
+    <tr><td class="en">accidentally <span class="ipa">/ˌæksɪˈdentəli/</span> <span class="pos">adv.</span></td><td class="cn">意外地</td></tr>
+    <tr><td class="en">established <span class="ipa">/ɪˈstæblɪʃt/</span> <span class="pos">v./adj.</span></td><td class="cn">确立</td></tr>
+    <tr><td class="en">tombs <span class="ipa">/tuːmz/</span> <span class="pos">n.</span></td><td class="cn">墓葬</td></tr>
+    <tr><td class="en">book <span class="ipa">/bʊk/</span> <span class="pos">n.</span></td><td class="cn">书</td></tr>
+    <tr><td class="en">monks <span class="ipa">/mʌŋks/</span> <span class="pos">n.</span></td><td class="cn">僧侣</td></tr>
+    <tr><td class="en">imperial <span class="ipa">/ɪmˈpɪəriəl/</span> <span class="pos">adj.</span></td><td class="cn">帝国的、皇家的</td></tr>
+    <tr><td class="en">sponsorship <span class="ipa">/ˈspɒnsəʃɪp/</span> <span class="pos">n.</span></td><td class="cn">赞助</td></tr>
+    <tr><td class="en">monasteries <span class="ipa">/ˈmɒnəstəriz/</span> <span class="pos">n.</span></td><td class="cn">寺庙</td></tr>
+  </table>
+
+  <div class="vocab-group">欧洲贸易</div>
+  <table class="vocab-table">
+    <tr><td class="en">missionaries <span class="ipa">/ˈmɪʃənəriz/</span> <span class="pos">n.</span></td><td class="cn">传教士</td></tr>
+    <tr><td class="en">commercial <span class="ipa">/kəˈmɜːʃl/</span> <span class="pos">adj.</span></td><td class="cn">商业的</td></tr>
+    <tr><td class="en">import <span class="ipa">/ˈɪmpɔːt/</span> <span class="pos">n.</span></td><td class="cn">进口</td></tr>
+    <tr><td class="en">Dutch <span class="ipa">/dʌtʃ/</span> <span class="pos">n.</span></td><td class="cn">荷兰人</td></tr>
+    <tr><td class="en">encroach <span class="ipa">/ɪnˈkrəʊtʃ/</span> <span class="pos">v.</span></td><td class="cn">蚕食</td></tr>
+    <tr><td class="en">consignment <span class="ipa">/kənˈsaɪnmənt/</span> <span class="pos">n.</span></td><td class="cn">一批货物</td></tr>
+    <tr><td class="en">fashionable <span class="ipa">/ˈfæʃnəbl/</span> <span class="pos">adj.</span></td><td class="cn">时尚的</td></tr>
+  </table>
+
+  <div class="vocab-group">英国市场</div>
+  <table class="vocab-table">
+    <tr><td class="en">monopoly <span class="ipa">/məˈnɒpəli/</span> <span class="pos">n.</span></td><td class="cn">垄断</td></tr>
+    <tr><td class="en">unfamiliar <span class="ipa">/ˌʌnfəˈmɪliə(r)/</span> <span class="pos">adj.</span></td><td class="cn">陌生的</td></tr>
+    <tr><td class="en">curiosity <span class="ipa">/ˌkjʊəriˈɒsəti/</span> <span class="pos">n.</span></td><td class="cn">新奇事物</td></tr>
+    <tr><td class="en">transaction <span class="ipa">/trænˈzækʃn/</span> <span class="pos">n.</span></td><td class="cn">交易</td></tr>
+    <tr><td class="en">preserve <span class="ipa">/prɪˈzɜːv/</span> <span class="pos">n.</span></td><td class="cn">专属领域</td></tr>
+    <tr><td class="en">taxation <span class="ipa">/tækˈseɪʃn/</span> <span class="pos">n.</span></td><td class="cn">税收</td></tr>
+  </table>
+
+  <div class="vocab-group">走私与政策</div>
+  <table class="vocab-table">
+    <tr><td class="en">smuggling <span class="ipa">/ˈsmʌɡlɪŋ/</span> <span class="pos">n.</span></td><td class="cn">走私</td></tr>
+    <tr><td class="en">adulteration <span class="ipa">/əˌdʌltəˈreɪʃn/</span> <span class="pos">n.</span></td><td class="cn">掺假</td></tr>
+    <tr><td class="en">organised-crime <span class="pos">n.</span></td><td class="cn">有组织犯罪</td></tr>
+    <tr><td class="en">customs <span class="ipa">/ˈkʌstəmz/</span> <span class="pos">n.</span></td><td class="cn">海关</td></tr>
+    <tr><td class="en">excise <span class="ipa">/ɪkˈsaɪz/</span> <span class="pos">n.</span></td><td class="cn">消费税</td></tr>
+    <tr><td class="en">slashed <span class="ipa">/slæʃt/</span> <span class="pos">v.</span></td><td class="cn">大幅削减</td></tr>
+  </table>
+
+  <div class="vocab-group">种植与竞赛</div>
+  <table class="vocab-table">
+    <tr><td class="en">stimulated <span class="ipa">/ˈstɪmjuleɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">刺激</td></tr>
+    <tr><td class="en">cultivation <span class="ipa">/ˌkʌltɪˈveɪʃn/</span> <span class="pos">n.</span></td><td class="cn">种植</td></tr>
+    <tr><td class="en">nurseries <span class="ipa">/ˈnɜːsəriz/</span> <span class="pos">n.</span></td><td class="cn">苗圃</td></tr>
+    <tr><td class="en">ushered in <span class="pos">phr.</span></td><td class="cn">开启</td></tr>
+    <tr><td class="en">clippers <span class="ipa">/ˈklɪpəz/</span> <span class="pos">n.</span></td><td class="cn">飞剪船</td></tr>
+    <tr><td class="en">sleek <span class="ipa">/sliːk/</span> <span class="pos">adj.</span></td><td class="cn">线条流畅的</td></tr>
+    <tr><td class="en">viable <span class="ipa">/ˈvaɪəbl/</span> <span class="pos">adj.</span></td><td class="cn">可行的</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Margaret Preston · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .asterism { text-align: center; color: #c0b8a8; font-size: 14px; margin: 20px 0; letter-spacing: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .card .label { font-size: 10px; color: #8a9a7a; letter-spacing: 2px; display: inline-block; margin-right: 6px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 5 期</div>
+  <div class="main-title">Margaret Preston</div>
+  <div class="main-sub">澳大利亚艺术家玛格丽特·普雷斯顿</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    她用一支笔让澳洲本土花走进美术馆，<br>
+    用一生把原住民艺术带上世界舞台。<br>
+    将近六十年，四百多幅画。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2><span class="section-num">读原文</span>英汉对照 · 逐句对标</h2>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第①段 一个让全澳洲着迷的画家</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> Margaret Preston's <span class="hl-en">vibrant</span> paintings and prints of Australian flowers, animals and landscapes have <span class="hl-en">delighted</span> the Australian public since the early 1920s.</div>
+    <div class="bilingual-cn">玛格丽特·普雷斯顿那些<span class="hl-cn">充满活力的</span>画作和版画——澳洲花卉、动物和风景——自1920年代初就让澳洲公众<span class="hl-cn">为之欢喜</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第②段 早年生活与学画</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> Margaret Preston was born Margaret Rose McPherson in Port Adelaide in 1875, the daughter of David McPherson, a Scottish marine engineer.</div>
+    <div class="bilingual-cn">玛格丽特·普雷斯顿1875年出生在南澳阿德莱德港，原名玛格丽特·罗斯·麦克弗森，父亲大卫是苏格兰轮机工程师。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">She decided early in life to become an artist and took private art lessons. In 1888, she trained with Sydney landscape painter William Lister, and in 1893 enrolled at the National Gallery of Victoria Art School, where she studied for just over four years.</div>
+    <div class="bilingual-cn">她早年就决定成为一名艺术家，上过私人美术课。1888年师从悉尼风景画家威廉·利斯特，1893年进入维多利亚国家美术馆艺术学校，学习了四年多。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第③段 德国传统与巴黎之行</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> After her father died, Margaret returned to Adelaide to study and then teach at the Adelaide School of Design. Her early artwork was influenced by the German <span class="hl-en">aesthetic</span> tradition, in which subjects of the natural world were <span class="hl-en">depicted</span> in a true-to-life manner.</div>
+    <div class="bilingual-cn">父亲去世后，玛格丽特回到阿德莱德学习并在设计学院教书。她的早期作品受德国<span class="hl-cn">美学</span>传统影响——自然界的主题被以逼真的方式<span class="hl-cn">描绘</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Margaret's first visit to Europe in 1904, and her studies in Paris, had little impact on the <span class="hl-en">naturalism</span> that dominated her work from this early period. However, some eight years later, after returning to Paris, she began to recognise the <span class="hl-en">decorative</span> possibilities of art.</div>
+    <div class="bilingual-cn">1904年首次访欧和巴黎求学对她早期的<span class="hl-cn">自然主义</span>风格影响不大。但大约八年后回到巴黎，她开始意识到艺术的<span class="hl-cn">装饰性</span>可能。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第④段 战时、婚姻与返回澳洲</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> With the outbreak of the First World War, Margaret travelled to England, where she had exhibitions and continued her studies. She developed her interest in various techniques of <span class="hl-en">printmaking</span> and design. In England's West Country, she taught basket weaving at a <span class="hl-en">rehabilitation</span> unit for servicemen.</div>
+    <div class="bilingual-cn">一战爆发后，玛格丽特前往英国办展、继续学习，发展了对<span class="hl-cn">版画</span>技艺的兴趣。在英格兰西部，她在军人<span class="hl-cn">康复</span>中心教编织篮子。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It was on board a boat returning to Australia that she met wealthy businessman William Preston, whom she married in 1919. Together they settled in the Sydney harbourside suburb of Mosman.</div>
+    <div class="bilingual-cn">正是在返回澳洲的船上，她遇到了富商威廉·普雷斯顿，1919年结婚。两人定居悉尼港畔的莫斯曼郊区。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The most characteristic prints from her early years in Sydney are views of boats floating on Sydney Harbour and of houses <span class="hl-en">clustered</span> on foreshore hills.</div>
+    <div class="bilingual-cn">她在悉尼早期最具代表性的版画是漂浮在港口的船只和<span class="hl-cn">聚集</span>在沿岸山丘上的房屋。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑤段 首次大展与本土花宣言</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> Her first major showing in Australia was with her friend Thea Proctor, in exhibitions in Melbourne and Sydney in 1925. Many of Preston's prints were hand-coloured in rich reds, blues and greens, and set in Chinese red lacquer frames.</div>
+    <div class="bilingual-cn">她在澳大利亚的首次重要展出是1925年与朋友西娅·普罗克特在墨尔本和悉尼的联展。她的版画很多是手工上色，色彩浓郁，配上中国红漆画框。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Harbour views were again prominent, but in comparison with earlier artworks, they were <span class="hl-en">compact</span> and busy, using striking contrasts of black and white combined with <span class="hl-en">elaborate</span> patterns and <span class="hl-en">repetitions</span>.</div>
+    <div class="bilingual-cn">港口景致再次出现，但与早期作品相比更<span class="hl-cn">紧凑</span>密集，用黑白强烈对比，搭配<span class="hl-cn">精细</span>的图案和<span class="hl-cn">重复</span>元素。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Other prints from this period featured <span class="hl-en">native flora</span>. It was with these still-life subjects that she convinced the public that Australian native flowers were equal in beauty to any <span class="hl-en">exotic species</span>.</div>
+    <div class="bilingual-cn">这一时期其他版画以<span class="hl-cn">本土植物</span>为主题。正是通过这些静物题材，她说服公众：澳洲本土花的美不亚于任何<span class="hl-cn">外来品种</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑥段 Berowra 的丛林中</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> From 1932 to 1939, Preston moved away from Sydney and lived at Berowra, on the upper reaches of the Hawkesbury River. The area was one of <span class="hl-en">rugged</span> natural beauty, and for the first time she found herself living in a home surrounded by <span class="hl-en">bush</span>.</div>
+    <div class="bilingual-cn">1932到1939年，普雷斯顿搬到悉尼外的贝罗瓦，霍克斯伯里河上游。该地区<span class="hl-cn">崎岖</span>粗犷的自然美景环绕，她第一次住在被<span class="hl-cn">灌木丛</span>包围的家中。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Prior to this, the native flowers that featured in her paintings and prints had been purchased from local florists; they now grew in <span class="hl-en">abundance</span> around her home. Preston's prints became larger, less complex and less reliant on the use of bright colours.</div>
+    <div class="bilingual-cn">在此之前，她画中的本土花是从花店买的；现在四周<span class="hl-cn">遍地</span>都是。她的版画变得更大、更简洁、不再依赖鲜艳色彩。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Flowers were no longer arranged in vases, and Preston began to concentrate on flowers that were growing wild.</div>
+    <div class="bilingual-cn">花不再是插在花瓶里的，她开始专注画野生的花。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑦段 原住民艺术的启发</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> While living at Berowra, and undoubtedly <span class="hl-en">prompted</span> by the <span class="hl-en">Aboriginal rock engravings</span> found near her property, Preston developed what was to be a lifelong interest in <span class="hl-en">Aboriginal</span> art.</div>
+    <div class="bilingual-cn">在贝罗瓦居住期间，无疑是被她房产附近发现的<span class="hl-cn">原住民岩刻</span><span class="hl-cn">激发</span>，普雷斯顿培养了对<span class="hl-cn">原住民</span>艺术终身的兴趣。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">On returning to Sydney in 1939, she became a member of the Anthropological Society of New South Wales, and later visited many important Aboriginal sites. Preston believed that Aboriginal art provided the key to establishing a national body of art that reflected the vast and ancient continent of Australia.</div>
+    <div class="bilingual-cn">1939年回到悉尼后，她成为新南威尔士人类学学会会员，随后走访了许多重要原住民遗址。她相信原住民艺术是建立反映澳洲广袤古老大陆的民族艺术的关键。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑧段 原住民元素融入创作</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> During the 1940s, symbols used by Aboriginal people, together with dried, burnt colours found in traditional Aboriginal paintings, became increasingly <span class="hl-en">prominent</span> in her prints.</div>
+    <div class="bilingual-cn">1940年代，原住民使用的符号以及传统原住民绘画中的干枯焦灼色调在她的版画中越来越<span class="hl-cn">突出</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The artist's titles from this period frequently acknowledge her sources, and reveal the extent to which she drew inspiration from traditional Aboriginal art to create her own art.</div>
+    <div class="bilingual-cn">她这一时期的作品标题经常标注灵感来源，显示出她从传统原住民艺术中汲取启发到了何种程度。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑨段 1953年：暮年巅峰</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑨</span> It was in 1953, at the age of 78, that Preston produced her most significant prints. The exhibition at Macquarie Galleries included 29 prints made using the ancient technique known as <span class="hl-en">stencilling</span>.</div>
+    <div class="bilingual-cn">正是在1953年，78岁的普雷斯顿创作了她最重要的版画。麦格理画廊的展览包含29幅使用古老<span class="hl-cn">模板印刷</span>技法的版画。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Many of the artworks in the exhibition incorporated her <span class="hl-en">fusion</span> of Aboriginal and Chinese concepts. Preston had admired Chinese art since 1915, when she acquired the first of her many books on the subject, and she had visited China on two occasions.</div>
+    <div class="bilingual-cn">展览中的许多作品融入了她对原住民和中国概念的<span class="hl-cn">融合</span>。普雷斯顿自1915年就开始欣赏中国艺术，买了第一本相关书籍至今已有许多本，还去过中国两次。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Chinese elements may be found in several of her earlier paintings. However, in her prints of the 1950s, Preston combined Chinese ideas with her understanding of the <span class="hl-en">Dreamtime</span> creation stories of Aboriginal Australians.</div>
+    <div class="bilingual-cn">中国元素在她的早期画作中已有体现。但在1950年代的版画中，她将中国理念与对澳洲原住民<span class="hl-cn">梦幻时代</span>创世故事的理解结合在一起。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">第⑩段 六十年的遗产</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑩</span> Preston did not let age alter her habit of working hard. As she got older, her love of painting, printmaking and travel continued. By the time of her death in 1963 at age 88, she had produced over 400 paintings and prints.</div>
+    <div class="bilingual-cn">年龄没有改变她努力工作的习惯。随着年岁增长，她对绘画、版画和旅行的热爱不减。到1963年88岁去世时，她创作了400多幅绘画和版画。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In a career <span class="hl-en">spanning</span> almost 60 years, she created a body of work that demonstrates her <span class="hl-en">extraordinary</span> originality and the intensity of her <span class="hl-en">commitment</span> to Australian art.</div>
+    <div class="bilingual-cn">在<span class="hl-cn">横跨</span>近六十年的职业生涯中，她创造了一生的作品，展现了<span class="hl-cn">非凡</span>的原创性和对澳洲艺术强烈的<span class="hl-cn">奉献</span>。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">vibrant <span class="ipa">/ˈvaɪbrənt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 充满活力的、生机勃勃的</p>
+  <div class="word-use">
+    "Margaret Preston's <strong>vibrant</strong> paintings and prints... have delighted the Australian public."<br>
+    <span class="cn">玛格丽特·普雷斯顿那些充满活力的画作和版画让澳洲公众为之欢喜。</span>
+  </div>
+  <p>vibrant 和 vibrate（振动）同源——一个 vibrant 的人或画，像一直在振动一样充满能量。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">full of life / bright and lively → "The colors in this painting are so vibrant!"</p>
+  </div>
+  <div class="gen-quote">你见过什么 vibrant 的颜色？日落？烟火？还是某个人的笑容？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">aesthetic <span class="ipa">/iːsˈθetɪk/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 美学的、审美的</p>
+  <div class="word-use">
+    "Her early artwork was influenced by the German <strong>aesthetic</strong> tradition."<br>
+    <span class="cn">她的早期作品受德国美学传统影响。</span>
+  </div>
+  <p>aesthetic 是关于"什么是美"的学问。形容词讲"美的"，名词 aesthetics（美学）是一整套审美观。注意读音：e 不发音。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">about beauty / the look of things → "I like the aesthetic of this room — clean and simple."</p>
+  </div>
+  <div class="gen-quote">你最喜欢的 aesthetic 是什么风格？极简？复古？还是 colorful？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">elaborate <span class="ipa">/ɪˈlæbərət/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 精细的、精巧复杂的</p>
+  <div class="word-use">
+    "...using striking contrasts of black and white combined with <strong>elaborate</strong> patterns and repetitions."<br>
+    <span class="cn">……用黑白强烈对比，搭配精细的图案和重复元素。</span>
+  </div>
+  <p>e（出）+ labor（劳动）+ ate = 花了很多功夫做出来的。elaborate 的东西不是"复杂"，而是"精心设计"——每一处细节都被照顾到了。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">detailed / fancy → "She drew an elaborate pattern with lots of tiny shapes."</p>
+  </div>
+  <div class="gen-quote">你有没有做过什么 elaborate 的东西？比如精心设计的手工、画得很细致的画？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">fusion <span class="ipa">/ˈfjuːʒn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 融合</p>
+  <div class="word-use">
+    "Many of the artworks incorporated her <strong>fusion</strong> of Aboriginal and Chinese concepts."<br>
+    <span class="cn">许多作品融入了她对原住民和中国概念的融合。</span>
+  </div>
+  <p>fuse（熔合）+ ion（名词后缀）= 两种东西熔化后合在一起。fusion 不是简单的"混合"——是两种文化/风格真正糅合在一起、产生新东西。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">mix of two things → "This dish is a fusion of Chinese and Western food."</p>
+  </div>
+  <div class="gen-quote">你有没有吃过 fusion 料理？比如寿司汉堡、叉烧披萨？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">extraordinary <span class="ipa">/ɪkˈstrɔːdɪnəri/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 非凡的、卓越的</p>
+  <div class="word-use">
+    "...a body of work that demonstrates her <strong>extraordinary</strong> originality."<br>
+    <span class="cn">……展现了她非凡的原创性。</span>
+  </div>
+  <p>extra（超出）+ ordinary（普通）= 超出普通。extraordinary 不是"非常"——是"超出正常范畴的、近乎不可思议的精彩"。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">amazing / really special → "That was an extraordinary performance!"</p>
+  </div>
+  <div class="gen-quote">你见过最 extraordinary 的事情是什么？流星？海豚跳起来？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">艺术创作的"工具箱"</div>
+
+  <p>这篇文章是讲艺术家的，看看描述艺术创作用了多少种表达：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">paintings</strong> — "vibrant paintings and prints" 画作</p>
+    <p><strong style="color:#5a7a4a;">prints</strong> — "hand-coloured prints" 版画</p>
+    <p><strong style="color:#5a7a4a;">printmaking</strong> — "techniques of printmaking" 版画制作</p>
+    <p><strong style="color:#5a7a4a;">artworks</strong> — "many of the artworks" 艺术作品</p>
+    <p><strong style="color:#5a7a4a;">exhibition</strong> — "exhibitions in Melbourne and Sydney" 展览</p>
+    <p><strong style="color:#5a7a4a;">still-life</strong> — "these still-life subjects" 静物</p>
+    <p><strong style="color:#5a7a4a;">stencilling</strong> — "the ancient technique known as stencilling" 模板印刷</p>
+  </div>
+
+  <p>看懂艺术类文章，这些词就是通行证。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">drawing / painting / art show → "I went to an art exhibition last weekend."</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">变化与对比——"之前……之后……"</div>
+
+  <p>文章多次出现"变化"——看这些词怎么表达转变：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#7a5a3a;">in comparison with</strong> — "in comparison with earlier artworks" 与……相比</p>
+    <p><strong style="color:#7a5a3a;">prior to this</strong> — "Prior to this, the native flowers had been purchased from florists" 在此之前</p>
+    <p><strong style="color:#7a5a3a;">no longer</strong> — "Flowers were no longer arranged in vases" 不再</p>
+    <p><strong style="color:#7a5a3a;">became increasingly</strong> — "became increasingly prominent" 变得越来越</p>
+    <p><strong style="color:#7a5a3a;">combined with</strong> — "combined Chinese ideas with Aboriginal concepts" 结合</p>
+  </div>
+
+  <p>这些连接词/短语是雅思写作的宝藏——表达"变化"和"对比"时不用每次都说 "but"。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">before / after / more and more / mixed with → "Before, I drew simple shapes. Now I draw more detailed pictures."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · convince sb that A is equal in beauty to B</h4>
+    <p><strong>原文：</strong>"she <span class="hl-en">convinced</span> the public that Australian native flowers were <span class="hl-en">equal in beauty to</span> any exotic species."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> convince + 人 + that + A + be equal in 某方面 + to B</p>
+    <p>convinced（说服了）是一个"结果动词"——事实已经发生了，人已经被说服了。equal in beauty to 是"在美上不亚于"的优雅表达。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "She convinced me that local food is equal in quality to imported food."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · Prior to this..., they now... 古今对比</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">Prior to this</span>, the native flowers that featured in her paintings and prints had been purchased from local florists; <span class="hl-en">they now</span> grew in abundance around her home."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Prior to this + 过去状态（had been...）; they now + 新状态</p>
+    <p>Prior to this 比 "before" 正式，适合学术写作。过去完成时 had been 强调"在那之前的状态改变"。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Prior to this, I had learned English from textbooks; I now use it in real conversations."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · It was in... that... 强调时间</h4>
+    <p><strong>原文：</strong>"<span class="hl-en">It was in 1953</span>, at the age of 78, <span class="hl-en">that</span> Preston produced her most significant prints."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It was + 时间/地点/人 + that + 事件</p>
+    <p>强调句把"1953年"这个时间点前置，相当于说"正是在这个时间、不是别的时间"。比直接说 "In 1953, Preston produced..." 更有强调力度。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It was in that moment that I decided to become an artist."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · As... continued / did not let age alter</h4>
+    <p><strong>原文：</strong>"Preston did not let age <span class="hl-en">alter</span> her habit of working hard. <span class="hl-en">As</span> she got older, her love of painting, printmaking and travel continued."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> did not let + 某因素 + alter + 习惯 / As + 条件变化 + 持续</p>
+    <p>两个句式叠加表达"坚持"：第一个否定句排除阻碍（不让年龄改变习惯）；第二句肯定句（随着年龄增长，热爱继续）。一正一反很有节奏。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "She did not let failure alter her determination. As challenges grew, her passion continued."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目做一遍，回原文找证据。每一题都帮你拆了：原文在哪、为什么对、错在哪、没说的就是没说的。</p>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin-bottom:8px;">Questions 1–7 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Artists in the German aesthetic tradition portrayed nature realistically.
+    <div class="trace"><strong>原文对应：</strong>"Her early artwork was influenced by the German aesthetic tradition, in which subjects of the natural world were depicted in a true-to-life manner." → true-to-life = realistically。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"德国美学传统的艺术家真实地描绘自然"，原文说传统是"以逼真（true-to-life）的方式描绘（depicted）自然题材"。portrayed = depicted，realistically = true-to-life，核心意思完全一致。这种题考的是<strong>同义替换</strong>——雅思最喜欢的题型：不直接说同一句话，但换了一套词。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Margaret attended a famous art college in Paris.
+    <div class="trace"><strong>原文对应：</strong>提到她 in Paris 学习，但未说学院是否"famous"（著名的）。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>原文确实说了她在巴黎学习——"her studies in Paris, France"——但"在巴黎学习"不等于"上一所著名的艺术学院"。题目加了"famous"这个原文里没有的信息，而原文也没有说那个学院"不著名"。所以不是FALSE（矛盾），而是NOT GIVEN（没给这个信息）。<strong>NOT GIVEN 的判断关键是：原文有没有提到这一条？没有，就是NG。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Margaret met her husband William while teaching a craft at a rehabilitation unit.
+    <div class="trace"><strong>原文对应：</strong>"She taught basket weaving at a rehabilitation unit for servicemen. It was on board a boat returning to Australia that she met wealthy businessman William Preston" → 不是"while teaching"，而是在返程船上遇到的。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>这是典型的"张冠李戴"陷阱。原文先说了她教编织（teach basket weaving），后又说了她在返程船上遇到William（on board a boat returning to Australia）。题目把两件事拼在一起"teaching的时候遇到的"——但原文从来没说这两件事发生在同一时间同一地点。雅思T/F/NG题很爱用这种<strong>两个独立事实拼成一个虚假因果关系</strong>。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Margaret Preston and Thea Proctor explored similar themes in their art.
+    <div class="trace"><strong>原文对应：</strong>只提到她和 Thea Proctor 一起办展，未提两人的艺术主题是否相似。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>原文只说她们一起办展览（"Her first major showing in Australia was with her friend Thea Proctor"）——两人是朋友、一起展出，但没说她们的艺术主题（theme）是否相似。一起办展可以因为风格互补、也可以是同一个画廊邀请的两人展，不代表主题相似。<strong>NOT GIVEN 的典型情况就是：原文提到两个名字，但没说题目中那个属性。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Margaret's 1925 artworks of Sydney Harbour were simpler than her previous ones.
+    <div class="trace"><strong>原文对应：</strong>"in comparison with earlier artworks, they were compact and busy" → compact and busy ≠ simpler。compact = 紧凑，busy = 密集，与"simpler"相反。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"更简单"（simpler），原文说"更紧凑、更密集"（compact and busy）——意思完全相反。compact 不是"简单"，是"紧凑、在有限空间里放了很多东西"；busy 也不是"简单"，是"密密麻麻的"。这里有<strong>三个同题型陷阱</strong>：① compact 被偷换成 simple（一个没学过的词反而容易上当）；② not simple 却以为 TRUE 是简单；③ 对 false 犹豫。记住：<strong>只要原文和题目的意思方向相反，就是 FALSE。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> The colours in Margaret's Berowra prints were very bright.
+    <div class="trace"><strong>原文对应：</strong>"Preston's prints became... less reliant on the use of bright colours" → 不再依赖亮色，所以不是 very bright。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>原文明确说"less reliant on bright colours"（不再依赖亮色），题目却说"very bright"（非常亮）。一个说不用了，一个说非常亮——直接矛盾。<strong>这种题最容易掉进"看见 bright 就选TRUE"的陷阱。</strong>你找到了"bright colours"这个词，但没注意到前面的"less reliant on"（不再依赖）。<strong>TRUE/FALSE 永远不要只看关键词，要看整句话的意思方向。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> When living in Berowra, Margaret painted flowers in their natural location.
+    <div class="trace"><strong>原文对应：</strong>"Preston began to concentrate on flowers that were growing wild" / "they now grew in abundance around her home" → 确实是在自然环境中画野花。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"在自然环境中画花"，原文说"她开始专注画野生的花（growing wild）"，而且之前从花店买花，现在家周围"遍地生长"。"in their natural location"和"growing wild"是同义替换。另外注意，原文还说以前是买的、现在自然生长，这是<strong>对比结构（过去 vs 现在）</strong>——雅思阅读很爱用这个对比来出题。</div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 8–13 · 笔记填空（ONE WORD AND/OR A NUMBER）</p>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> incorporated <strong>______</strong> and colours from Aboriginal art in her own work
+    <div class="trace"><strong>原文对应：</strong>"During the 1940s, <strong>symbols</strong> used by Aboriginal people, together with dried, burnt colours... became increasingly prominent in her prints."<br>
+    <strong>答案：symbols</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"incorporate ______ and colours"（吸收______和色彩），原文说"<strong>symbols</strong>... together with... colours... became prominent"（<strong>符号</strong>……连同……色彩……变得突出）。incorporate = become prominent in，结构完全对应。抓<strong>并列结构</strong>：原文"symbols + together with + colours" = 题目"______ and colours"。真题填词经常靠这种"A and B 并列"的线索定位。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> often referred to Aboriginal sources in the <strong>______</strong> she gave her artworks
+    <div class="trace"><strong>原文对应：</strong>"The artist's <strong>titles</strong> from this period frequently acknowledge her sources"<br>
+    <strong>答案：titles</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"in the ______ she gave her artworks"（在她给作品的______里提到了原住民来源），原文说"the artist's <strong>titles</strong>... acknowledge her sources"（作品的<strong>标题</strong>注明灵感来源）。"gave her artworks"其实就是"named/titled her artworks"的换说。<strong>这种题需要把"of"结构翻过来理解：</strong>"the titles of her artworks" 可以重写成 "the titles she gave her artworks"——雅思很爱考这种语法变换。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> a very old method called <strong>______</strong> was used for some prints
+    <div class="trace"><strong>原文对应：</strong>"29 prints made using the ancient technique known as <strong>stencilling</strong>"<br>
+    <strong>答案：stencilling</strong></div>
+    <div class="explain"><strong>讲解：</strong>这道题最直接——原文"ancient technique known as stencilling"，题目"a very old method called stencilling"，very old = ancient，method = technique，called = known as。<strong>完全的同义替换映射，</strong>只要找到了对应的句子，答案就在眼前。注意题目要求"ONE WORD"，所以不能写 "the stencilling"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> was inspired by <strong>______</strong> about Chinese art that she had started collecting in 1915
+    <div class="trace"><strong>原文对应：</strong>"Preston had admired Chinese art since 1915, when she acquired the first of her many <strong>books</strong> on the subject"<br>
+    <strong>答案：books</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"inspired by ______ about Chinese art that she started collecting in 1915"（受她1915年开始收集的关于中国艺术的______启发），原文说"acquired the first of her many <strong>books</strong> on the subject"（买了第一本关于这个主题的书）。关键点：① "started collecting" = "acquired the first of her many"（收集的第一本）；② "about Chinese art" = "on the subject"（subject 指前面的 Chinese art）。<strong>代词"the subject"是这道题的坑</strong>——要知道它指代的是 Chinese art 才能定位。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> still interested in art and <strong>______</strong>
+    <div class="trace"><strong>原文对应：</strong>"her love of painting, printmaking and <strong>travel</strong> continued" → 除了艺术还热爱 travel。<br>
+    <strong>答案：travel</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"still interested in art and ______"（仍然对艺术和______感兴趣），原文说"her love of painting, printmaking and <strong>travel</strong> continued"（她对绘画、版画和旅行的热爱持续着）。painting + printmaking = art（艺术这个大范畴），travel 就是剩下的那个并列项。<strong>这种题考并列结构的识别能力：</strong>原文三个并列（A, B and C），题目把它分成两组（art = A+B, 空 = C）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> worked for nearly six decades, making more than <strong>______</strong> artworks
+    <div class="trace"><strong>原文对应：</strong>"she had produced over <strong>400</strong> paintings and prints"<br>
+    <strong>答案：400</strong></div>
+    <div class="explain"><strong>讲解：</strong>题目说"worked for nearly six decades, making more than ______ artworks"（工作了近六十年，创作了超过______件作品），原文说"produced over 400 paintings and prints"（创作了400多幅绘画和版画）。nearly six decades = career spanning almost 60 years（文章最后一段也有），more than = over。<strong>数字题在雅思笔记填空中反而是最简单的：</strong>数字基本不会变，找到数字附近的关键词就对了。注意题目说"artworks"不是"paintings and prints"，但意思一样。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">艺术风格与审美</div>
+  <table class="vocab-table">
+    <tr><td class="en">vibrant <span class="ipa">/ˈvaɪbrənt/</span> <span class="pos">adj.</span></td><td class="cn">充满活力的</td></tr>
+    <tr><td class="en">delighted <span class="ipa">/dɪˈlaɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">使欢喜</td></tr>
+    <tr><td class="en">aesthetic <span class="ipa">/iːsˈθetɪk/</span> <span class="pos">adj.</span></td><td class="cn">美学的</td></tr>
+    <tr><td class="en">depicted <span class="ipa">/dɪˈpɪktɪd/</span> <span class="pos">v.</span></td><td class="cn">描绘</td></tr>
+    <tr><td class="en">naturalism <span class="ipa">/ˈnætʃrəlɪzəm/</span> <span class="pos">n.</span></td><td class="cn">自然主义</td></tr>
+    <tr><td class="en">decorative <span class="ipa">/ˈdekərətɪv/</span> <span class="pos">adj.</span></td><td class="cn">装饰性的</td></tr>
+  </table>
+
+  <div class="vocab-group">版画与创作技法</div>
+  <table class="vocab-table">
+    <tr><td class="en">printmaking <span class="pos">n.</span></td><td class="cn">版画制作</td></tr>
+    <tr><td class="en">compact <span class="ipa">/kəmˈpækt/</span> <span class="pos">adj.</span></td><td class="cn">紧凑的</td></tr>
+    <tr><td class="en">elaborate <span class="ipa">/ɪˈlæbərət/</span> <span class="pos">adj.</span></td><td class="cn">精细的</td></tr>
+    <tr><td class="en">repetitions <span class="ipa">/ˌrepəˈtɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">重复</td></tr>
+    <tr><td class="en">stencilling <span class="ipa">/ˈstensəlɪŋ/</span> <span class="pos">n.</span></td><td class="cn">模板印刷</td></tr>
+  </table>
+
+  <div class="vocab-group">植物与风景</div>
+  <table class="vocab-table">
+    <tr><td class="en">native flora <span class="pos">n.</span></td><td class="cn">本土植物</td></tr>
+    <tr><td class="en">exotic species <span class="pos">n.</span></td><td class="cn">外来品种</td></tr>
+    <tr><td class="en">rugged <span class="ipa">/ˈrʌɡɪd/</span> <span class="pos">adj.</span></td><td class="cn">崎岖的</td></tr>
+    <tr><td class="en">bush <span class="ipa">/bʊʃ/</span> <span class="pos">n.</span></td><td class="cn">灌木丛</td></tr>
+    <tr><td class="en">abundance <span class="ipa">/əˈbʌndəns/</span> <span class="pos">n.</span></td><td class="cn">丰富、大量</td></tr>
+  </table>
+
+  <div class="vocab-group">原住民艺术与文化</div>
+  <table class="vocab-table">
+    <tr><td class="en">prompted <span class="ipa">/ˈprɒmptɪd/</span> <span class="pos">v.</span></td><td class="cn">激发、促使</td></tr>
+    <tr><td class="en">Aboriginal rock engravings <span class="pos">n.</span></td><td class="cn">原住民岩刻</td></tr>
+    <tr><td class="en">Aboriginal <span class="ipa">/ˌæbəˈrɪdʒənl/</span> <span class="pos">adj.</span></td><td class="cn">原住民的</td></tr>
+    <tr><td class="en">prominent <span class="ipa">/ˈprɒmɪnənt/</span> <span class="pos">adj.</span></td><td class="cn">突出的</td></tr>
+    <tr><td class="en">Dreamtime <span class="pos">n.</span></td><td class="cn">梦幻时代</td></tr>
+  </table>
+
+  <div class="vocab-group">生涯与成就</div>
+  <table class="vocab-table">
+    <tr><td class="en">spanning <span class="ipa">/ˈspænɪŋ/</span> <span class="pos">v.</span></td><td class="cn">横跨</td></tr>
+    <tr><td class="en">extraordinary <span class="ipa">/ɪkˈstrɔːdɪnəri/</span> <span class="pos">adj.</span></td><td class="cn">非凡的</td></tr>
+    <tr><td class="en">commitment <span class="ipa">/kəˈmɪtmənt/</span> <span class="pos">n.</span></td><td class="cn">奉献</td></tr>
+  </table>
+
+  <div class="vocab-group">其他重要表达</div>
+  <table class="vocab-table">
+    <tr><td class="en">rehabilitation <span class="ipa">/ˌriːəˌbɪlɪˈteɪʃn/</span> <span class="pos">n.</span></td><td class="cn">康复</td></tr>
+    <tr><td class="en">clustered <span class="ipa">/ˈklʌstəd/</span> <span class="pos">adj.</span></td><td class="cn">聚集的</td></tr>
+    <tr><td class="en">fusion <span class="ipa">/ˈfjuːʒn/</span> <span class="pos">n.</span></td><td class="cn">融合</td></tr>
+  </table>
+
+  <p style="text-align:center;font-size:11px;color:#a09888;letter-spacing:1px;margin-top:16px;">PenguinBear English · 张老师</p>
+</div>
+
+</body>
+</html>

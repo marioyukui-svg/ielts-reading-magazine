@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Brief History of Tea · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 1 期</div>
+  <div class="main-title">A Brief History of Tea</div>
+  <div class="main-sub">茶叶简史</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    一片叶子偶然落进开水，一个科学家皇帝喝下了第一杯。<br>
+    从禅宗寺院到日本茶道，从荷兰贵族到俄国骆驼商队。<br>
+    五千年后，全世界都坐了下来。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 偶然的发现</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">A</span> The story of tea began in <span class="hl-en">ancient</span> China over 5,000 years ago.</div>
+    <div class="bilingual-cn">茶的故事始于<span class="hl-cn">古老</span>的中国，五千多年前。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">According to legend, the Emperor Shen Nung was a skilled ruler, creative scientist and <span class="hl-en">patron</span> of the arts.</div>
+    <div class="bilingual-cn">根据传说，神农皇帝是一位精明的统治者、有创意的科学家和艺术的<span class="hl-cn">赞助人</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">His <span class="hl-en">far-sighted edicts</span> required, among other things, that all drinking water be boiled as a <span class="hl-en">hygienic</span> precaution.</div>
+    <div class="bilingual-cn">他有远见的法令要求，所有饮用水必须煮沸作为<span class="hl-cn">卫生</span>预防措施。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">One summer day, while visiting a distant region of his <span class="hl-en">realm</span>, he and the court stopped to rest.</div>
+    <div class="bilingual-cn">一个夏日，他巡视到远方<span class="hl-cn">疆域</span>时，和随从停下来休息。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In accordance with his ruling, the servants began to boil water for the court to drink.</div>
+    <div class="bilingual-cn">按照他的规定，仆人们开始为大家烧水。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Dried leaves from a nearby bush fell into the boiling water, and as the leaves <span class="hl-en">infused</span> the water turned brown.</div>
+    <div class="bilingual-cn">附近灌木上的干叶子掉进了沸水中，叶子浸泡后水变成了棕色。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">As a scientist, the Emperor was <span class="hl-en">intrigued</span> by the new liquid, drank some, and found it very <span class="hl-en">refreshing</span>. And so, according to legend, tea was created.</div>
+    <div class="bilingual-cn">作为一个科学家，皇帝被新液体<span class="hl-cn">勾起好奇心</span>，尝了一口，觉得非常<span class="hl-cn">提神</span>。就这样，根据传说，茶诞生了。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 茶与宗教</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">B</span> Tea consumption spread throughout Chinese culture. The first <span class="hl-en">definitive</span> book was written on tea—a book reflecting Zen Buddhist philosophy—1,200 years ago.</div>
+    <div class="bilingual-cn">饮茶遍及中国文化。1200年前，第一本关于茶的权威著作写成了一本反映禅宗哲学的书。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The first tea seeds were brought to Japan by a returning Buddhist priest, who had seen the value of tea in enhancing <span class="hl-en">meditation</span>. As a result, he is known as the "Father of Tea" in Japan.</div>
+    <div class="bilingual-cn">第一批茶种由一位回国的佛教僧侣带到日本，他看到了茶在促进冥想中的价值。因此他在日本被称为"茶之父"。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Because of this early association, tea in Japan has always been <span class="hl-en">linked</span> with Zen Buddhism. Tea received the Japanese Emperor's support almost instantly and spread rapidly from the royal court and <span class="hl-en">monasteries</span> to other sections of society.</div>
+    <div class="bilingual-cn">由于这种早期的关联，茶在日本一直与禅宗联系在一起。茶几乎立即获得了日本天皇的支持，从宫廷和寺庙迅速传播到社会其他阶层。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 日本茶道</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">C</span> Tea was <span class="hl-en">elevated</span> to an art form in the Japanese tea ceremony, in which <span class="hl-en">supreme</span> importance is given to making tea in the most perfect, most polite, most graceful manner possible.</div>
+    <div class="bilingual-cn">茶在日本茶道中被<span class="hl-cn">提升</span>为一种艺术形式，其中以最完美、最礼貌、最优美的方式泡茶被赋予至高无上的重要性。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Such a purity of expression prompted the creation of a particular form of <span class="hl-en">architecture</span> for tea houses, duplicating the simplicity of a forest cottage.</div>
+    <div class="bilingual-cn">这种表达的纯粹性催生了一种特定形式的茶室<span class="hl-cn">建筑</span>，复制了森林小屋的简朴。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The <span class="hl-en">geishas</span> began to specialise in the presentation of the tea ceremony. However, the purity of the original concept was lost, and the ceremony became corrupted, boisterous and highly <span class="hl-en">embellished</span>.</div>
+    <div class="bilingual-cn">艺伎开始专门从事茶道的呈现。但原始概念的纯粹性丧失了，茶道变得腐化、喧闹和过度<span class="hl-cn">修饰</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Efforts were then made to return to the earlier simplicity. In the 15th and 16th centuries, tea was viewed as the ultimate gift. Even <span class="hl-en">warlords</span> paused for tea before battles.</div>
+    <div class="bilingual-cn">后来人们努力回归早期的简朴。在15和16世纪，茶被视为终极礼物。就连军阀在战前也会停下来喝茶。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 欧洲初闻</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">D</span> While tea was at this high level of development in parts of Asia, information concerning the then-<span class="hl-en">unknown</span> <span class="hl-en">beverage</span> began to <span class="hl-en">filter</span> back to Europe.</div>
+    <div class="bilingual-cn">当茶在亚洲部分地区发展到如此高度时，关于这种当时尚不为人知的饮料的信息开始<span class="hl-cn">传回</span>欧洲。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Earlier traders had mentioned it, but were unclear as to whether tea should be eaten or drunk.</div>
+    <div class="bilingual-cn">早期的商人提过它，但不清楚茶应该是吃还是喝。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The first European to personally <span class="hl-en">encounter</span> tea and write about it was Portuguese—Portugal, with her technologically advanced navy, had been successful in gaining the first right of trade with China.</div>
+    <div class="bilingual-cn">第一个亲自<span class="hl-cn">遇到</span>茶并写下记载的欧洲人是葡萄牙人——葡萄牙凭借技术先进的海军，成功获得了与中国的第一份贸易权。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 茶叶抵达欧洲</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">E</span> Tea finally arrived in Europe in the 16th century, brought to Holland by the country's navy, and became very <span class="hl-en">fashionable</span> in the Dutch capital.</div>
+    <div class="bilingual-cn">茶终于在16世纪抵达欧洲，由荷兰海军带到荷兰，在海牙变得非常<span class="hl-cn">时尚</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This was due in part to tea being very <span class="hl-en">expensive</span> (over $100 per pound), which immediately made it the <span class="hl-en">domain</span> of the wealthy.</div>
+    <div class="bilingual-cn">部分原因是茶非常昂贵（每磅超过100美元），这立即将其变成了富人的领地。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Slowly, as the amount of tea imported increased, the price fell, and by 1675 it was <span class="hl-en">available</span> in common food shops throughout Holland.</div>
+    <div class="bilingual-cn">随着茶叶进口量的增加，价格逐渐下降，到1675年，全荷兰的普通食品店都能买到茶了。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 好还是坏？</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">F</span> As the <span class="hl-en">consumption</span> of tea increased <span class="hl-en">dramatically</span> in Dutch society, doctors and university authorities in Holland argued as to its benefits or drawbacks.</div>
+    <div class="bilingual-cn">随着茶在荷兰社会的消费急剧增加，荷兰的医生和大学权威们就它的益处和坏处展开了争论。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The public largely <span class="hl-en">ignored</span> the scholarly debate and continued to enjoy their new beverage, though the <span class="hl-en">controversy</span> lasted from 1635 to roughly 1657.</div>
+    <div class="bilingual-cn">公众基本<span class="hl-cn">忽略了</span>学术争论，继续享用他们的新饮料，尽管争议从1635年持续到大约1657年。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Throughout this period, France and Holland led Europe in the use of tea.</div>
+    <div class="bilingual-cn">在整个时期，法国和荷兰在茶叶消费方面领先欧洲。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · 时尚的起落</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">G</span> As the <span class="hl-en">craze</span> for all things <span class="hl-en">oriental</span> swept through Europe, tea became part of everyday life. Adding milk to the drink was first mentioned in 1680.</div>
+    <div class="bilingual-cn">随着对所有东方事物的狂热席卷欧洲，茶成为日常生活的一部分。1680年首次提到在茶中加奶。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Around that time, Dutch inns provided the first restaurant service of tea. The Dutchman would prepare tea for himself and his friends outside in the inn garden.</div>
+    <div class="bilingual-cn">大约那时，荷兰旅馆提供了最早的餐厅茶饮服务。荷兰人会在旅馆花园里为自己和朋友泡茶。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tea remained popular in France for only about fifty years, being <span class="hl-en">replaced</span> by a preference for wine, chocolate and exotic coffees.</div>
+    <div class="bilingual-cn">茶在法国流行了仅约五十年，便被对葡萄酒、巧克力和异国咖啡的偏好所<span class="hl-cn">取代</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tea was introduced into England in 1660 by King Charles II and his Portuguese queen, who were both confirmed tea drinkers. Tea <span class="hl-en">mania</span> swept across England.</div>
+    <div class="bilingual-cn">茶于1660年由查理二世国王和他的葡萄牙王后引入英国，他们都是忠实的茶饮者。茶狂热席卷了英格兰。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">By 1708, tea importation had risen to thirteen times the 1699 level. Tea was drunk by all levels of society.</div>
+    <div class="bilingual-cn">到1708年，茶叶进口量已升至1699年的十三倍。社会各阶层都喝茶。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">H段 · 俄国的骆驼商队</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">H</span> Russian interest in tea began as early as 1618, when the Chinese embassy in Moscow <span class="hl-en">presented</span> several chests of tea to the Emperor, Czar Alexis.</div>
+    <div class="bilingual-cn">俄罗斯对茶的兴趣早在1618年就开始了，当时中国驻莫斯科大使馆向沙皇阿列克谢赠送了几箱茶。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Later, a trade <span class="hl-en">treaty</span> between Russia and China allowed caravans to cross back and forth freely between the two countries.</div>
+    <div class="bilingual-cn">后来，俄中贸易条约允许商队自由往返两国之间。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Still, the journey was not easy. The average caravan consisted of 200 to 300 camels, and the 18,000-kilometre trip took over 16 months to complete.</div>
+    <div class="bilingual-cn">然而，旅途并不轻松。平均商队由200到300头骆驼组成，18000公里的行程耗时超过16个月。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Eventually, however, tea became—as it still is—one of the most popular drinks in the country.</div>
+    <div class="bilingual-cn">但最终，茶成为了——至今仍然是——该国最受欢迎的饮料之一。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">ancient <span class="ipa">/ˈeɪnʃənt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 古老的</p>
+  <div class="word-use">
+    "The story of tea began in <strong>ancient</strong> China over 5,000 years ago."<br>
+    <span class="cn">茶的故事始于古老的中国，五千多年前。</span>
+  </div>
+  <p>ancient = 非常古老的（通常指上千年前）。反义词 modern / contemporary。ancient civilisation（古文明）、ancient history（古代史）。注意不要和 antique（古董的）混淆。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very old → "We studied ancient Egypt in history class."</p>
+  </div>
+  <div class="gen-quote">你见过最 ancient 的东西是什么？博物馆里的青铜器？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">intrigued <span class="ipa">/ɪnˈtriːɡd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 被勾起好奇心的</p>
+  <div class="word-use">
+    "As a scientist, the Emperor was <strong>intrigued</strong> by the new liquid."<br>
+    <span class="cn">作为一个科学家，皇帝被新液体勾起了好奇心。</span>
+  </div>
+  <p>intrigue 原意"阴谋/密谋"，be intrigued by = 被……激起好奇心/兴趣。比 interested 更强烈——有一种"被吸引了、想要弄清楚"的感觉。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very curious about → "I was intrigued by the strange noise coming from the box."</p>
+  </div>
+  <div class="gen-quote">最近有什么事让你 intrigued？比如一个新发现？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">elevated <span class="ipa">/ˈelɪveɪtɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 提升、抬高</p>
+  <div class="word-use">
+    "Tea was <strong>elevated</strong> to an art form in the Japanese tea ceremony."<br>
+    <span class="cn">茶在日本茶道中被提升为一种艺术形式。</span>
+  </div>
+  <p>e（向上）+ lev（升）+ ate = 举起来。茶不只是喝的东西——在日本被 elevated to an art form（提升为艺术形式）。"提升到……的高度"这个用法很实用：elevate to a higher level / elevated status。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">raise to a higher level → "The poem elevated ordinary words into something beautiful."</p>
+  </div>
+  <div class="gen-quote">你觉得什么日常事物被 elevated to an art form？比如咖啡拉花？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">fashionable <span class="ipa">/ˈfæʃnəbl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 时尚的</p>
+  <div class="word-use">
+    "Tea arrived in Holland and became very <strong>fashionable</strong> in the Dutch capital."<br>
+    <span class="cn">茶抵达荷兰，在海牙变得非常时尚。</span>
+  </div>
+  <p>fashion（时尚）+ able（能够）。茶的传播史也是一部"时尚史"——从荷兰贵族到英国全民狂热。有趣的对比：法国只流行了50年就被酒和咖啡取代了，英国却一直狂热。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">popular at a particular time → "Taylor Swift's new style became very fashionable."</p>
+  </div>
+  <div class="gen-quote">你觉得现在什么最 fashionable？洞洞鞋？oversize T恤？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">filter <span class="ipa">/ˈfɪltə(r)/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 过滤、传回</p>
+  <div class="word-use">
+    "Information concerning the then-unknown beverage began to <strong>filter</strong> back to Europe."<br>
+    <span class="cn">关于这种当时尚不为人知的饮料的信息开始传回欧洲。</span>
+  </div>
+  <p>filter 原意"过滤"——像水通过滤纸一样"慢慢渗透"。文中 filter back to Europe = 信息一点点地、零散地传回欧洲，而不是一下子传遍。这个用法很生动。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">slowly come through → "News of the discovery filtered out to the public."</p>
+  </div>
+  <div class="gen-quote">信息是怎么 filter 到你这里的？比如学校里的消息怎么传到你耳朵里？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">茶叶传播路线图</div>
+
+  <p>这篇文章按地理顺序讲茶的传播，记住这条路线就记住了结构：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">China</strong> — 起源地（A段）</p>
+    <p><strong style="color:#5a7a4a;">Japan</strong> — 僧侣带回，茶道诞生（B-C段）</p>
+    <p><strong style="color:#5a7a4a;">Portugal</strong> — 第一个遇到茶的欧洲人（D段）</p>
+    <p><strong style="color:#5a7a4a;">Holland</strong> — 第一个进口茶叶的欧洲国家（E-F段）</p>
+    <p><strong style="color:#5a7a4a;">France / England</strong> — 流行与狂热（G段）</p>
+    <p><strong style="color:#5a7a4a;">Russia</strong> — 骆驼商队，艰难运送（H段）</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">starts in / brought to / first to see / first to ship / got popular / carried by camels</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">茶的时尚周期</div>
+
+  <p>茶在各国经历了不同的命运——这些关键词描述了它的社会角色变化：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">meditation</strong> — 冥想：茶在日本帮助禅修</p>
+    <p><strong style="color:#5a7a4a;">ceremony</strong> — 仪式：日本茶道</p>
+    <p><strong style="color:#5a7a4a;">luxury</strong> — 奢侈品：在荷兰只有富人喝得起</p>
+    <p><strong style="color:#5a7a4a;">debate</strong> — 争议：医生争论好坏</p>
+    <p><strong style="color:#5a7a4a;">craze</strong> — 狂热：英国全民喝茶</p>
+    <p><strong style="color:#5a7a4a;">replaced</strong> — 取代：在法国被酒和咖啡取代</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">quiet thinking / special way of making / very expensive / people arguing about it / everyone wants it / pushed out by something else</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · In accordance with... 按照……</h4>
+    <p><strong>原文：</strong>"In accordance with his ruling, the servants began to boil water for the court to drink."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> In accordance with + 规定/法律 + 主语 + 动作</p>
+    <p>"In accordance with" = 按照/根据。比 "according to" 更正式，常用于法律、规章等语境。前面说要喝开水，后面仆人就开始烧水——因为皇帝有令。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "In accordance with school policy, all students must wear uniforms."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · was elevated to... 被提升为……</h4>
+    <p><strong>原文：</strong>"Tea was elevated to an art form in the Japanese tea <span class="hl-en">ceremony</span>, in which supreme importance is given to making tea in the most perfect, most polite, most graceful, most charming manner possible."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A be elevated to + 新地位 + in which + 详细描述</p>
+    <p>四个"most + 形容词"并列：most perfect, most polite, most graceful, most charming——用排比强调茶道的极致追求。in which = in the tea ceremony，引导定语从句说明仪式中的标准。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The simple act of pouring water was elevated to a ritual in the traditional tea ceremony."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · This was due in part to... 部分原因是……</h4>
+    <p><strong>原文：</strong>"This was due in part to tea being very expensive (over $100 per pound), which immediately made it the domain of the wealthy."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> This was due in part to + 原因 + which + 结果</p>
+    <p>"due in part to" = 部分归因于。"the domain of" = ……的领域/专属范围。茶因为贵到每磅100美元，所以成了富人的domain。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The success of the film was due in part to its stunning visual effects, which attracted audiences worldwide."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · As the consumption... increased dramatically, ... argued as to its benefits or drawbacks</h4>
+    <p><strong>原文：</strong>"As the consumption of tea increased dramatically in Dutch society, doctors and university authorities in Holland argued as to its benefits or drawbacks."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> As + 现象 + increased dramatically + 专家 + argued as to + 争议点</p>
+    <p>"as to" = 关于/至于。"benefits or drawbacks" = 益处还是坏处 = 好还是不好。这个结构是"当……大幅增长时，……开始争论……"。常用在描述伴随变化而引发的争议。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "As the use of social media increased dramatically, educators began to argue as to its benefits or drawbacks for young people."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · ...the 18,000-kilometre trip took over 16 months to complete</h4>
+    <p><strong>原文：</strong>"The average caravan consisted of 200 to 300 camels, and the 18,000-kilometre trip took over 16 months to complete."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A consisted of + 数量 + 名词 + and + the + 距离 + took + 时间 + to complete</p>
+    <p>两个数字对比很有冲击力：200-300头骆驼、18000公里、16个月。用具体数据让读者直观感受到运茶的艰难。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The team consisted of 12 researchers, and the 3,000-kilometre expedition took over six months to complete."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–8 · 段落标题匹配</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Choose the correct heading for each paragraph from the list (i–x).</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Paragraph A
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      i Not enough tea　ii Religious objections　iii In/out of fashion<br>
+      iv Tea and religion　v A luxury item　vi News reaches another continent<br>
+      vii Good or bad?　viii A chance discovery　ix Tea-making ritual　x Difficulties importing
+    </div>
+    <div class="trace"><strong>答案：viii</strong> A chance discovery</div>
+    <div class="explain"><strong>讲解：</strong>A段讲神农皇帝的故事——叶子偶然掉进开水，他好奇尝试，茶由此诞生。a chance discovery = 偶然的发现，正是"叶子落进开水"这个意外。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Paragraph B
+    <div class="trace"><strong>答案：iv</strong> A connection between tea and religion</div>
+    <div class="explain"><strong>讲解：</strong>B段的核心是茶与禅宗的关系——关于茶的第一本书反映禅宗哲学，僧侣把茶种带到日本，茶在日本一直与禅宗联系在一起。iv = tea and religion。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Paragraph C
+    <div class="trace"><strong>答案：ix</strong> Tea-making as a ritual</div>
+    <div class="explain"><strong>讲解：</strong>C段讲日本茶道——茶被提升为艺术形式，有专门的茶室建筑、艺伎表演茶道。ix = tea-making as a ritual（泡茶成为一种仪式），完全匹配。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Paragraph D
+    <div class="trace"><strong>答案：vi</strong> News of tea reaches another continent</div>
+    <div class="explain"><strong>讲解：</strong>D段讲茶在亚洲高度发展时，信息开始传回欧洲（filter back to Europe）。vi = news of tea reaches another continent（茶的消息传到另一个大陆）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Paragraph E
+    <div class="trace"><strong>答案：v</strong> A luxury item</div>
+    <div class="explain"><strong>讲解：</strong>E段讲茶抵达欧洲后非常昂贵（over $100 per pound），因此成为富人的专属品（domain of the wealthy）。v = a luxury item（奢侈品）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Paragraph F
+    <div class="trace"><strong>答案：vii</strong> Is tea a good or a bad thing?</div>
+    <div class="explain"><strong>讲解：</strong>F段讲医生和大学权威争论茶的益处和坏处（benefits or drawbacks），持续了22年。vii = is tea a good or a bad thing?（茶是好还是坏？）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> Paragraph G
+    <div class="trace"><strong>答案：iii</strong> In – and sometimes out – of fashion</div>
+    <div class="explain"><strong>讲解：</strong>G段讲茶在各国流行情况的起落——在法国流行50年后被取代（out of fashion），在英国却掀起狂热（in fashion）。iii = in — and sometimes out — of fashion。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Paragraph H
+    <div class="trace"><strong>答案：x</strong> Difficulties in importing tea</div>
+    <div class="explain"><strong>讲解：</strong>H段讲俄国通过骆驼商队运茶——200-300头骆驼、18000公里、16个月。x = difficulties in importing tea（进口茶叶的困难）。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 9–13 · 国家匹配</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Match each statement with the correct country, A–G.</p>
+  <p style="font-size:12px;color:#8a9a7a;margin-bottom:4px;">A China　B Japan　C Portugal　D Holland　E France　F England　G Russia</p>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Claims that tea might be harmful failed to affect its popularity.
+    <div class="trace"><strong>原文对应：</strong>F段：荷兰的医生和大学争论茶的利弊（1635–1657），"The public largely ignored the scholarly debate"<br>
+    <strong>答案：D</strong> Holland</div>
+    <div class="explain"><strong>讲解：</strong>Claims that tea might be harmful = doctors argued as to its benefits or drawbacks。failed to affect its popularity = the public largely ignored the debate。这是荷兰发生的事，所以是Holland。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Tea lost favour to other drinks.
+    <div class="trace"><strong>原文对应：</strong>G段："Tea remained popular in France for only about fifty years, being replaced by a preference for wine, chocolate and exotic coffees."<br>
+    <strong>答案：E</strong> France</div>
+    <div class="explain"><strong>讲解：</strong>lost favour = was replaced by other drinks。茶在法国只流行了约50年，被葡萄酒、巧克力和异国咖啡取代。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Special buildings were constructed in which to drink tea.
+    <div class="trace"><strong>原文对应：</strong>C段："the creation of a particular form of architecture for tea houses"<br>
+    <strong>答案：B</strong> Japan</div>
+    <div class="explain"><strong>讲解：</strong>Special buildings = a particular form of architecture for tea houses。日本茶道催生了专门的茶室建筑。注意这发生在日本，不是荷兰或英国。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Animals were involved in importing tea.
+    <div class="trace"><strong>原文对应：</strong>H段："The average caravan consisted of 200 to 300 camels"<br>
+    <strong>答案：G</strong> Russia</div>
+    <div class="explain"><strong>讲解：</strong>Animals = camels。俄国用骆驼商队运茶（200-300头）。其他国家的茶是海运，只有俄国是通过陆地骆驼商队。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> A ruler's specialist knowledge led to an interest in tea.
+    <div class="trace"><strong>原文对应：</strong>A段：神农皇帝是"a skilled ruler, creative scientist"——"As a scientist, the Emperor was intrigued by the new liquid"<br>
+    <strong>答案：A</strong> China</div>
+    <div class="explain"><strong>讲解：</strong>ruler's specialist knowledge = 皇帝作为科学家的专业知识（scientist）。led to an interest in tea = was intrigued by the new liquid。这发生在中国的神农皇帝身上。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">起源与文化</div>
+  <table class="vocab-table">
+    <tr><td class="en">ancient <span class="ipa">/ˈeɪnʃənt/</span> <span class="pos">adj.</span></td><td class="cn">古老的</td></tr>
+    <tr><td class="en">patron <span class="ipa">/ˈpeɪtrən/</span> <span class="pos">n.</span></td><td class="cn">赞助人</td></tr>
+    <tr><td class="en">hygienic <span class="ipa">/haɪˈdʒiːnɪk/</span> <span class="pos">adj.</span></td><td class="cn">卫生的</td></tr>
+    <tr><td class="en">realm <span class="ipa">/relm/</span> <span class="pos">n.</span></td><td class="cn">疆域</td></tr>
+    <tr><td class="en">intrigued <span class="ipa">/ɪnˈtriːɡd/</span> <span class="pos">adj.</span></td><td class="cn">被吸引的</td></tr>
+    <tr><td class="en">refreshing <span class="ipa">/rɪˈfreʃɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">提神的</td></tr>
+    <tr><td class="en">far-sighted edicts <span class="pos">phr.</span></td><td class="cn">有远见的法令</td></tr>
+    <tr><td class="en">infused <span class="ipa">/ɪnˈfjuːzd/</span> <span class="pos">v.</span></td><td class="cn">浸泡</td></tr>
+    <tr><td class="en">definitive <span class="ipa">/dɪˈfɪnətɪv/</span> <span class="pos">adj.</span></td><td class="cn">权威的、确定的</td></tr>
+    <tr><td class="en">meditation <span class="ipa">/ˌmedɪˈteɪʃn/</span> <span class="pos">n.</span></td><td class="cn">冥想</td></tr>
+    <tr><td class="en">linked <span class="ipa">/lɪŋkt/</span> <span class="pos">v.</span></td><td class="cn">联系</td></tr>
+    <tr><td class="en">monasteries <span class="ipa">/ˈmɒnəstəriz/</span> <span class="pos">n.</span></td><td class="cn">寺庙</td></tr>
+  </table>
+
+  <div class="vocab-group">日本茶道</div>
+  <table class="vocab-table">
+    <tr><td class="en">elevated <span class="ipa">/ˈelɪveɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">提升</td></tr>
+    <tr><td class="en">architecture <span class="ipa">/ˈɑːkɪtektʃə(r)/</span> <span class="pos">n.</span></td><td class="cn">建筑</td></tr>
+    <tr><td class="en">embellished <span class="ipa">/ɪmˈbelɪʃt/</span> <span class="pos">adj.</span></td><td class="cn">过度修饰的</td></tr>
+    <tr><td class="en">ceremony <span class="ipa">/ˈserəməni/</span> <span class="pos">n.</span></td><td class="cn">仪式</td></tr>
+    <tr><td class="en">supreme <span class="ipa">/suːˈpriːm/</span> <span class="pos">adj.</span></td><td class="cn">至高的</td></tr>
+    <tr><td class="en">geishas <span class="ipa">/ˈɡeɪʃəz/</span> <span class="pos">n.</span></td><td class="cn">艺伎</td></tr>
+    <tr><td class="en">warlords <span class="ipa">/ˈwɔːlɔːdz/</span> <span class="pos">n.</span></td><td class="cn">军阀</td></tr>
+  </table>
+
+  <div class="vocab-group">欧洲贸易</div>
+  <table class="vocab-table">
+    <tr><td class="en">filter <span class="ipa">/ˈfɪltə(r)/</span> <span class="pos">v.</span></td><td class="cn">传回</td></tr>
+    <tr><td class="en">encounter <span class="ipa">/ɪnˈkaʊntə(r)/</span> <span class="pos">v.</span></td><td class="cn">遇到</td></tr>
+    <tr><td class="en">unknown <span class="ipa">/ˌʌnˈnəʊn/</span> <span class="pos">adj.</span></td><td class="cn">未知的</td></tr>
+    <tr><td class="en">beverage <span class="ipa">/ˈbevərɪdʒ/</span> <span class="pos">n.</span></td><td class="cn">饮料</td></tr>
+    <tr><td class="en">expensive <span class="ipa">/ɪkˈspensɪv/</span> <span class="pos">adj.</span></td><td class="cn">昂贵的</td></tr>
+    <tr><td class="en">domain <span class="ipa">/dəˈmeɪn/</span> <span class="pos">n.</span></td><td class="cn">领域、专属范围</td></tr>
+    <tr><td class="en">available <span class="ipa">/əˈveɪləbl/</span> <span class="pos">adj.</span></td><td class="cn">可获得的</td></tr>
+    <tr><td class="en">consumption <span class="ipa">/kənˈsʌmpʃn/</span> <span class="pos">n.</span></td><td class="cn">消费</td></tr>
+    <tr><td class="en">dramatically <span class="ipa">/drəˈmætɪkli/</span> <span class="pos">adv.</span></td><td class="cn">急剧地</td></tr>
+    <tr><td class="en">controversy <span class="ipa">/ˈkɒntrəvɜːsi/</span> <span class="pos">n.</span></td><td class="cn">争议</td></tr>
+    <tr><td class="en">fashionable <span class="ipa">/ˈfæʃnəbl/</span> <span class="pos">adj.</span></td><td class="cn">时尚的</td></tr>
+    <tr><td class="en">ignored <span class="ipa">/ɪɡˈnɔːd/</span> <span class="pos">v.</span></td><td class="cn">忽略</td></tr>
+    <tr><td class="en">replaced <span class="ipa">/rɪˈpleɪst/</span> <span class="pos">v.</span></td><td class="cn">取代</td></tr>
+    <tr><td class="en">craze <span class="ipa">/kreɪz/</span> <span class="pos">n.</span></td><td class="cn">狂热</td></tr>
+    <tr><td class="en">oriental <span class="ipa">/ˌɔːriˈentl/</span> <span class="pos">adj.</span></td><td class="cn">东方的</td></tr>
+    <tr><td class="en">mania <span class="ipa">/ˈmeɪniə/</span> <span class="pos">n.</span></td><td class="cn">狂热</td></tr>
+  </table>
+
+  <div class="vocab-group">运输与传播</div>
+  <table class="vocab-table">
+    <tr><td class="en">presented <span class="ipa">/prɪˈzentɪd/</span> <span class="pos">v.</span></td><td class="cn">赠送</td></tr>
+    <tr><td class="en">treaty <span class="ipa">/ˈtriːti/</span> <span class="pos">n.</span></td><td class="cn">条约</td></tr>
+    <tr><td class="en">caravan <span class="ipa">/ˈkærəvæn/</span> <span class="pos">n.</span></td><td class="cn">商队</td></tr>
+    <tr><td class="en">consisted of <span class="pos">phr.</span></td><td class="cn">由……组成</td></tr>
+    <tr><td class="en">camels <span class="ipa">/ˈkæmlz/</span> <span class="pos">n.</span></td><td class="cn">骆驼</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

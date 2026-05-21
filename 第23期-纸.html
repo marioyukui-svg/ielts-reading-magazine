@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Origin of Paper · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 23 期</div>
+  <div class="main-title">The Origin of Paper</div>
+  <div class="main-sub">纸的起源</div>
+  <div class="badge">雅思阅读 · 难度 中低</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    埃及人用芦苇写字，欧洲人用羊皮——一本书要300只羊。<br>
+    一个中国官员把树皮和破布捣碎，晒干，纸诞生了。<br>
+    阿拉伯人从俘虏那里学到了手艺，一路传到欧洲，改变了世界。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 埃及纸莎草</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> The word paper <span class="hl-en">derives</span> from the Greek term for the ancient Egyptian writing material called papyrus.</div>
+    <div class="bilingual-cn">Paper这个词<span class="hl-cn">派生</span>自古希腊语中指古埃及书写材料 papyrus 的词。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In about 2400 BC, the Egyptians discovered how to make a writing surface out of papyrus, a type of reed that grows along waterways.</div>
+    <div class="bilingual-cn">约公元前2400年，埃及人发现了如何用纸莎草制作书写表面，纸莎草是一种沿水道生长的芦苇。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The Egyptians cut the plant into <span class="hl-en">strips</span> which they softened in water. Papyrus was cross-woven into a mat and then <span class="hl-en">pounded</span> into a hard, thin sheet.</div>
+    <div class="bilingual-cn">埃及人将植物切成<span class="hl-cn">条</span>，在水中软化。纸莎草交叉编织成席，然后<span class="hl-cn">捣</span>成坚硬的薄片。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 欧洲羊皮纸</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> As papyrus requires subtropical conditions to grow, it was not much used in Europe; instead, the main material was <span class="hl-en">parchment</span>, made from animal skin and extremely expensive.</div>
+    <div class="bilingual-cn">由于纸莎草需要亚热带条件生长，在欧洲使用不多；相反，主要材料是动物皮制成的<span class="hl-cn">羊皮纸</span>，极其昂贵。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It has been <span class="hl-en">estimated</span> that a single book written on parchment required the skins of 300 <span class="hl-en">sheep</span>.</div>
+    <div class="bilingual-cn">据<span class="hl-cn">估计</span>，一本写在羊皮纸上的书需要300只<span class="hl-cn">羊</span>的皮。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The skins had to be specially prepared by drying them and they were then <span class="hl-en">stretched</span> on a special frame.</div>
+    <div class="bilingual-cn">皮需要晾干进行特殊处理，然后在特制框架上<span class="hl-cn">拉伸</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 中国的造纸术</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Paper—made from <span class="hl-en">pulp</span>, <span class="hl-en">rags</span> and fibres of plants—seems to have been <span class="hl-en">invented</span> in China and is considered one of the Four Great Inventions of Ancient China.</div>
+    <div class="bilingual-cn">纸由<span class="hl-cn">纸浆</span>、<span class="hl-cn">破布</span>和植物纤维制成——似乎是在中国<span class="hl-cn">发明</span>的，被认为是中国古代四大发明之一。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In 105 AD, a government official named Ts'ai Lun was the first to start a papermaking <span class="hl-en">industry</span>.</div>
+    <div class="bilingual-cn">公元105年，一位名叫蔡伦的官员率先开创了造纸<span class="hl-cn">业</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Ts'ai Lun made his paper by mixing finely chopped mulberry <span class="hl-en">bark</span> and hemp rags with water, mashing the mixture flat with a stone <span class="hl-en">mortar</span>, and then pressing out the water and letting it dry in the sun.</div>
+    <div class="bilingual-cn">蔡伦将切碎的桑树<span class="hl-cn">皮</span>和麻布与水混合，用石<span class="hl-cn">臼</span>捣平，然后压出水、晒干。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 纸的早期用途</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> Previously, <span class="hl-en">documents</span> were written on bone or bamboo strips bound and rolled into <span class="hl-en">scrolls</span>, making them very heavy and <span class="hl-en">awkward</span> to transport.</div>
+    <div class="bilingual-cn">以前，<span class="hl-cn">文件</span>写在骨头或竹条上，编成<span class="hl-cn">卷轴</span>，非常重、<span class="hl-cn">不便</span>运输。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Silk was sometimes used for writing, but was too expensive. When paper was first invented, it was used for <span class="hl-en">wrapping</span> or <span class="hl-en">padding</span> protection for <span class="hl-en">delicate</span> bronze mirrors.</div>
+    <div class="bilingual-cn">丝有时用于书写，但太贵了。纸最初发明时，用于<span class="hl-cn">包裹</span>或<span class="hl-cn">衬垫</span>保护<span class="hl-cn">精致</span>的铜镜。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">During the Tang Dynasty, paper was folded and sewn into square bags to preserve tea. Tea was served from baskets with multi-coloured paper cups and paper napkins.</div>
+    <div class="bilingual-cn">唐代，纸被折叠缝成方袋保存茶叶。茶被装在篮子里，配有多彩纸杯和纸餐巾。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">During the Song Dynasty, the government produced the world's first paper money, or <span class="hl-en">banknote</span>. Paper money <span class="hl-en">bestowed</span> as gifts was wrapped in special paper <span class="hl-en">envelopes</span>.</div>
+    <div class="bilingual-cn">宋代，政府生产了世界上第一张纸币。作为礼物<span class="hl-cn">赠予</span>的纸币被包在特制纸<span class="hl-cn">信封</span>里。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 造纸术西传</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> Paper spread outside China; other cultures could not make it themselves. The Chinese were <span class="hl-en">reluctant</span> to share their secrets.</div>
+    <div class="bilingual-cn">纸传播到中国以外；其他文化自己造不出来。中国人<span class="hl-cn">不愿</span>分享秘密。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It made its push westward in 751 AD when a Chinese caravan was <span class="hl-en">captured</span> which happened to include several papermakers. They were taken away to Samarkand, which had an <span class="hl-en">abundant</span> supply of hemp and flax.</div>
+    <div class="bilingual-cn">751年造纸术向西推进，一支中国商队被<span class="hl-cn">俘虏</span>，碰巧其中有几名造纸工匠。他们被带到撒马尔罕——那里有<span class="hl-cn">充足的</span>麻和亚麻供应。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Samarkanders changed the technology. They began to prepare it in <span class="hl-en">stone</span> mills and Samarkand became an important papermaking centre.</div>
+    <div class="bilingual-cn">撒马尔罕人改变了技术。他们开始在<span class="hl-cn">石</span>磨中制备纸浆，撒马尔罕成为重要的造纸中心。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 伊朗的大规模生产</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> The rudimentary process was <span class="hl-en">refined</span>, and <span class="hl-en">bulk</span> manufacturing of paper began in Iran, where they invented a method to make a thicker sheet of paper, which helped transform papermaking from an art into an important business.</div>
+    <div class="bilingual-cn">原始的工艺得到<span class="hl-cn">改良</span>，<span class="hl-cn">批量</span>造纸在伊朗开始，他们发明了制造更厚纸张的方法，帮助造纸从一门手艺转变为重要产业。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 传入欧洲</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Gradually papermakers made their way west through the Arab world. When the <span class="hl-en">Moors</span> from North Africa <span class="hl-en">invaded</span> Spain and Portugal, they brought the technology with them, and papermaking entered Europe in the 12th century.</div>
+    <div class="bilingual-cn">造纸工匠逐渐向西穿过阿拉伯世界。当北非的<span class="hl-cn">摩尔人</span><span class="hl-cn">入侵</span>西班牙和葡萄牙时，他们带来了这项技术，造纸术在12世纪传入欧洲。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 古腾堡印刷术</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> In Europe, the preferred medium was still the smooth and <span class="hl-en">lustrous</span> parchment. The notion of paper as a practical everyday item did not occur until the 15th century, when Gutenberg perfected movable-type printing, including metal <span class="hl-en">moulds</span> and <span class="hl-en">alloys</span>, allowing the mass production of printed books.</div>
+    <div class="bilingual-cn">在欧洲，首选介质仍然是光滑<span class="hl-cn">有光泽</span>的羊皮纸。纸作为日常实用物品的概念直到15世纪才出现，古腾堡完善了活字印刷，包括金属<span class="hl-cn">模具</span>和<span class="hl-cn">合金</span>，使得印刷书籍的大规模生产成为可能。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑨段 · 原材料短缺与新发现</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑨</span> Printing technology created an ever-increasing demand for paper. Early European papers were made from recycled cotton and linen—and a huge trade developed around the trading of old <span class="hl-en">rags</span>.</div>
+    <div class="bilingual-cn">印刷技术对纸的需求不断增长。早期欧洲纸由回收的棉和亚麻制成——旧<span class="hl-cn">破布</span>的贸易发展成了巨大产业。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Soon this source became <span class="hl-en">insufficient</span>. <span class="hl-en">Experiments</span> with fibres such as straw, cabbage, wasp nests and finally wood resulted in inexpensive materials for papermaking.</div>
+    <div class="bilingual-cn">很快这个来源变得<span class="hl-cn">不足</span>。用稻草、卷心菜、蜂巢和最终木材等纤维进行的<span class="hl-cn">实验</span>产生了廉价的造纸材料。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Today, the long, soft fibres of softwoods such as spruce have become the most suitable source of pulp for the mass production of paper.</div>
+    <div class="bilingual-cn">如今，云杉等软木的长而柔软的纤维已成为纸浆最合适的来源，用于纸张的大规模生产。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">derive <span class="ipa">/dɪˈraɪv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 派生、源自</p>
+  <div class="word-use">
+    "The word paper <strong>derives</strong> from the Greek term for papyrus."<br>
+    <span class="cn">Paper 这个词派生自古希腊语中 papyrus 这个词。</span>
+  </div>
+  <p>de（从）+ rive（河流）= 从河流引水 = 从……而来。名词 derivation（派生）。词汇学中经常用：The word derives from Latin / Greek。注意和"derive from"连用。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">come from → "The word 'chocolate' derives from an Aztec word."</p>
+  </div>
+  <div class="gen-quote">你知道英语里的 tea 这个词 derives from 中文吗？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">estimated <span class="ipa">/ˈestɪmeɪtɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 估计</p>
+  <div class="word-use">
+    "It has been <strong>estimated</strong> that a single book required the skins of 300 sheep."<br>
+    <span class="cn">据估计，一本书需要300只羊的皮。</span>
+  </div>
+  <p>"it has been estimated that..." = 据估计。这是一个常用的学术表达。300只羊一本书——这个数字 shock 读者，让羊皮纸的昂贵变得具体可感。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a rough calculation → "It is estimated that over 1 billion people speak English."</p>
+  </div>
+  <div class="gen-quote">你估计（estimate）一下，你一天看手机多少分钟？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">invented <span class="ipa">/ɪnˈventɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 发明</p>
+  <div class="word-use">
+    "Paper seems to have been <strong>invented</strong> in China, one of the Four Great Inventions."<br>
+    <span class="cn">纸似乎是在中国发明的，是四大发明之一。</span>
+  </div>
+  <p>in（进入）+ vent（来）+ ed = 让新东西来到世上。invention（发明），inventor（发明者）。中国四大发明：paper（造纸术）、printing（印刷术）、gunpowder（火药）、compass（指南针）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">create something new → "Who invented the telephone? Alexander Graham Bell."</p>
+  </div>
+  <div class="gen-quote">你最想 invent 什么？会飞的滑板？能自动写作业的笔？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">refined <span class="ipa">/rɪˈfaɪnd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 精炼、改良</p>
+  <div class="word-use">
+    "The rudimentary process was <strong>refined</strong>, and bulk manufacturing began in Iran."<br>
+    <span class="cn">原始的工艺得到改良，批量制造在伊朗开始。</span>
+  </div>
+  <p>re（再次）+ fine（精细）= 变得更精细。文中和 rudimentary（原始的）形成对比：从粗糙到精细。refined 也可形容人（举止优雅的/有教养的）。名词 refinement。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">make better / improve → "The recipe was refined over many years."</p>
+  </div>
+  <div class="gen-quote">你做过什么事被 refined？比如修改作文？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">insufficient <span class="ipa">/ˌɪnsəˈfɪʃnt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 不足的</p>
+  <div class="word-use">
+    "Soon this source became <strong>insufficient</strong>. Experiments with fibres such as straw and wood resulted in new materials."<br>
+    <span class="cn">很快这个来源变得不足。用稻草和木材等纤维进行的实验产生了新材料。</span>
+  </div>
+  <p>in（不）+ sufficient（足够的）= 不够。反义词 sufficient（足够的）/ adequate（充足的）。旧破布不够用了，于是人们去实验各种植物纤维——最后发现木材是最好的造纸原料。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not enough → "The water supply was insufficient during the drought."</p>
+  </div>
+  <div class="gen-quote">你有没有遇到过 insufficient 的情况？比如零花钱不够花？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">书写材料的演进</div>
+
+  <p>这篇文章讲了书写材料的历史变迁：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">papyrus</strong> — 纸莎草：古埃及人用芦苇做的书写面</p>
+    <p><strong style="color:#5a7a4a;">parchment</strong> — 羊皮纸：欧洲人用动物皮做的昂贵材料</p>
+    <p><strong style="color:#5a7a4a;">paper</strong> — 纸：中国用树皮破布造的轻便材料</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">reed paper / animal skin / tree-fibre sheets</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">传播路线</div>
+
+  <p>造纸术的传播路线可以用这些地名串起来：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">China</strong> → <strong style="color:#5a7a4a;">Samarkand</strong> → <strong style="color:#5a7a4a;">Iran</strong> → <strong style="color:#5a7a4a;">Baghdad/Damascus/Cairo</strong> → <strong style="color:#5a7a4a;">Spain/Portugal</strong> → <strong style="color:#5a7a4a;">Europe</strong></p>
+  </div>
+
+  <p>从中国到欧洲，造纸术走了整整500年。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">starts in China → moved west → reached Europe</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · It has been estimated that... 据估计</h4>
+    <p><strong>原文：</strong>"It has been estimated that a single book written on parchment required the skins of 300 sheep."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It has been estimated that + 惊人的数字/事实</p>
+    <p>"It has been estimated that..." 是一个常用的学术表达。这里的震撼效果来自具体的数字：300只羊 = 一本书。让读者瞬间理解羊皮纸有多贵。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It has been estimated that the average person spends over 5 years of their life on social media."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · made by mixing... with..., mashing..., and then pressing... and letting...</h4>
+    <p><strong>原文：</strong>"Ts'ai Lun made his paper by mixing finely chopped mulberry bark and hemp rags with water, mashing the mixture flat with a stone mortar, and then pressing out the water and letting it dry in the sun."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A made B by + doing + doing + and then doing + and doing（一系列动作描述工艺流程）</p>
+    <p>一个长句有四个并列的动名词（mixing, mashing, pressing, letting），完整描述了造纸的每一步。这种用 by doing A, doing B, and doing C 描述工艺流程的结构在科技类文章中非常常见。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "She made the cake by mixing flour and eggs, beating the mixture until smooth, and then baking it in the oven for 30 minutes."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · not... until... 直到……才……</h4>
+    <p><strong>原文：</strong>"The notion of paper being used as a practical everyday item did not occur until the 15th century, when Gutenberg perfected movable-type printing."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A did not occur until + 时间 + when + 事件</p>
+    <p>"not... until..." = 直到……才……。纸在12世纪就传入欧洲了，但一直到15世纪古腾堡发明印刷术后，人们才意识到纸的日常实用价值——之前大家还是偏爱羊皮纸。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The value of the painting did not become apparent until decades after the artist's death."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · 时间链：从原材料不足到实验到新来源</h4>
+    <p><strong>原文：</strong>"Soon this source became insufficient and some curious attempts were made to find new materials. Experiments with fibres such as straw, cabbage, wasp nests and finally wood resulted in inexpensive—and replaceable—materials for papermaking."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 时间词 + 问题 + attempts + Experiments with + 一系列尝试 + resulted in + 解决方案</p>
+    <p>破布不够用了（source became insufficient）→ 人们开始尝试各种奇怪的材料（straw, cabbage, wasp nests...）→ 最后木材胜出。中间几个"奇葩"材料（卷心菜、蜂巢）增加了趣味性，说明探索的过程并不顺利。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Soon traditional fuels became insufficient and scientists made attempts to find alternatives. Experiments with wind, solar, and finally nuclear power resulted in new energy sources."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · It is said that... 据说</h4>
+    <p><strong>原文：</strong>"It is said that the disease known as the Black Death entered England from Europe on these old rags."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is said that + 一种说法（不一定确凿）</p>
+    <p>"It is said that..." = 据说/有说法称。文章在这里插入了一个有趣但可能不确切的历史细节：欧洲旧破布贸易可能把黑死病带到了英国。用"It is said that"来表达这种不太确定的说法。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is said that the Great Wall of China can be seen from space, though this is actually a myth."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–7 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> In Ancient China, writing was occasionally done on silk.
+    <div class="trace"><strong>原文对应：</strong>④段："Silk was <strong>sometimes</strong> used for writing, but was too expensive."<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>occasionally = sometimes。丝确实被用于书写（但不是主要的材料，因为太贵）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Coloured paper was invented during the Tang Dynasty.
+    <div class="trace"><strong>原文对应：</strong>④段提到唐代有"multi-coloured paper cups"（彩色纸杯），但没有说彩色纸是唐代发明的。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说唐代有彩色纸杯和纸餐巾，证明彩色纸已经存在，但没说它是唐代"invented"（发明）的。invented 这个词的限定太强，原文没给。<br>
+    <strong>陷阱提示：</strong>有彩色纸杯 ≠ 彩色纸在那个时期被发明。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Papermakers from Samarkand were captured by the Chinese.
+    <div class="trace"><strong>原文对应：</strong>⑤段："a Chinese caravan was captured which happened to include several papermakers"——被俘的是中国造纸工匠。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>Papermakers from Samarkand were captured by the Chinese（撒马尔罕的造纸工匠被中国人俘虏）×。原文正好相反：中国商队（含造纸工匠）被阿拉伯人俘虏，带到撒马尔罕。<br>
+    <strong>陷阱提示：</strong>主语和宾语方向反了。注意谁俘虏了谁。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Papermaking as a large-scale industry originated in Iran.
+    <div class="trace"><strong>原文对应：</strong>⑥段："<strong>bulk</strong> manufacturing of paper began in Iran, which helped transform papermaking from an art into an important business"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>large-scale industry = bulk manufacturing / important business。伊朗开始了批量制造（bulk manufacturing），使造纸从工艺变成产业。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Papermaking skills were brought to Europe via North Africa.
+    <div class="trace"><strong>原文对应：</strong>⑦段："when the Moors from North Africa invaded Spain and Portugal, they brought the technology with them"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>via North Africa = 通过北非。北非的摩尔人入侵西班牙和葡萄牙时带来了造纸技术。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> When Gutenberg invented movable type, paper materials were very expensive.
+    <div class="trace"><strong>原文对应：</strong>⑧段提到古腾堡的印刷术，但未提及当时纸的价格。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说古腾堡完善了活字印刷，使大规模印刷成为可能，但完全没有提到当时纸的材料价格是否昂贵。之前的羊皮纸很贵，但纸在15世纪时是否还贵，没说。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> The end of the trade in rags was brought about by the difficulty of transporting them.
+    <div class="trace"><strong>原文对应：</strong>⑨段："Soon this source became <strong>insufficient</strong>"——原因是来源不足，不是运输困难。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>end of the trade = source became insufficient。但原因是"not enough rags"（废布不够了），而不是"difficulty of transporting"（运输困难）。<br>
+    <strong>陷阱提示：</strong>题干换了原因。原文说的原因是 insufficient（不足），是"量不够"，不是"运输难"。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 8–13 · 表格填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Egypt: ______ of the plant were softened in water, woven and pounded
+    <div class="trace"><strong>原文对应：</strong>①段："The Egyptians cut the plant into <strong>strips</strong> which they softened in water"<br>
+    <strong>答案：strips</strong></div>
+    <div class="explain"><strong>讲解：</strong>埃及人把纸莎草切成 strips（条状），在水中软化，然后编织捶打。ONE WORD ONLY。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Europe: parchment made from the skin of animals such as ______
+    <div class="trace"><strong>原文对应：</strong>②段："a single book written on parchment required the skins of 300 <strong>sheep</strong>"<br>
+    <strong>答案：sheep</strong></div>
+    <div class="explain"><strong>讲解：</strong>羊皮纸 parchment 通常用羊皮（sheep）制成。原文用300只羊来举例说明其昂贵。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Europe: skin was dried and ______
+    <div class="trace"><strong>原文对应：</strong>②段："skins had to be specially prepared by drying them and they were then <strong>stretched</strong> on a special frame"<br>
+    <strong>答案：stretched</strong></div>
+    <div class="explain"><strong>讲解：</strong>制作羊皮纸的两道工序：先 drying（晒干），再 stretched（拉伸）在框架上。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> China: ______ of a mulberry tree and hemp rags
+    <div class="trace"><strong>原文对应：</strong>③段："finely chopped mulberry <strong>bark</strong> and hemp rags"<br>
+    <strong>答案：bark</strong></div>
+    <div class="explain"><strong>讲解：</strong>蔡伦用切碎的桑树皮（bark）和麻布混合。bark = 树皮。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> ______ (place): 751 AD, flax and hemp
+    <div class="trace"><strong>原文对应：</strong>⑤段：751年造纸工匠被带到"Samarkand"——"Samarkand became an important papermaking centre"<br>
+    <strong>答案：Samarkand</strong></div>
+    <div class="explain"><strong>讲解：</strong>751年，中国造纸工匠被俘后带到撒马尔罕（Samarkand），那里有丰富的麻和亚麻。注意首字母大写。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> mills made of ______ were used
+    <div class="trace"><strong>原文对应：</strong>⑤段："They began to prepare it in <strong>stone</strong> mills"<br>
+    <strong>答案：stone</strong></div>
+    <div class="explain"><strong>讲解：</strong>撒马尔罕人开始用石磨（stone mills）制浆，改造了造纸技术。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">书写材料</div>
+  <table class="vocab-table">
+    <tr><td class="en">derives <span class="ipa">/dɪˈraɪvz/</span> <span class="pos">v.</span></td><td class="cn">派生</td></tr>
+    <tr><td class="en">strips <span class="ipa">/strɪps/</span> <span class="pos">n.</span></td><td class="cn">条</td></tr>
+    <tr><td class="en">pounded <span class="ipa">/ˈpaʊndɪd/</span> <span class="pos">v.</span></td><td class="cn">捣</td></tr>
+    <tr><td class="en">parchment <span class="ipa">/ˈpɑːtʃmənt/</span> <span class="pos">n.</span></td><td class="cn">羊皮纸</td></tr>
+    <tr><td class="en">estimated <span class="ipa">/ˈestɪmeɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">估计</td></tr>
+    <tr><td class="en">sheep <span class="ipa">/ʃiːp/</span> <span class="pos">n.</span></td><td class="cn">羊</td></tr>
+    <tr><td class="en">stretched <span class="ipa">/stretʃt/</span> <span class="pos">v.</span></td><td class="cn">拉伸</td></tr>
+  </table>
+
+  <div class="vocab-group">造纸术</div>
+  <table class="vocab-table">
+    <tr><td class="en">pulp <span class="ipa">/pʌlp/</span> <span class="pos">n.</span></td><td class="cn">纸浆</td></tr>
+    <tr><td class="en">rags <span class="ipa">/ræɡz/</span> <span class="pos">n.</span></td><td class="cn">破布</td></tr>
+    <tr><td class="en">invented <span class="ipa">/ɪnˈventɪd/</span> <span class="pos">v.</span></td><td class="cn">发明</td></tr>
+    <tr><td class="en">industry <span class="ipa">/ˈɪndəstri/</span> <span class="pos">n.</span></td><td class="cn">产业</td></tr>
+    <tr><td class="en">bark <span class="ipa">/bɑːk/</span> <span class="pos">n.</span></td><td class="cn">树皮</td></tr>
+    <tr><td class="en">mortar <span class="ipa">/ˈmɔːtə(r)/</span> <span class="pos">n.</span></td><td class="cn">臼</td></tr>
+  </table>
+
+  <div class="vocab-group">纸的用途</div>
+  <table class="vocab-table">
+    <tr><td class="en">documents <span class="ipa">/ˈdɒkjumənts/</span> <span class="pos">n.</span></td><td class="cn">文件</td></tr>
+    <tr><td class="en">scrolls <span class="ipa">/skrəʊlz/</span> <span class="pos">n.</span></td><td class="cn">卷轴</td></tr>
+    <tr><td class="en">awkward <span class="ipa">/ˈɔːkwəd/</span> <span class="pos">adj.</span></td><td class="cn">不便的</td></tr>
+    <tr><td class="en">wrapping <span class="ipa">/ˈræpɪŋ/</span> <span class="pos">n.</span></td><td class="cn">包裹</td></tr>
+    <tr><td class="en">padding <span class="ipa">/ˈpædɪŋ/</span> <span class="pos">n.</span></td><td class="cn">衬垫</td></tr>
+    <tr><td class="en">delicate <span class="ipa">/ˈdelɪkət/</span> <span class="pos">adj.</span></td><td class="cn">精致的</td></tr>
+    <tr><td class="en">banknote <span class="ipa">/ˈbæŋknəʊt/</span> <span class="pos">n.</span></td><td class="cn">纸币</td></tr>
+    <tr><td class="en">bestowed <span class="ipa">/bɪˈstəʊd/</span> <span class="pos">v.</span></td><td class="cn">赠予</td></tr>
+    <tr><td class="en">envelopes <span class="ipa">/ˈenvələʊps/</span> <span class="pos">n.</span></td><td class="cn">信封</td></tr>
+  </table>
+
+  <div class="vocab-group">西传与产业</div>
+  <table class="vocab-table">
+    <tr><td class="en">reluctant <span class="ipa">/rɪˈlʌktənt/</span> <span class="pos">adj.</span></td><td class="cn">不情愿的</td></tr>
+    <tr><td class="en">captured <span class="ipa">/ˈkæptʃəd/</span> <span class="pos">v.</span></td><td class="cn">俘虏</td></tr>
+    <tr><td class="en">abundant <span class="ipa">/əˈbʌndənt/</span> <span class="pos">adj.</span></td><td class="cn">充足的</td></tr>
+    <tr><td class="en">stone <span class="ipa">/stəʊn/</span> <span class="pos">n.</span></td><td class="cn">石头</td></tr>
+    <tr><td class="en">refined <span class="ipa">/rɪˈfaɪnd/</span> <span class="pos">v.</span></td><td class="cn">改良</td></tr>
+    <tr><td class="en">bulk <span class="ipa">/bʌlk/</span> <span class="pos">adj.</span></td><td class="cn">批量的</td></tr>
+    <tr><td class="en">Moors <span class="ipa">/mʊəz/</span> <span class="pos">n.</span></td><td class="cn">摩尔人</td></tr>
+    <tr><td class="en">invaded <span class="ipa">/ɪnˈveɪdɪd/</span> <span class="pos">v.</span></td><td class="cn">入侵</td></tr>
+    <tr><td class="en">lustrous <span class="ipa">/ˈlʌstrəs/</span> <span class="pos">adj.</span></td><td class="cn">有光泽的</td></tr>
+    <tr><td class="en">moulds <span class="ipa">/məʊldz/</span> <span class="pos">n.</span></td><td class="cn">模具</td></tr>
+    <tr><td class="en">alloys <span class="ipa">/ˈælɔɪz/</span> <span class="pos">n.</span></td><td class="cn">合金</td></tr>
+    <tr><td class="en">insufficient <span class="ipa">/ˌɪnsəˈfɪʃnt/</span> <span class="pos">adj.</span></td><td class="cn">不足的</td></tr>
+    <tr><td class="en">experiments <span class="ipa">/ɪkˈsperɪmənts/</span> <span class="pos">n.</span></td><td class="cn">实验</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>木材 · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 32 期</div>
+  <div class="main-title">Timber</div>
+  <div class="main-sub">新西兰木材经济</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    欧洲移民来了，发现木头房子地震时塌得慢。<br>
+    从贝壳杉到辐射松，从船桅到家具——新西兰的森林养活了十几代人。<br>
+    但国内市场太小了，出口才是未来。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 木材与定居</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> During the <span class="hl-en">settlement</span> of New Zealand by European immigrants, natural <span class="hl-en">timbers</span> played a major role. Wood was easily <span class="hl-en">accessible</span> and relatively cheap.</div>
+    <div class="bilingual-cn">在欧洲移民<span class="hl-cn">定居</span>新西兰期间，天然<span class="hl-cn">木材</span>发挥了重要作用。木材容易获取且相对便宜。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A tradition of wooden houses arose, supported by the <span class="hl-en">recognition</span> that they were less likely to collapse suddenly during earthquakes—a not-infrequent event in this part of the world.</div>
+    <div class="bilingual-cn">木屋传统由此兴起，人们<span class="hl-cn">认识到</span>它们在地震中不太可能突然倒塌——地震在这个地区并不罕见。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">But in addition to demand from the domestic market, there was also demand for forest products from overseas.</div>
+    <div class="bilingual-cn">但除了国内市场需求，海外也对林产品有需求。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 贝壳杉时代</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> Early explorers <span class="hl-en">recognised</span> the <span class="hl-en">suitability</span> of the tall, straight trunks of the kauri for constructing sailing vessels. The kauri is a species of coniferous tree found only in small areas of the southern <span class="hl-en">hemisphere</span>.</div>
+    <div class="bilingual-cn">早期探险家<span class="hl-cn">认识到</span>贝壳杉高大笔直的树干非常<span class="hl-cn">适合</span>建造帆船。贝壳杉是一种针叶树，只生长在南<span class="hl-cn">半球</span>的小片区域。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">So, from the early 1800s, huge amounts of this type of wood were sold to Australia and the UK for that purpose. For a period, the forestry industry was the country's major export earner, but the rate of harvest was <span class="hl-en">unsustainable</span> and, by the beginning of the 20th century, <span class="hl-en">indigenous</span> timber exports were rapidly declining.</div>
+    <div class="bilingual-cn">因此从19世纪初开始，大量这种木材被卖到澳大利亚和英国用于造船。有一段时间，林业是该国的主要出口收入来源，但采伐速度是<span class="hl-cn">不可持续的</span>，到20世纪初，<span class="hl-cn">本土</span>木材出口迅速下降。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 辐射松人工林</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> From the 1940s, newly established <span class="hl-en">plantations</span> of an imported species called radiata pine supplied timber and other wood products in increasing quantities. By the 1960s, plantation-grown timber was providing most of the country's sawn-timber needs, especially for construction.</div>
+    <div class="bilingual-cn">从20世纪40年代起，新建立的辐射松进口品种<span class="hl-cn">种植园</span>提供了越来越多的木材和其他木制品。到20世纪60年代，人工林木材供应了该国大部分锯木需求，特别是建筑用材。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It makes excellent pulp, and is frequently used for posts, poles, furnishings and <span class="hl-en">mouldings</span>, particleboard, fibreboard, and for plywood and 'engineered' wood products.</div>
+    <div class="bilingual-cn">它非常适合制浆，常用于柱子、电线杆、家具和<span class="hl-cn">装饰线条</span>、刨花板、纤维板、胶合板和"工程"木制品。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Today, less than two percent of timber is cut from indigenous forests, and almost all of that is used for higher-value end uses such as furniture and fittings. As the pine industry developed, it became apparent that this type of wood was also well suited for many uses.</div>
+    <div class="bilingual-cn">如今，不到2%的木材来自本土森林，几乎全部用于家具和配件等高价值终端用途。随着松木产业的发展，人们发现这种木材也非常适合多种用途。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Pine by-products are used in the chemical and <span class="hl-en">pharmaceutical</span> industries and residues are consumed for fuel. This amazing <span class="hl-en">versatility</span> has encouraged the development of an integrated forest-products industry which is almost unique in the world.</div>
+    <div class="bilingual-cn">松木副产品用于化学和<span class="hl-cn">制药</span>工业，残渣用作燃料。这种惊人的<span class="hl-cn">多功能性</span>促进了综合林产品产业的发展——这在世界上几乎是独一无二的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 出口市场</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> Exporters of wood products have largely targeted the rapidly growing markets of South and East Asia and Australia. Eighty percent of exports by value go to only five markets: Japan, Korea, China, the US and Australia. The product mix remains heavily <span class="hl-en">biased</span> towards raw materials, with logs, sawn wood, pulp and paper comprising 75 percent of export value.</div>
+    <div class="bilingual-cn">木制品出口商主要瞄准南亚、东亚和澳大利亚快速增长的市场。按价值计算，80%的出口仅流向五个市场：日本、韩国、中国、美国和澳大利亚。产品组合严重<span class="hl-cn">偏向</span>原材料，原木、锯木、纸浆和纸张占出口价值的75%。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">However, finished wood products such as panels and furniture components are exported to more than 50 countries.</div>
+    <div class="bilingual-cn">然而，板材和家具部件等成品木制品出口到50多个国家。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 国内局限</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> In New Zealand itself, the construction industry is the principal user of solid wood products, servicing around 20,000 new-house starts annually. However, the small size of New Zealand's <span class="hl-en">population</span> (just over four million), plus its small manufacturing and <span class="hl-en">remanufacturing</span> base, limits the forestry industry's domestic opportunities. For the last few years local wood consumption has been around only four million cubic metres.</div>
+    <div class="bilingual-cn">在新西兰国内，建筑业是实木产品的主要用户，每年约2万套新房开工。然而，新西兰<span class="hl-cn">人口</span>规模小（仅400万出头），加上制造和<span class="hl-cn">再制造</span>基础薄弱，限制了林业的国内机会。过去几年本地木材消费量仅约400万立方米。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Accordingly, the development of the export market is the key to the industry's growth and contribution to the national economy in decades to come.</div>
+    <div class="bilingual-cn">因此，出口市场的发展是该行业未来几十年增长和对国民经济贡献的关键。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 经济数据</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> In 2004, forestry export <span class="hl-en">receipts</span> were about 11 percent of the country's total export income, their value having increased steadily for ten years, until affected by the exchange <span class="hl-en">fluctuations</span> and shipping costs of recent years.</div>
+    <div class="bilingual-cn">2004年，林业出口<span class="hl-cn">收入</span>约占该国出口总收入的11%，其价值稳步增长十年，直到近年受到汇率<span class="hl-cn">波动</span>和运输成本的影响。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The forestry industry is New Zealand's third-largest export <span class="hl-en">sector</span>, generating around $3.3 billion annually from logs and processed wood products.</div>
+    <div class="bilingual-cn">林业是新西兰第三大出口<span class="hl-cn">部门</span>，从原木和加工木制品中每年产生约33亿新西兰元。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It is generally agreed that it is operating well below its <span class="hl-en">capacity</span> and, with the domestic market already at its peak, almost all of the extra wood produced in future will have to be marketed overseas. That presents a major marketing challenge for the industry.</div>
+    <div class="bilingual-cn">普遍认为该行业远未满<span class="hl-cn">产能</span>运行，国内已达峰值，未来新增木材几乎全部需要在海外销售。这对该行业构成了重大营销挑战。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 未来战略</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Although the export of logs will continue to provide valuable earnings, there is broad acceptance that the industry must be based on value-added products in future. So the industry is investigating various processing, <span class="hl-en">infrastructure</span> and investment strategies with a view to increasing the level of local manufacturing before export.</div>
+    <div class="bilingual-cn">尽管原木出口将继续提供可观的收入，但业界普遍接受未来产业必须基于增值产品。因此该行业正在研究各种加工、<span class="hl-cn">基础设施</span>和投资策略，以在出口前提高本地制造水平。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The keys to future success will depend on a variety of factors—better international marketing, product <span class="hl-en">innovation</span>, internationally competitive processing, improved infrastructure and a suitable political, <span class="hl-en">regulatory</span> and investment environment.</div>
+    <div class="bilingual-cn">未来成功的关键将取决于多种因素——更好的国际营销、产品<span class="hl-cn">创新</span>、具有国际竞争力的加工、改善的基础设施以及合适的政治、<span class="hl-cn">监管</span>和投资环境。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The industry claims that, given the right conditions, by 2025 the forestry <span class="hl-en">sector</span> could be the country's biggest export earner, generating $20 billion a year and employing 60,000 people.</div>
+    <div class="bilingual-cn">该行业声称，如果条件合适，到2025年林业<span class="hl-cn">部门</span>可能成为该国最大的出口收入来源，每年创造200亿新西兰元，雇佣6万人。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 竞争优势与竞争</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> One competitive advantage that New Zealand has is its ability to source large quantities of <span class="hl-en">softwood</span> from renewable forests. Consumers in several key wood markets are becoming more worried about <span class="hl-en">sustainability</span>, and the industry is supporting the development of national standards as well as the recognition of these internationally.</div>
+    <div class="bilingual-cn">新西兰的一个竞争优势是能够从可再生森林中获得大量<span class="hl-cn">软木</span>。几个关键木材市场的消费者越来越关注<span class="hl-cn">可持续性</span>，该行业也在支持制定国家标准以及这些标准的国际认可。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">However, New Zealand is not the only country with a plantation-style forestry industry; Chile, Brazil, Argentina, South Africa and Australia all have extensive plantings of fast-growing species, and in the northern <span class="hl-en">hemisphere</span>, <span class="hl-en">Scandinavian countries</span> have all expanded their forests or controlled their use in the interests of future production.</div>
+    <div class="bilingual-cn">但新西兰并非唯一有人工林式林业的国家；智利、巴西、阿根廷、南非和澳大利亚都广泛种植速生树种，而在北<span class="hl-cn">半球</span>，<span class="hl-cn">斯堪的纳维亚国家</span>也扩大了森林面积或为未来生产而控制了使用。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑨段 · 替代品竞争</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑨</span> In addition to competition from other wood producers, New Zealand faces competition from goods such as wood <span class="hl-en">substitutes</span>. These include steel framing for houses. This further underlines the necessity for globally competitive production and marketing strategies.</div>
+    <div class="bilingual-cn">除了来自其他木材生产商的竞争，新西兰还面临木材<span class="hl-cn">替代品</span>等商品的竞争，包括用于房屋的钢框架。这进一步凸显了全球竞争力生产和营销策略的必要性。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">settlement <span class="ipa">/ˈsetlmənt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 定居、殖民地</p>
+  <div class="word-use">
+    "During the <strong>settlement</strong> of New Zealand by European immigrants, natural timbers played a major role."<br>
+    <span class="cn">在欧洲移民定居新西兰期间，天然木材发挥了重要作用。</span>
+  </div>
+  <p>settle（定居/解决）+ ment = 定居行为或定居点。settlement 还有"解决/和解"的意思。这里指欧洲人来到新西兰定居的过程。动词 settle（定居）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">when people go to live in a new place → "The settlement of America by Europeans began in the 16th century."</p>
+  </div>
+  <div class="gen-quote">如果你是第一个到新西兰的移民，你会优先用木头盖房子吗？还是别的材料？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">accessible <span class="ipa">/əkˈsesəbl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 可获得的、易于进入的</p>
+  <div class="word-use">
+    "Wood was easily <strong>accessible</strong> and relatively cheap."<br>
+    <span class="cn">木材容易获取且相对便宜。</span>
+  </div>
+  <p>access（进入/使用）+ ible（能够）= 能够得到的。accessible 可以指物理上"容易进入的"，也可以指信息上"容易理解的"（如 user-friendly）。反义词 inaccessible。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">easy to get or reach → "The library is accessible to everyone in the neighbourhood."</p>
+  </div>
+  <div class="gen-quote">你住的地方是 wood 更容易 accessible，还是 brick/stone？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">versatility <span class="ipa">/ˌvɜːsəˈtɪləti/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 多功能性</p>
+  <div class="word-use">
+    "This amazing <strong>versatility</strong> has encouraged the development of an integrated forest-products industry."<br>
+    <span class="cn">这种惊人的多功能性促进了综合林产品产业的发展。</span>
+  </div>
+  <p>versatile（多才多艺的/多功能的）+ ity = 多功能性。辐射松 pine 可以用来做纸浆、家具、板材、化学品、甚至燃料——这是 versatility。形容词 versatile。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">being able to do many things → "The versatility of bamboo makes it useful for food, furniture and building materials."</p>
+  </div>
+  <div class="gen-quote">你觉得英语这门语言 versatile 吗？它能做的事很多吗？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">capacity <span class="ipa">/kəˈpæsəti/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 容量、产能、能力</p>
+  <div class="word-use">
+    "It is generally agreed that it is operating well below its <strong>capacity</strong>."<br>
+    <span class="cn">普遍认为该行业远未达到其产能。</span>
+  </div>
+  <p>cap（取/容纳）+ acity = 容纳的能力。capacity 有三个常用意思：①容量（a stadium with a capacity of 50,000）；②产能（factory operating at full capacity）；③能力（capacity to learn）。这里指产能。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">how much something can hold or do → "The elevator has a capacity of eight people."</p>
+  </div>
+  <div class="gen-quote">你手机的内存是不是经常接近 full capacity？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">sustainability <span class="ipa">/səˌsteɪnəˈbɪləti/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 可持续性</p>
+  <div class="word-use">
+    "Consumers in several key wood markets are becoming more worried about <strong>sustainability</strong>."<br>
+    <span class="cn">几个关键木材市场的消费者越来越关注可持续性。</span>
+  </div>
+  <p>sustain（维持）+ ability（能力）= 能够持续维持的能力。可持续性意味着今天的开采不影响后代也能用。形容词 sustainable。反义词 unsustainable（不可持续的），在第②段也出现了。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not using up resources for the future → "We need to think about sustainability when we use paper."</p>
+  </div>
+  <div class="gen-quote">你觉得"可持续"和"环保"是一回事吗？有什么区别？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">新西兰木材的两个重要树种</div>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">kauri</strong> — 贝壳杉：本土针叶树，高大笔直，适合造船。但被过度砍伐，到20世纪初快速减少。</p>
+    <p><strong style="color:#5a7a4a;">radiata pine</strong> — 辐射松：进口品种，1940年代开始种植，用途极广（纸浆、板材、化学工业等），支撑了综合林产品产业。</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">native tree (kauri) / new planted tree (radiata pine)</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">新西兰林业的挑战</div>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">small population</strong> — 人口少（仅400多万），国内市场有限</p>
+    <p><strong style="color:#5a7a4a;">exchange fluctuations</strong> — 汇率波动影响出口收入</p>
+    <p><strong style="color:#5a7a4a;">shipping costs</strong> — 运输成本增长</p>
+    <p><strong style="color:#5a7a4a;">competition from other countries</strong> — 南半球（智利、巴西等）和北半球（斯堪的纳维亚）都有竞争者</p>
+    <p><strong style="color:#5a7a4a;">wood substitutes</strong> — 木材替代品（如钢框架）</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">few people / money value goes up and down / transport cost / other countries make wood too / other materials replace wood</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · supported by the recognition that... 因为人们认识到……</h4>
+    <p><strong>原文：</strong>"A tradition of wooden houses arose, supported by the recognition that they were less likely to collapse suddenly during earthquakes."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 主句 + supported by the recognition that + 原因</p>
+    <p>木屋传统不仅仅是因为木材容易获取和便宜，还因为 people recognised（人们认识到）木屋地震时不容易倒塌。supported by 引出支撑这个传统的原因。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "A culture of cycling developed in the city, supported by the recognition that it was healthier and cheaper than driving."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · in addition to... there was also... 除了……还有……</h4>
+    <p><strong>原文：</strong>"But in addition to demand from the domestic market, there was also demand for forest products from overseas."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> In addition to + A + there was also + B</p>
+    <p>新西兰木材一开始就有两个市场：国内（木屋）和海外（造船）。in addition to 连接两个并行的需求。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "In addition to his work as a doctor, there was also his passion for writing novels."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · by the 1960s... was providing most of... 到了……已经提供了大部分</h4>
+    <p><strong>原文：</strong>"By the 1960s, plantation-grown timber was providing most of the country's sawn-timber needs, especially for construction."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> By + 时间 + 主语 + was/were providing + needs + especially + 具体领域</p>
+    <p>"by the 1960s" = 到了20世纪60年代（已经）。1940年代开始种植辐射松，到60年代已经满足了国内大部分需求。一个时间点 + 一个完成的结果。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "By the end of the semester, self-study materials were providing most of the students' revision needs, especially for vocabulary."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · It is generally agreed that... 普遍认为……</h4>
+    <p><strong>原文：</strong>"It is generally agreed that it is operating well below its capacity."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is generally agreed that + 陈述</p>
+    <p>"it is generally agreed that..." 是一个无人称结构，表达某种观点被广泛接受。类似的还有 it is widely believed that..., it is well known that...。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is generally agreed that regular exercise has a positive effect on both physical and mental health."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · given the right conditions... 如果条件合适……</h4>
+    <p><strong>原文：</strong>"The industry claims that, given the right conditions, by 2025 the forestry sector could be the country's biggest export earner."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 主语 + claims that + given + 条件 + 预计结果</p>
+    <p>"given the right conditions" = 如果条件合适（假设状语）。主句说 claim（声称），后面跟的是一个大胆的预测——到2025年成为最大出口产业。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Some experts claim that, given the right conditions, renewable energy could power the entire country within two decades."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–6 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Settlers realised that wooden houses were more dangerous than other types of structure.
+    <div class="trace"><strong>原文对应：</strong>①段："they were <strong>less likely to collapse</strong> suddenly during earthquakes"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>less dangerous（更安全），不是 more dangerous。原文说木屋地震时不太可能突然倒塌，所以是更安全。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> During the 1800s, New Zealand exported wood for use in boat-building.
+    <div class="trace"><strong>原文对应：</strong>②段："from the early 1800s, huge amounts of this type of wood were sold to Australia and the UK <strong>for that purpose</strong>"（for constructing sailing vessels）<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>that purpose = 建造帆船。19世纪初，新西兰向澳大利亚和英国出口贝壳杉木材用于造船。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Plantation-grown wood is generally better for construction than native forest wood.
+    <div class="trace"><strong>原文对应：</strong>③段只说plantation-grown timber提供most of sawn-timber needs，没有比较"更好"。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说人工林木材供应了大部分建筑用材需求，但没比较质量上的好坏。注意：supply most ≠ be better。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Compared with other types of wood, pine has a narrow range of uses.
+    <div class="trace"><strong>原文对应：</strong>③段："This amazing <strong>versatility</strong>"（从纸浆到化学品到燃料，用途极广泛）<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>narrow range 与 amazing versatility 直接矛盾。松木的用途非常广泛，不是狭窄。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Demand for housing in New Zealand is predicted to fall in the next few years.
+    <div class="trace"><strong>原文对应：</strong>⑤段只说"servicing around 20,000 new-house starts annually"，未提及未来预测。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章给了当前数据（每年约2万套新房），但没有说未来几年会下降或上升。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> In future, the expansion of New Zealand's wood industry will depend on its exports.
+    <div class="trace"><strong>原文对应：</strong>⑤段："<strong>the development of the export market is the key</strong> to the industry's growth"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>国内市场已饱和（at its peak），人口少，所以未来的增长依赖出口市场。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–13 · 简答</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">NO MORE THAN TWO WORDS AND/OR A NUMBER.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> Apart from exchange rates, which factor has had a negative impact on New Zealand's forestry exports?
+    <div class="trace"><strong>原文对应：</strong>⑥段："affected by the exchange fluctuations and <strong>shipping costs</strong> of recent years"<br>
+    <strong>答案：shipping costs</strong></div>
+    <div class="explain"><strong>讲解：</strong>Apart from exchange rates = 除了汇率。题干已经把exchange rates排除了，问另一个因素——shipping costs（运输成本）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Which part of New Zealand's economy does the forestry industry rank third in?
+    <div class="trace"><strong>原文对应：</strong>⑥段："the forestry industry is New Zealand's third-largest <strong>export sector</strong>"<br>
+    <strong>答案：export sector</strong></div>
+    <div class="explain"><strong>讲解：</strong>rank third in = third largest。按出口部门排名第三。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> According to the NZ forestry industry, what could be the size of its workforce by 2025?
+    <div class="trace"><strong>原文对应：</strong>⑦段："employing <strong>60,000</strong> people"<br>
+    <strong>答案：60,000</strong></div>
+    <div class="explain"><strong>讲解：</strong>size of workforce = employing ... people。题目明确说"number"——答案是60,000。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> What kind of timber product is available in large quantities from renewable forests in NZ?
+    <div class="trace"><strong>原文对应：</strong>⑧段："its ability to source large quantities of <strong>softwood</strong> from renewable forests"<br>
+    <strong>答案：softwood</strong></div>
+    <div class="explain"><strong>讲解：</strong>timber product that is available in large quantities = softwood。新西兰的竞争优势就是可再生森林里能产出大量软木。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Which aspect of timber production are NZ's main customers increasingly concerned about?
+    <div class="trace"><strong>原文对应：</strong>⑧段："Consumers... are becoming more worried about <strong>sustainability</strong>"<br>
+    <strong>答案：sustainability</strong></div>
+    <div class="explain"><strong>讲解：</strong>increasingly concerned = becoming more worried。消费者越来越关注可持续性。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Outside the Southern Hemisphere, who are NZ forestry's main competitors?
+    <div class="trace"><strong>原文对应：</strong>⑧段："in the northern hemisphere, <strong>Scandinavian countries</strong> have all expanded their forests"<br>
+    <strong>答案：Scandinavian countries</strong></div>
+    <div class="explain"><strong>讲解：</strong>Outside the Southern Hemisphere = 北半球。南半球的竞争对手是智利、巴西等，北半球的是斯堪的纳维亚国家（挪威、瑞典、丹麦等）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Which group of products is NZ's forestry industry now having to compete with?
+    <div class="trace"><strong>原文对应：</strong>⑨段："New Zealand faces competition from goods such as <strong>wood substitutes</strong>"<br>
+    <strong>答案：wood substitutes</strong></div>
+    <div class="explain"><strong>讲解：</strong>group of products = goods such as... wood substitutes（木材替代品），比如钢框架房屋。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">历史与定居</div>
+  <table class="vocab-table">
+    <tr><td class="en">settlement <span class="ipa">/ˈsetlmənt/</span> <span class="pos">n.</span></td><td class="cn">定居</td></tr>
+    <tr><td class="en">timbers <span class="ipa">/ˈtɪmbəz/</span> <span class="pos">n.</span></td><td class="cn">木材</td></tr>
+    <tr><td class="en">accessible <span class="ipa">/əkˈsesəbl/</span> <span class="pos">adj.</span></td><td class="cn">可获得的</td></tr>
+    <tr><td class="en">recognition <span class="ipa">/ˌrekəɡˈnɪʃn/</span> <span class="pos">n.</span></td><td class="cn">认识</td></tr>
+    <tr><td class="en">recognised <span class="ipa">/ˈrekəɡnaɪzd/</span> <span class="pos">v.</span></td><td class="cn">认识到</td></tr>
+    <tr><td class="en">suitability <span class="ipa">/ˌsuːtəˈbɪləti/</span> <span class="pos">n.</span></td><td class="cn">适合性</td></tr>
+    <tr><td class="en">hemisphere <span class="ipa">/ˈhemɪsfɪə(r)/</span> <span class="pos">n.</span></td><td class="cn">半球</td></tr>
+    <tr><td class="en">unsustainable <span class="ipa">/ˌʌnsəˈsteɪnəbl/</span> <span class="pos">adj.</span></td><td class="cn">不可持续的</td></tr>
+  </table>
+
+  <div class="vocab-group">现代林业</div>
+  <table class="vocab-table">
+    <tr><td class="en">indigenous <span class="ipa">/ɪnˈdɪdʒənəs/</span> <span class="pos">adj.</span></td><td class="cn">本土的</td></tr>
+    <tr><td class="en">plantations <span class="ipa">/plɑːnˈteɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">种植园</td></tr>
+    <tr><td class="en">mouldings <span class="ipa">/ˈməʊldɪŋz/</span> <span class="pos">n.</span></td><td class="cn">装饰线条</td></tr>
+    <tr><td class="en">pharmaceutical <span class="ipa">/ˌfɑːməˈsuːtɪkl/</span> <span class="pos">adj.</span></td><td class="cn">制药的</td></tr>
+    <tr><td class="en">versatility <span class="ipa">/ˌvɜːsəˈtɪləti/</span> <span class="pos">n.</span></td><td class="cn">多功能性</td></tr>
+    <tr><td class="en">population <span class="ipa">/ˌpɒpjuˈleɪʃn/</span> <span class="pos">n.</span></td><td class="cn">人口</td></tr>
+    <tr><td class="en">remanufacturing <span class="ipa">/ˌriːmænjuˈfæktʃərɪŋ/</span> <span class="pos">n.</span></td><td class="cn">再制造</td></tr>
+  </table>
+
+  <div class="vocab-group">经济数据</div>
+  <table class="vocab-table">
+    <tr><td class="en">receipts <span class="ipa">/rɪˈsiːts/</span> <span class="pos">n.</span></td><td class="cn">收入</td></tr>
+    <tr><td class="en">fluctuations <span class="ipa">/ˌflʌktʃuˈeɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">波动</td></tr>
+    <tr><td class="en">sector <span class="ipa">/ˈsektə(r)/</span> <span class="pos">n.</span></td><td class="cn">部门</td></tr>
+    <tr><td class="en">capacity <span class="ipa">/kəˈpæsəti/</span> <span class="pos">n.</span></td><td class="cn">产能</td></tr>
+    <tr><td class="en">infrastructure <span class="ipa">/ˈɪnfrəstrʌktʃə(r)/</span> <span class="pos">n.</span></td><td class="cn">基础设施</td></tr>
+  </table>
+
+  <div class="vocab-group">竞争与未来</div>
+  <table class="vocab-table">
+    <tr><td class="en">softwood <span class="ipa">/ˈsɒftwʊd/</span> <span class="pos">n.</span></td><td class="cn">软木</td></tr>
+    <tr><td class="en">sustainability <span class="ipa">/səˌsteɪnəˈbɪləti/</span> <span class="pos">n.</span></td><td class="cn">可持续性</td></tr>
+    <tr><td class="en">Scandinavian countries <span class="pos">n.</span></td><td class="cn">斯堪的纳维亚国家</td></tr>
+    <tr><td class="en">substitutes <span class="ipa">/ˈsʌbstɪtjuːts/</span> <span class="pos">n.</span></td><td class="cn">替代品</td></tr>
+    <tr><td class="en">construction <span class="ipa">/kənˈstrʌkʃn/</span> <span class="pos">n.</span></td><td class="cn">建筑</td></tr>
+    <tr><td class="en">residues <span class="ipa">/ˈrezɪdjuːz/</span> <span class="pos">n.</span></td><td class="cn">残渣</td></tr>
+    <tr><td class="en">plywood <span class="ipa">/ˈplaɪwʊd/</span> <span class="pos">n.</span></td><td class="cn">胶合板</td></tr>
+    <tr><td class="en">particleboard <span class="ipa">/ˈpɑːtɪklbɔːd/</span> <span class="pos">n.</span></td><td class="cn">刨花板</span></td></tr>
+    <tr><td class="en">fibreboard <span class="ipa">/ˈfaɪbəbɔːd/</span> <span class="pos">n.</span></td><td class="cn">纤维板</td></tr>
+    <tr><td class="en">earnings <span class="ipa">/ˈɜːnɪŋz/</span> <span class="pos">n.</span></td><td class="cn">收入</td></tr>
+    <tr><td class="en">marketing <span class="ipa">/ˈmɑːkɪtɪŋ/</span> <span class="pos">n.</span></td><td class="cn">营销</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening to the Ocean · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 9 期</div>
+  <div class="main-title">Listening to the Ocean</div>
+  <div class="main-sub">倾听海洋</div>
+  <div class="badge">雅思阅读 · 难度 中高</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    光到不了的海底，声音可以。<br>
+    从达芬奇到军事监听站，<br>
+    人类用耳朵看见了另一个世界。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2><span class="section-num">读原文</span>英汉对照 · 逐句对标</h2>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 海洋比月球更难研究</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">A</span> The oceans cover more than 70 per cent of the planet's surface, yet until quite recently we knew less about their depths than about the surface of the Moon. The Moon has been far more <span class="hl-en">accessible</span> to study because astronomers have long been able to look at its surface with instruments that focus light.</div>
+    <div class="bilingual-cn">海洋覆盖了地球表面70%以上，但直到最近我们对海洋深处的了解还不如月球表面。月球之所以更<span class="hl-cn">易研究</span>，因为天文学家早已能用聚焦光的仪器看到它的表面。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Until the twentieth century, however, no instruments were available: light, which can travel trillions of kilometres through the vast vacuum of space, cannot <span class="hl-en">penetrate</span> very far in seawater.</div>
+    <div class="bilingual-cn">然而直到20世纪都没有可用的仪器：光可以在太空真空中传播数万亿公里，却无法在海水里<span class="hl-cn">穿透</span>很远。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 水的最佳工具是声音</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">B</span> It turns out that for penetrating water the best instrument is sound. As early as 1490, Leonardo da Vinci observed: put a long tube in the water and listen — you will hear ships at a great distance.</div>
+    <div class="bilingual-cn">事实证明，穿透水的最佳工具是声音。早在1490年，达芬奇就观察到：把长管放入水中去听——你会听到远处船只的声音。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It was not until 1826 that two scientists, Colladon and Sturm, <span class="hl-en">accurately measured</span> the speed of sound in water. What they demonstrated was that water is an excellent <span class="hl-en">medium</span> for sound, <span class="hl-en">transmitting</span> it almost five times faster than its speed in air.</div>
+    <div class="bilingual-cn">直到1826年，科拉东和斯图姆两位科学家才<span class="hl-cn">精确测量</span>了声音在水中的速度。他们证明水是极佳的传声<span class="hl-cn">介质</span>，<span class="hl-cn">传播</span>速度是空气中的近五倍。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 影响声音传播的因素</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">C</span> A number of factors influence how far sound travels under water and how long it lasts, including particles, <span class="hl-en">salinity</span>, temperature and pressure. Particles in seawater can <span class="hl-en">reflect</span>, scatter and absorb certain <span class="hl-en">frequencies</span> of sound.</div>
+    <div class="bilingual-cn">若干因素影响声音在水下传播的距离和持续时间，包括颗粒物、<span class="hl-cn">盐度</span>、温度和压力。海水中的颗粒物可以<span class="hl-cn">反射</span>、散射和吸收特定<span class="hl-cn">频率</span>的声音。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In 1943, Maurice Ewing and J.L. Worzel conducted an experiment to test the theory that <span class="hl-en">low-frequency</span> waves, which are less <span class="hl-en">vulnerable</span> to scattering and absorption, should be able to travel great distances.</div>
+    <div class="bilingual-cn">1943年，尤因和沃泽尔进行了一项实验，验证<span class="hl-cn">低频</span>波不易被散射和吸收、应该能传播很远的理论。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The researchers set off an underwater explosion and learned that it was <span class="hl-en">detected</span> easily by receivers 3,200 kilometres away. In analysing the results, they discovered a kind of 'sound pipeline', known as the 'deep sound channel'. Sound introduced into this channel could travel thousands of kilometres with <span class="hl-en">minimal loss</span> of signal.</div>
+    <div class="bilingual-cn">研究人员引燃水下爆炸，发现3200公里外的接收器轻易就能<span class="hl-cn">检测到</span>。分析结果时他们发现了一种"声音管道"，即"深水声道"。进入该声道的声音可以传播数千公里而信号<span class="hl-cn">损耗极小</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · SOSUS 系统的诞生</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">D</span> The US Navy was quick to <span class="hl-en">appreciate</span> the usefulness of low-frequency sound and the deep sound channel. They developed the Sound <span class="hl-en">Surveillance</span> System (SOSUS), which involved underwater <span class="hl-en">microphones</span>, called <span class="hl-en">hydrophones</span>, placed on the ocean bottom and connected by <span class="hl-en">cables</span> to on-shore processing centres.</div>
+    <div class="bilingual-cn">美国海军很快<span class="hl-cn">认识到</span>低频声和深水声道的价值。他们开发了声学<span class="hl-cn">监视</span>系统（SOSUS），包括放置在海底的<span class="hl-cn">麦克风</span>（称为<span class="hl-cn">水听器</span>），通过<span class="hl-cn">电缆</span>连接到岸上处理中心。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It was Christopher Clark of Cornell University who soon realised that SOSUS could be used to listen to whales. Using a SOSUS receiver in the West Indies, he could hear whales that were 1,770 kilometres away.</div>
+    <div class="bilingual-cn">康奈尔大学的克里斯托弗·克拉克很快意识到SOSUS可以用于听鲸鱼。使用西印度群岛的SOSUS接收器，他可以听到1770公里外的鲸鱼。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · SOSUS 追踪鲸鱼</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">E</span> Whales are the biggest creatures on Earth, yet they are also remarkably <span class="hl-en">elusive</span>. But by using SOSUS, scientists can track the whales and <span class="hl-en">position</span> them on a map. Moreover, they can track not just one whale at a time, but many creatures <span class="hl-en">simultaneously</span>.</div>
+    <div class="bilingual-cn">鲸鱼是地球上最大的动物，但也极其<span class="hl-cn">难以捉摸</span>。但通过使用SOSUS，科学家可以追踪鲸鱼并在地图上<span class="hl-cn">定位</span>。而且他们可以<span class="hl-cn">同时</span>追踪很多生物，而不只是一头鲸鱼。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Researchers have detected changes in the calls of finback whales as the seasons change, and found that blue whales in different regions of the Pacific Ocean have different calls.</div>
+    <div class="bilingual-cn">研究者发现长须鲸的叫声随季节变化，而且太平洋不同区域的蓝鲸叫声也不同。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · SOSUS 测量海洋温度</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">F</span> SOSUS has also proved <span class="hl-en">instrumental</span> in obtaining information <span class="hl-en">crucial</span> to our understanding of climate. The system has enabled researchers to begin making ocean-temperature measurements on a global scale, which are key to understanding heat transfer between the ocean and the <span class="hl-en">atmosphere</span>.</div>
+    <div class="bilingual-cn">SOSUS还被证明在获取对理解气候<span class="hl-cn">至关重要</span>的信息方面起<span class="hl-cn">关键作用</span>。该系统使研究者能够开始在全球范围内测量海洋温度——这对理解海洋和<span class="hl-cn">大气层</span>之间的热传递至关重要。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The ocean plays an enormous role in determining air temperature. For sound waves travelling horizontally in the ocean, speed is largely a function of temperature. Thus, the travel time of a wave of sound between two points is a sensitive <span class="hl-en">indicator</span> of the average temperature along its path.</div>
+    <div class="bilingual-cn">海洋对气温的决定作用巨大。对于在水中水平传播的声波，速度主要取决于温度。因此，声波在两点之间的传播时间是路径平均温度的灵敏<span class="hl-cn">指标</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Thousands of sound paths can be <span class="hl-en">pieced together</span> into a map of global ocean temperatures, and by repeating measurements along the same paths over time, scientists can track changes in temperature over months or years.</div>
+    <div class="bilingual-cn">数千条声路可以<span class="hl-cn">拼接</span>成全球海洋温度图，沿着相同路径重复测量可以追踪数月或数年的温度变化。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · 测量降雨量的新方法</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">G</span> Researchers are also using other <span class="hl-en">acoustic</span> techniques to <span class="hl-en">monitor</span> climate. Jeff Nystuen has explored the use of sound to measure rainfall over the ocean. Since 1985, he has used hydrophones to listen to rain, measuring not only the rainfall rate but also the rainfall type, from <span class="hl-en">drizzle</span> to thunderstorms.</div>
+    <div class="bilingual-cn">研究者还在使用其他<span class="hl-cn">声学</span>技术<span class="hl-cn">监测</span>气候。杰夫·奈斯图恩探索了用声音测量海洋降雨。自1985年以来，他用<span class="hl-cn">水听器</span>倾听海洋降雨，测量的不仅是雨量还包括降雨类型——从<span class="hl-cn">毛毛雨</span>到雷暴。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">By using the sound of rain under water as a natural <span class="hl-en">rain gauge</span>, the measurement of rainfall over the oceans will become available to <span class="hl-en">climatologists</span>. In this way, modern society continues to benefit from those who pursued answers to basic questions of nature.</div>
+    <div class="bilingual-cn">利用水下雨声作为天然<span class="hl-cn">雨量计</span>，海洋降雨量的测量将为<span class="hl-cn">气候学家</span>所用。就这样，现代社会继续受益于那些追寻自然基本问题的人们。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">accessible <span class="ipa">/əkˈsesəbl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 可接近的、易研究的</p>
+  <div class="word-use">
+    "The Moon has been far more <strong>accessible</strong> to study."<br>
+    <span class="cn">月球更易于研究。</span>
+  </div>
+  <p>access（进入/接近）+ ible（能被……的）= 能接近的。月球 accessible 不是因为近，而是因为可以用光观测。反义词 inaccessible。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">easy to reach / easy to use → "The library is accessible to everyone."</p>
+  </div>
+  <div class="gen-quote">你家附近有没有 accessible 的公园？走路就能到？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">penetrate <span class="ipa">/ˈpenətreɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 穿透</p>
+  <div class="word-use">
+    "Light cannot <strong>penetrate</strong> very far in seawater."<br>
+    <span class="cn">光无法在海水里穿透很远。</span>
+  </div>
+  <p>penetrate 比 go through 更正式。光穿入水、子弹穿入墙壁、思想深入人心——都可以用 penetrate。名词 penetration。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">go through / get into → "The water penetrated my rain boots."</p>
+  </div>
+  <div class="gen-quote">什么东西能 penetrate 你的皮肤？水可以，针也可以——但感觉不一样？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">vulnerable <span class="ipa">/ˈvʌlnərəbl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 脆弱的、易受影响的</p>
+  <div class="word-use">
+    "low-frequency waves, which are less <strong>vulnerable</strong> to scattering and absorption."<br>
+    <span class="cn">低频波不易受散射和吸收影响。</span>
+  </div>
+  <p>vulnerable to = 容易受到……的伤害。文章中用了 less vulnerable to（更不容易被影响），是academic中表达"优点"的方式。反义词 invulnerable。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">easy to hurt → "Baby birds are vulnerable to cold weather."</p>
+  </div>
+  <div class="gen-quote">你觉得什么时候最 vulnerable？生病的时候？晚上一个人在家？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">elusive <span class="ipa">/ɪˈluːsɪv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 难以捉摸的</p>
+  <div class="word-use">
+    "Whales are also remarkably <strong>elusive</strong>."<br>
+    <span class="cn">鲸鱼也极其难以捉摸。</span>
+  </div>
+  <p>elusive 来自 elude（躲避）+ ive = 善于躲避的。不是"稀有"（rare），而是"很难找到/抓到/理解"。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">hard to find → "The answer to the question was elusive."</p>
+  </div>
+  <div class="gen-quote">你有没有 elusive 的经历？比如一只猫你永远抓不到？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">instrumental <span class="ipa">/ˌɪnstrəˈmentl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 起关键作用的</p>
+  <div class="word-use">
+    "SOSUS has also proved <strong>instrumental</strong> in obtaining information crucial to our understanding of climate."<br>
+    <span class="cn">SOSUS在获取对理解气候至关重要的信息方面被证明起关键作用。</span>
+  </div>
+  <p>instrumental 不是"乐器的"——这里是"像工具一样有用的"。be instrumental in doing = 在做某事中起关键作用。比 useful 更强。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very helpful / important → "My teacher was instrumental in helping me learn."</p>
+  </div>
+  <div class="gen-quote">谁在你学习英语的过程中起了 instrumental 的作用？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">声学相关的专业词汇</div>
+  <p>这篇文章的核心是用声音来研究海洋：</p>
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">sound waves</strong> — 声波</p>
+    <p><strong style="color:#5a7a4a;">low-frequency</strong> — 低频的</p>
+    <p><strong style="color:#5a7a4a;">frequencies</strong> — 频率</p>
+    <p><strong style="color:#5a7a4a;">deep sound channel</strong> — 深水声道</p>
+    <p><strong style="color:#5a7a4a;">hydrophones</strong> — 水听器</p>
+    <p><strong style="color:#5a7a4a;">acoustic techniques</strong> — 声学技术</p>
+  </div>
+  <p>知道 frequency（频率）和 acoustic（声学的），就能理解很多科技文章。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">sound / sound waves / under-water microphone</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">海洋与气候的关键词</div>
+  <p>文章后半段讲气候研究：</p>
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#7a5a3a;">salinity</strong> — 盐度</p>
+    <p><strong style="color:#7a5a3a;">heat capacity</strong> — 热容量</p>
+    <p><strong style="color:#7a5a3a;">atmosphere</strong> — 大气层</p>
+    <p><strong style="color:#7a5a3a;">climatologists</strong> — 气候学家</p>
+    <p><strong style="color:#7a5a3a;">drizzle</strong> — 毛毛雨</p>
+    <p><strong style="color:#7a5a3a;">rain gauge</strong> — 雨量计</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">saltiness / weather scientists / light rain</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · It turns out that...</h4>
+    <p><strong>原文：</strong>"It turns out that for penetrating water the best instrument is sound."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It turns out that + 发现/结论</p>
+    <p>"It turns out that" = "结果发现"——表达"原本以为不是这样，实际上是这样"的意外发现。比直接陈述多了一层转折的语气。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It turns out that the simplest solution is often the best one."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · not just... but...</h4>
+    <p><strong>原文：</strong>"they can track not just one whale at a time, but many creatures simultaneously."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> not just + A + but + B（递进强调）</p>
+    <p>"not just... but..." = "不仅……而且……"。用递进结构强调第二点更重要。注意 simultaneously = at the same time。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "She can speak not just English but three other languages fluently."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · a function of = 取决于</h4>
+    <p><strong>原文：</strong>"For sound waves travelling in the ocean, speed is largely a function of temperature."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A is a function of B = A 取决于 B</p>
+    <p>数学用语——y = f(x)中 y 是 x 的函数。用在普通语境时意思是"B 变化则 A 也变化"。比 "depends on" 更正式。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Crop yield is a function of rainfall and soil quality."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · pieced together into... / by repeating...</h4>
+    <p><strong>原文：</strong>"Thousands of sound paths can be pieced together into a map of global ocean temperatures, and by repeating measurements along the same paths over time, scientists can track changes."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A + be pieced together into + B + and + by + doing + C</p>
+    <p>"pieced together" 原意是拼图——把碎片拼成整体。这里把数千条声路拼接成全球温度图。后面 "by repeating... over time" 说明了方法：通过持续重复测量来追踪变化。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The clues were pieced together into a full picture of what happened."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目做一遍，回原文找证据。</p>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin-bottom:8px;">Questions 1–4 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> In the past, it was easier for scientists to study the Moon than the oceans.
+    <div class="trace"><strong>原文对应：</strong>"The Moon has been far more accessible to study" → 月球更容易研究。<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>A段第一句就说我们对海洋深处的了解还不如月球表面多，且月球更易研究（more accessible）。in the past = until quite recently。<strong>开门见山的TRUE。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Techniques for investigating the Moon are the same as techniques for researching the ocean.
+    <div class="trace"><strong>原文对应：</strong>月球用光（instruments that focus light），海洋用声音（the best instrument is sound）。方法完全不同。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>题干说"the same"（相同），原文明说了月球用光、海洋用声音——光不能做的事、声音能做。<strong>方法完全不同。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Measuring temperature changes in the ocean using sound is more time-consuming than other methods.
+    <div class="trace"><strong>原文对应：</strong>F段描述了用声音测量温度的方法，但未与其他方法比较。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>原文完全没有和"other methods"做比较。more time-consuming than 是比较级——<strong>比较级陷阱是NG题的头号来源。</strong></div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Hydrophones can distinguish different kinds of rain.
+    <div class="trace"><strong>原文对应：</strong>"measuring not only the rainfall rate but also the rainfall type, from drizzle to thunderstorms."<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>原文G段说测量降雨类型（rainfall type），从毛毛雨到雷暴。distinguish = measuring... the rainfall type。<strong>全篇最后一段的考点。</strong></div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 5–8 · 段落信息配对</p>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> examples of things that affect the distance sound can travel in water
+    <div class="trace"><strong>原文对应：</strong>C段："including particles, salinity, temperature and pressure."<br>
+    <strong>答案：C</strong></div>
+    <div class="explain"><strong>讲解：</strong>C段开头直接列举了因素。salinity（盐度）是独特的关键词。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> details of the connection between ocean temperatures and climate
+    <div class="trace"><strong>原文对应：</strong>F段："heat transfer between the ocean and the atmosphere"<br>
+    <strong>答案：F</strong></div>
+    <div class="explain"><strong>讲解：</strong>F段整段讲SOSUS测量海洋温度与气候的联系——heat transfer between ocean and atmosphere。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> details of ways in which light and sound are similar
+    <div class="trace"><strong>原文对应：</strong>C段："just as certain wavelengths of light may be reflected, scattered and absorbed."<br>
+    <strong>答案：C</strong></div>
+    <div class="explain"><strong>讲解：</strong>"just as"就是"两者相似"的信号词。题眼是"similar"（相似）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> a reference to a long-term study of different types of weather
+    <div class="trace"><strong>原文对应：</strong>G段："Since 1985, Nystuen has used hydrophones to listen to rain... rainfall type."<br>
+    <strong>答案：G</strong></div>
+    <div class="explain"><strong>讲解：</strong>Since 1985就是"long-term"的标志。types of weather = rainfall type。</div>
+  </div>
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 9–13 · 选择题</p>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Who conducted research into the rate at which sound travels in water?
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. Leonardo da Vinci　B. Colladon and Sturm<br>
+      C. Ewing and Worzel　D. Jeff Nystuen
+    </div>
+    <div class="trace"><strong>原文对应：</strong>B段："Colladon and Sturm accurately measured the speed of sound in water."<br>
+    <strong>答案：B</strong> Colladon and Sturm</div>
+    <div class="explain"><strong>讲解：</strong>rate = speed。达芬奇（A）只观察到现象；尤因和沃泽尔（C）研究传播距离；奈斯图恩（D）研究降雨。每个选项都做不同的事。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Who conducted research into the distances certain types of sound waves travel?
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. Leonardo da Vinci　B. Colladon and Sturm<br>
+      C. Ewing and Worzel　D. Christopher Clark
+    </div>
+    <div class="trace"><strong>原文对应：</strong>C段："Ewing and Worzel... low-frequency waves should be able to travel great distances."<br>
+    <strong>答案：C</strong> Ewing and Worzel</div>
+    <div class="explain"><strong>讲解：</strong>Q9问"速度"（speed），Q10问"距离"（distance）。两个不同概念对应不同的研究者。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> SOSUS allows whale researchers to
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. follow a number of whales at the same time.<br>
+      B. protect whales as they migrate.<br>
+      C. imitate whale calls of different species.<br>
+      D. change the whales' direction of travel.
+    </div>
+    <div class="trace"><strong>原文对应：</strong>E段："track not just one whale at a time, but many creatures simultaneously."<br>
+    <strong>答案：A</strong> follow a number of whales at the same time.</div>
+    <div class="explain"><strong>讲解：</strong>SOSUS是被动监听系统，B（保护）、C（模仿）、D（改变行为）原文都没有提到。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Finback whale calls change
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. when scientists track them.<br>
+      B. at different times of year.<br>
+      C. when whales communicate with other species.<br>
+      D. when whales come to the surface.
+    </div>
+    <div class="trace"><strong>原文对应：</strong>E段："finback whales as the seasons change."<br>
+    <strong>答案：B</strong> at different times of year.</div>
+    <div class="explain"><strong>讲解：</strong>as the seasons change = at different times of year。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> SOSUS allows scientists to
+    <div style="font-size:12px;color:#6a5a4a;margin:4px 0 2px 12px;">
+      A. make accurate maps of the ocean floor.<br>
+      B. measure water-level changes.<br>
+      C. investigate ocean currents.<br>
+      D. measure variations in temperature.
+    </div>
+    <div class="trace"><strong>原文对应：</strong>F段："ocean-temperature measurements... average temperature."<br>
+    <strong>答案：D</strong> measure variations in temperature.</div>
+    <div class="explain"><strong>讲解：</strong>F段整段讲温度测量。A（海底地图）、B（水位）、C（洋流）原文未提及。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">光与声的传播</div>
+  <table class="vocab-table">
+    <tr><td class="en">accessible <span class="ipa">/əkˈsesəbl/</span> <span class="pos">adj.</span></td><td class="cn">可接近的</td></tr>
+    <tr><td class="en">penetrate <span class="ipa">/ˈpenətreɪt/</span> <span class="pos">v.</span></td><td class="cn">穿透</td></tr>
+    <tr><td class="en">medium <span class="ipa">/ˈmiːdiəm/</span> <span class="pos">n.</span></td><td class="cn">介质</td></tr>
+    <tr><td class="en">transmitting <span class="ipa">/trænzˈmɪtɪŋ/</span> <span class="pos">v.</span></td><td class="cn">传播</td></tr>
+    <tr><td class="en">reflect <span class="ipa">/rɪˈflekt/</span> <span class="pos">v.</span></td><td class="cn">反射</td></tr>
+    <tr><td class="en">frequencies <span class="ipa">/ˈfriːkwənsiz/</span> <span class="pos">n.</span></td><td class="cn">频率</td></tr>
+    <tr><td class="en">low-frequency <span class="pos">adj.</span></td><td class="cn">低频的</td></tr>
+    <tr><td class="en">detected <span class="ipa">/dɪˈtektɪd/</span> <span class="pos">v.</span></td><td class="cn">检测到</td></tr>
+    <tr><td class="en">minimal loss <span class="pos">phr.</span></td><td class="cn">极小损耗</td></tr>
+  </table>
+
+  <div class="vocab-group">海洋与声学</div>
+  <table class="vocab-table">
+    <tr><td class="en">salinity <span class="ipa">/səˈlɪnəti/</span> <span class="pos">n.</span></td><td class="cn">盐度</td></tr>
+    <tr><td class="en">vulnerable <span class="ipa">/ˈvʌlnərəbl/</span> <span class="pos">adj.</span></td><td class="cn">脆弱的</td></tr>
+    <tr><td class="en">acoustic <span class="ipa">/əˈkuːstɪk/</span> <span class="pos">adj.</span></td><td class="cn">声学的</td></tr>
+    <tr><td class="en">indicator <span class="ipa">/ˈɪndɪkeɪtə(r)/</span> <span class="pos">n.</span></td><td class="cn">指标</td></tr>
+  </table>
+
+  <div class="vocab-group">技术与设备</div>
+  <table class="vocab-table">
+    <tr><td class="en">appreciate <span class="ipa">/əˈpriːʃieɪt/</span> <span class="pos">v.</span></td><td class="cn">认识到</td></tr>
+    <tr><td class="en">Surveillance <span class="ipa">/sɜːˈveɪləns/</span> <span class="pos">n.</span></td><td class="cn">监视</td></tr>
+    <tr><td class="en">microphones <span class="ipa">/ˈmaɪkrəfəʊnz/</span> <span class="pos">n.</span></td><td class="cn">麦克风</td></tr>
+    <tr><td class="en">hydrophones <span class="ipa">/ˈhaɪdrəfəʊnz/</span> <span class="pos">n.</span></td><td class="cn">水听器</td></tr>
+    <tr><td class="en">cables <span class="ipa">/ˈkeɪblz/</span> <span class="pos">n.</span></td><td class="cn">电缆</td></tr>
+    <tr><td class="en">instrumental <span class="ipa">/ˌɪnstrəˈmentl/</span> <span class="pos">adj.</span></td><td class="cn">起关键作用的</td></tr>
+  </table>
+
+  <div class="vocab-group">生物与气候</div>
+  <table class="vocab-table">
+    <tr><td class="en">elusive <span class="ipa">/ɪˈluːsɪv/</span> <span class="pos">adj.</span></td><td class="cn">难以捉摸的</td></tr>
+    <tr><td class="en">position <span class="ipa">/pəˈzɪʃn/</span> <span class="pos">v.</span></td><td class="cn">定位</td></tr>
+    <tr><td class="en">simultaneously <span class="ipa">/ˌsɪməlˈteɪniəsli/</span> <span class="pos">adv.</span></td><td class="cn">同时地</td></tr>
+    <tr><td class="en">crucial <span class="ipa">/ˈkruːʃl/</span> <span class="pos">adj.</span></td><td class="cn">至关重要的</td></tr>
+    <tr><td class="en">atmosphere <span class="ipa">/ˈætməsfɪə(r)/</span> <span class="pos">n.</span></td><td class="cn">大气层</td></tr>
+    <tr><td class="en">monitor <span class="ipa">/ˈmɒnɪtə(r)/</span> <span class="pos">v.</span></td><td class="cn">监测</td></tr>
+    <tr><td class="en">drizzle <span class="ipa">/ˈdrɪzl/</span> <span class="pos">n.</span></td><td class="cn">毛毛雨</td></tr>
+    <tr><td class="en">rain gauge <span class="pos">n.</span></td><td class="cn">雨量计</td></tr>
+    <tr><td class="en">climatologists <span class="ipa">/ˌklaɪməˈtɒlədʒɪsts/</span> <span class="pos">n.</span></td><td class="cn">气候学家</td></tr>
+  </table>
+
+  <div class="vocab-group">其他重要表达</div>
+  <table class="vocab-table">
+    <tr><td class="en">accurately measured <span class="pos">phr.</span></td><td class="cn">精确测量</td></tr>
+    <tr><td class="en">pieced together <span class="pos">phr.</span></td><td class="cn">拼接</td></tr>
+  </table>
+
+  <p style="text-align:center;font-size:11px;color:#a09888;letter-spacing:1px;margin-top:16px;">PenguinBear English · 张老师</p>
+</div>
+
+</body>
+</html>

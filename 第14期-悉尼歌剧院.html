@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sydney Opera House · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 14 期</div>
+  <div class="main-title">Sydney Opera House</div>
+  <div class="main-sub">悉尼歌剧院</div>
+  <div class="badge">雅思阅读 · 难度 中低</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    一个丹麦人从未到过悉尼，却设计出了澳大利亚的象征。<br>
+    700万预算花到1.02亿，他被赶出项目，再也没有回去。<br>
+    三十年后，人们又请他回来——不是盖楼，是守护楼。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 国际竞赛</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> In 1956 the Premier of New South Wales announced an international <span class="hl-en">competition</span> for the design of an opera house for Sydney.</div>
+    <div class="bilingual-cn">1956年，新南威尔士州长宣布为悉尼歌剧院的设计举办国际<span class="hl-cn">竞赛</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It attracted more than 200 entries and was won by Jørn Utzon, a <span class="hl-en">relatively</span> little-known architect from Denmark.</div>
+    <div class="bilingual-cn">吸引了200多份参赛作品，获胜者是来自丹麦、<span class="hl-cn">相对</span>不知名的建筑师乌松。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The story goes that during the judging, one judge, American architect Eero Saarinen, arrived after the other three judges had started assessing the entries. He looked through their rejected entries and stopped at the Utzon design, declaring it to be <span class="hl-en">outstanding</span>.</div>
+    <div class="bilingual-cn">传说在评审期间，美国建筑师沙里宁在其他三位评委已经开始评审后才到达。他翻看了他们淘汰的作品，停在乌松的设计前，宣布它<span class="hl-cn">出类拔萃</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 设计灵感</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> It was Utzon's life and travels that had shaped his design. Though he had never visited the site, he used his <span class="hl-en">maritime</span> background to study naval charts of Sydney Harbour.</div>
+    <div class="bilingual-cn">正是乌松的生活和旅行塑造了他的设计。虽然从没去过现场，但他用<span class="hl-cn">海事</span>背景研究了悉尼港的海图。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">His early exposure to shipbuilding provided the <span class="hl-en">inspiration</span> for the design of the roof, which is a series of curved 'shells' that look like the sails of a sailing ship <span class="hl-en">billowing</span> in the wind.</div>
+    <div class="bilingual-cn">他早年接触造船业为屋顶设计提供了<span class="hl-cn">灵感</span>——一系列弯曲的"壳"看起来像帆船在风中<span class="hl-cn">鼓动</span>的船帆。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">From his travels to Mexico, he had the idea of placing his building on a wide <span class="hl-en">horizontal</span> platform.</div>
+    <div class="bilingual-cn">从墨西哥之旅中，他获得了将建筑放在宽阔<span class="hl-cn">水平</span>平台上的想法。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 建设与技术创新</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Construction of the platform began in 1959, and throughout the early 1960s Utzon <span class="hl-en">amended</span> his original designs to develop a way to build the large shells.</div>
+    <div class="bilingual-cn">平台于1959年开始建设，整个1960年代初期乌松不断<span class="hl-cn">修改</span>原始设计以找到建造大型壳体的方法。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The construction of the roof brought together some of the world's best engineers and craftsmen, devising <span class="hl-en">innovative</span> techniques to create a major visual impact.</div>
+    <div class="bilingual-cn">屋顶的建设汇集了世界顶尖的工程师和工匠，设计了<span class="hl-cn">创新</span>的技术来创造强烈的视觉冲击。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The design was one of the first examples of the use of <span class="hl-en">computer-aided</span> design for complex shapes.</div>
+    <div class="bilingual-cn">这个设计是首批将<span class="hl-cn">计算机辅助</span>设计用于复杂形状的案例之一。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 预算超支与乌松退出</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> Although Utzon had <span class="hl-en">spectacular</span> plans for the interior, he was unable to realise them. Cost <span class="hl-en">overruns</span> contributed to <span class="hl-en">criticism</span> of the project.</div>
+    <div class="bilingual-cn">尽管乌松对内部有<span class="hl-cn">壮观</span>的计划，却无法实现。成本<span class="hl-cn">超支</span>引发了项目的<span class="hl-cn">批评</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">After a change of government, payments to Utzon were stopped and he was forced to <span class="hl-en">withdraw</span> as chief architect in 1966.</div>
+    <div class="bilingual-cn">政府更迭后，对乌松的付款被停止，他被迫于1966年<span class="hl-cn">退出</span>首席建筑师职务。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Following his resignation, there were protests through the streets led by prominent architect Harry Seidler, demanding that Utzon be <span class="hl-en">reinstated</span>.</div>
+    <div class="bilingual-cn">他辞职后，著名建筑师塞德勒等人领导了街头抗议，要求恢复乌松的职务。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Utzon was not reinstated and left Australia in 1966. He never returned. The original cost estimate was $7 million, but the Opera House was formally completed in 1973, having cost $102 million.</div>
+    <div class="bilingual-cn">乌松未被恢复职务，1966年离开澳大利亚，再也没回来。最初预算700万美元，歌剧院1973年正式完工，耗资1.02亿美元。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 建筑规模</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> Since its opening, Sydney Opera House has earned a <span class="hl-en">reputation</span> as a world-class performing-arts centre and become a <span class="hl-en">symbol</span> of both Sydney and Australia.</div>
+    <div class="bilingual-cn">自开幕以来，悉尼歌剧院赢得了世界级表演艺术中心的<span class="hl-cn">声誉</span>，成为悉尼和澳大利亚的<span class="hl-cn">象征</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It consists of a series of large precast 'shells' set on a <span class="hl-en">monumental</span> platform. The building is supported on 588 concrete <span class="hl-en">piers</span> sunk approximately 25 metres below sea level.</div>
+    <div class="bilingual-cn">它由一系列大型预制"壳"组成，坐落在一个<span class="hl-cn">宏伟</span>的平台上。建筑由588根混凝土<span class="hl-cn">墩</span>支撑，下沉至海平面下约25米。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 屋顶材料</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> The 'shells' are covered with over a million tiles <span class="hl-en">manufactured</span> in a factory in Sweden that generally produced stoneware tiles for the paper-mill industry.</div>
+    <div class="bilingual-cn">"壳"覆盖着超过一百万块瑞典工厂<span class="hl-cn">制造</span>的瓷砖，该工厂通常为造纸业生产粗陶砖。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The development of the special <span class="hl-en">ceramic</span> tiles took over three years. Apart from the tiles, the building's exterior is mostly <span class="hl-en">clad</span> with granite <span class="hl-en">quarried</span> in Australia.</div>
+    <div class="bilingual-cn">特殊<span class="hl-cn">陶瓷</span>砖的开发耗时三年多。除瓷砖外，建筑外部大部分<span class="hl-cn">覆盖</span>着澳大利亚<span class="hl-cn">开采</span>的花岗岩。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 演出场地</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Contrary to its name, Sydney Opera House includes multiple performance <span class="hl-en">venues</span>. It is among the <span class="hl-en">busiest</span> performing-arts centres in the world, holding over 1,500 performances each year.</div>
+    <div class="bilingual-cn">与名称相反，悉尼歌剧院包含多个表演<span class="hl-cn">场地</span>。它是世界上最<span class="hl-cn">繁忙</span>的表演艺术中心之一，每年举办超过1500场演出。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It hosts a large number of performing-arts companies, including the four <span class="hl-en">resident</span> companies: Opera Australia, the Australian Ballet, the Sydney Theatre Company and the Sydney Symphony Orchestra.</div>
+    <div class="bilingual-cn">它容纳了大量表演艺术团体，包括四个<span class="hl-cn">驻场</span>团体：澳大利亚歌剧团、澳大利亚芭蕾舞团、悉尼剧团和悉尼交响乐团。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 音乐厅与台阶</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> The Concert Hall is Sydney Opera House's most <span class="hl-en">prestigious</span> performance space. It delivers outstanding <span class="hl-en">acoustics</span> thanks to its high ceiling and wood panelling.</div>
+    <div class="bilingual-cn">音乐厅是悉尼歌剧院最<span class="hl-cn">有声望</span>的表演空间。高天花板和木镶板带来了卓越的<span class="hl-cn">声学</span>效果。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">There is a sizeable outdoor <span class="hl-en">forecourt</span> at the foot of the steps, which lead up to the main entrance and are nearly 100 metres wide.</div>
+    <div class="bilingual-cn">台阶底部有一个大型户外<span class="hl-cn">前庭</span>，台阶通向主入口，宽约100米。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑨段 · 乌松回归与改造</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑨</span> In 1999 Utzon was <span class="hl-en">re-engaged</span> to develop design principles to act as a guide for future changes. All of this work he did from his base in Europe.</div>
+    <div class="bilingual-cn">1999年，乌松被<span class="hl-cn">重新聘请</span>制定设计原则，作为未来改造的指南。所有这些工作他都在欧洲基地完成。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The first alteration to the exterior was the addition of a new <span class="hl-en">colonnade</span>, which shades nine large glass openings.</div>
+    <div class="bilingual-cn">外部的第一项改造是增加了新的<span class="hl-cn">柱廊</span>，为九个大玻璃开口提供遮阳。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This project, completed in 2006, enabled theatre patrons to see the <span class="hl-en">harbour</span> for the first time from the theatre <span class="hl-en">foyers</span>.</div>
+    <div class="bilingual-cn">这个2006年完成的项目使观众首次能从剧院<span class="hl-cn">门厅</span>看到<span class="hl-cn">海港</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The design also incorporates the first public lift and interior escalators to assist less-mobile patrons.</div>
+    <div class="bilingual-cn">设计还包含了第一个公共电梯和室内扶梯，帮助行动不便的观众。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑩段 · 世界遗产</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑩</span> Since 2007, the cultural, <span class="hl-en">heritage</span> and architectural importance of Sydney Opera House has been protected by its <span class="hl-en">inclusion</span> on the World Heritage List.</div>
+    <div class="bilingual-cn">自2007年以来，悉尼歌剧院的文化、<span class="hl-cn">遗产</span>和建筑重要性因被<span class="hl-cn">列入</span>世界遗产名录而受到保护。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">competition <span class="ipa">/ˌkɒmpəˈtɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 竞赛、比赛</p>
+  <div class="word-use">
+    "The Premier announced an international <strong>competition</strong> for the design of an opera house."<br>
+    <span class="cn">州长宣布为歌剧院设计举办国际竞赛。</span>
+  </div>
+  <p>compete（竞争）+ ition（名词后缀）。注意文中说的是 design competition（设计竞赛），不是体育比赛。competition 可以指各种形式的"比谁更好"的活动。动词 compete，形容词 competitive。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a contest → "There was a competition to design the best school logo."</p>
+  </div>
+  <div class="gen-quote">你参加过什么 competition？作文比赛？运动会？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">inspiration <span class="ipa">/ˌɪnspəˈreɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 灵感</p>
+  <div class="word-use">
+    "His early exposure to shipbuilding provided the <strong>inspiration</strong> for the design of the roof."<br>
+    <span class="cn">他早年接触造船业为屋顶设计提供了灵感。</span>
+  </div>
+  <p>in（进入）+ spir（呼吸）+ ation = 吸入灵感。动词 inspire（启发/激励）。be inspired by = 受……启发。文中造船→船帆→歌剧院屋顶，是一整条 inspiration 的链条。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a great idea from somewhere → "I got inspiration from watching a documentary."</p>
+  </div>
+  <div class="gen-quote">你的 inspiration 从哪里来？看动画片？读故事？还是做梦？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">innovative <span class="ipa">/ˈɪnəveɪtɪv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 创新的</p>
+  <div class="word-use">
+    "The roof construction brought together engineers devising <strong>innovative</strong> techniques to create a major visual impact."<br>
+    <span class="cn">屋顶建设汇集了工程师，设计了创新技术来创造强烈的视觉冲击。</span>
+  </div>
+  <p>in（进入）+ nov（新）+ ative = 引入新的东西。名词 innovation（创新）。建筑上用电脑设计复杂造型，在当时是非常 innovative 的。同义替换：groundbreaking / pioneering。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">new and clever → "The app had an innovative way to learn vocabulary."</p>
+  </div>
+  <div class="gen-quote">你见过最 innovative 的东西是什么？折叠手机？自动系鞋带的鞋？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">withdraw <span class="ipa">/wɪðˈdrɔː/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 退出、撤回</p>
+  <div class="word-use">
+    "Payments to Utzon were stopped and he was forced to <strong>withdraw</strong> as chief architect in 1966."<br>
+    <span class="cn">对乌松的付款被停止，他被迫于1966年退出首席建筑师职务。</span>
+  </div>
+  <p>with（向后）+ draw（拉）= 拉回来。名词 withdrawal（退出/撤回）。文中的 withdraw as chief architect = 辞去首席建筑师职务——不是因为主动辞职，而是被迫退出。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">pull out / step back → "He withdrew from the race because of injury."</p>
+  </div>
+  <div class="gen-quote">你有没有 withdraw 过什么？比如退出一个不想参加的比赛？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">prestigious <span class="ipa">/preˈstɪdʒəs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 有声望的</p>
+  <div class="word-use">
+    "The Concert Hall is Sydney Opera House's most <strong>prestigious</strong> performance space."<br>
+    <span class="cn">音乐厅是悉尼歌剧院最有声望的表演空间。</span>
+  </div>
+  <p>prestige（声望/威信）+ ious（形容词）。最 prestigious 的音乐厅 = 地位最高、最受尊敬的。名词 prestige。可以用来形容学校、奖项、职位等。注意拼写：prestigious 不是 prestigous。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very respected and famous → "Harvard is one of the most prestigious universities."</p>
+  </div>
+  <div class="gen-quote">你觉得什么职业最 prestigious？医生？律师？还是老师？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">建筑相关词汇</div>
+
+  <p>这篇文章充满了建筑专业词汇，理解它们就能想象出歌剧院的样子：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">platform</strong> — 平台：建筑的巨大基座</p>
+    <p><strong style="color:#5a7a4a;">shells</strong> — 壳：屋顶的弧形结构</p>
+    <p><strong style="color:#5a7a4a;">precast concrete</strong> — 预制混凝土：在工厂先做好再运到现场</p>
+    <p><strong style="color:#5a7a4a;">piers</strong> — 墩：支撑建筑的柱子</p>
+    <p><strong style="color:#5a7a4a;">tiles</strong> — 瓷砖：覆盖壳体的材料</p>
+    <p><strong style="color:#5a7a4a;">colonnade</strong> — 柱廊：一排柱子形成的走廊</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">base / roof chunks / factory-made blocks / pillars / roof tiles / row of pillars</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">荣誉与批评</div>
+
+  <p>从竞赛获胜到被赶出项目，再到被重新聘请——乌松的经历充满戏剧性：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">outstanding</strong> — 出类拔萃：沙里宁对乌松设计的评价</p>
+    <p><strong style="color:#5a7a4a;">criticism</strong> — 批评：预算超支引发的抨击</p>
+    <p><strong style="color:#5a7a4a;">withdraw</strong> — 退出：被迫辞职</p>
+    <p><strong style="color:#5a7a4a;">reinstated</strong> — 恢复职务：抗议者的诉求</p>
+    <p><strong style="color:#5a7a4a;">re-engaged</strong> — 重新聘请：33年后回归</p>
+    <p><strong style="color:#5a7a4a;">reputation</strong> — 声誉：最终成为世界级地标</p>
+  </div>
+
+  <p>从 outstanding 开始，到 reputation 结束——中间经历了 criticism、withdraw、reinstated、re-engaged，几乎是一部人物传记的关键词链条。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">really great / people saying bad things / step back / get your job back / hired again / famous name</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · The story goes that... 传说/据说</h4>
+    <p><strong>原文：</strong>"The story goes that during the judging of the competition, one judge... arrived after the other three judges had started assessing the entries. He looked through their rejected entries and stopped at the Utzon design, declaring it to be outstanding."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The story goes that + 一段叙述</p>
+    <p>"The story goes that..." 是讲一个带有传奇色彩的故事时的开头——不一定是确凿的历史事实，而是广为流传的说法。后面的叙述有两个精彩的细节：looked through their rejected entries（翻看被淘汰的作品）和 declaring it to be outstanding（宣布它出类拔萃），把沙里宁"慧眼识珠"的形象刻画得很有戏剧感。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The story goes that the recipe was discovered by accident when a chef dropped chocolate into the dough."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · It was... that had shaped... 正是……塑造了……</h4>
+    <p><strong>原文：</strong>"It was Utzon's life and travels that had shaped his design for the Sydney Opera House."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It was + 强调对象 + that + 谓语</p>
+    <p>It is/was... that... 是强调句式，用来强调某个因素特别重要。这里强调"生活和旅行"塑造了设计，而非技术或某个单一灵感。后面用三段说明具体如何塑造：船厂（屋顶灵感）、墨西哥（平台灵感）、海图（选址）。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It was her childhood experiences in the countryside that shaped her passion for environmental protection."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · Although... + 转折 + 结果</h4>
+    <p><strong>原文：</strong>"Although Utzon had spectacular plans for the interior, he was unable to realise them. Cost overruns contributed to criticism of the project and, after a change of government... he was forced to withdraw as chief architect."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Although + 正面事实 + 负面结果</p>
+    <p>注意这里的因果链：spectacular plans → unable to realise → cost overruns → criticism → change of government → forced to withdraw。一个接一个，像多米诺骨牌一样倒下。这种因果链在雅思阅读中经常被用来出题。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Although the team had an excellent design, they were unable to secure funding and the project was cancelled."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · Contrary to its name... 与名称相反</h4>
+    <p><strong>原文：</strong>"Contrary to its name, Sydney Opera House includes multiple performance venues."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Contrary to + 常见认知 + 实际事实</p>
+    <p>"Contrary to..." = 与……相反。用来纠正一个常见的误解：名字叫"歌剧院"但里面不止演歌剧，还有芭蕾、交响乐、戏剧——是综合性的表演艺术中心。这个短语是雅思写作 Task 2 中纠正错误观点的利器。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Contrary to popular belief, not all deserts are hot — Antarctica is a cold desert."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · Since... + 事实 + has been protected by...</h4>
+    <p><strong>原文：</strong>"Since 2007, the cultural, heritage and architectural importance of Sydney Opera House has been protected by its inclusion on the World Heritage List."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Since + 时间 + 主语 + have/has been + 过去分词 + by + 原因</p>
+    <p>"Since 2007" 标记时间起点，现在完成时被动语态（has been protected）强调从2007年到现在持续的状态。by its inclusion on the World Heritage List 说明了保护的方式。整句话一句话总结了歌剧院的终极地位——被列入世界遗产。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Since 1985, the giant panda has been protected by laws against poaching and habitat destruction."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–7 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Utzon was famous for his work before he designed the Opera House.
+    <div class="trace"><strong>原文对应：</strong>①段："a <strong>relatively little-known</strong> architect from Denmark"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>famous × 。原文明确说他是"相对不知名的建筑师"（relatively little-known）。所以他在设计歌剧院之前并不有名，而正是歌剧院让他变得有名。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Utzon's design was favoured by the four judges of the competition from the beginning.
+    <div class="trace"><strong>原文对应：</strong>①段：Saarinen 到达时 "the other three judges had started assessing the entries"——"looked through <strong>their rejected entries</strong>"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>favoured by the four judges from the beginning × 。乌松的设计最初被另外三位评委"rejected"（淘汰）了，是沙里宁从被淘汰的作品中把它挑出来的。所以从一开始并没有被四位评委一致看好。<br>
+    <strong>陷阱提示：</strong>注意 "from the beginning"——一开始那三位评委已经把它淘汰了。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> Utzon's knowledge of boats gave him the idea for parts of the Opera House.
+    <div class="trace"><strong>原文对应：</strong>②段："His early exposure to shipbuilding provided the inspiration for the design of the roof"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>knowledge of boats = early exposure to shipbuilding。gave him the idea = provided the inspiration。屋顶的"壳"设计来自船帆的灵感，所以船的知识确实给了歌剧院的设计灵感。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Utzon was impressed by the opera houses he had seen in Mexico.
+    <div class="trace"><strong>原文对应：</strong>②段："From his travels to Mexico, he had the idea of placing his building on a wide horizontal platform."——只提到平台灵感，未说"歌剧院的印象"。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>impressed by the opera houses he had seen in Mexico × 。原文只说墨西哥之旅让他产生了"放在平台上"的想法，但没说他在墨西哥看了歌剧院（事实上墨西哥之旅可能是看了玛雅金字塔之类的建筑）。题干里的"opera houses"是添加的信息，原文没有。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Utzon changed his designs in the 1960s after construction began.
+    <div class="trace"><strong>原文对应：</strong>③段："throughout the early 1960s Utzon <strong>amended</strong> his original designs"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>changed his designs = amended his original designs。construction began in 1959，他在1960年代 early 修改设计——construction began 之后。完全吻合。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Seidler defended Utzon's role as architect.
+    <div class="trace"><strong>原文对应：</strong>④段："protests through the streets led by prominent architect Harry Seidler... demanding that Utzon be <strong>reinstated</strong> as architect"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>defended Utzon's role as architect = demanded that Utzon be reinstated as architect。Seidler 领导街头抗议，要求恢复乌松的首席建筑师职务——这就是在为他辩护。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> Utzon went back to Australia in 1973 for the opening of the Opera House.
+    <div class="trace"><strong>原文对应：</strong>④段："Utzon... left Australia in 1966. <strong>He never returned</strong>."<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>went back × 。原文明确说他"再也没有回来过"（He never returned）。1973年开幕时他并不在现场——这也是歌剧院故事中最令人唏嘘的一部分。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 8–13 · 笔记填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Complete the notes. Choose ONE WORD AND/OR A NUMBER from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Final cost: $ _______
+    <div class="trace"><strong>原文对应：</strong>④段："having cost <strong>$102 million</strong>"<br>
+    <strong>答案：102 million</strong></div>
+    <div class="explain"><strong>讲解：</strong>ONE WORD AND/OR A NUMBER——所以"102 million"完全符合要求。注意原始预算是$7 million，最终造价是$102 million，差了十多倍。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Over a million tiles from _______
+    <div class="trace"><strong>原文对应：</strong>⑥段："tiles manufactured in a factory in <strong>Sweden</strong>"<br>
+    <strong>答案：Sweden</strong></div>
+    <div class="explain"><strong>讲解：</strong>over a million tiles from Sweden = covered with over a million tiles manufactured in Sweden。瑞典工厂原本生产造纸业用的粗陶砖，但特别为歌剧院开发了陶瓷砖，耗时超过三年。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> _______ from Australia covering the outside walls
+    <div class="trace"><strong>原文对应：</strong>⑥段："the building's exterior is mostly clad with <strong>granite</strong> quarried in Australia"<br>
+    <strong>答案：Granite</strong></div>
+    <div class="explain"><strong>讲解：</strong>cover the outside walls = clad the exterior。答案 Granite（花岗岩），来自澳大利亚本土采石场。注意首字母大写小写都可以接受。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> _______ performing-arts companies have their home base at the Opera House
+    <div class="trace"><strong>原文对应：</strong>⑦段："including the <strong>four</strong> resident companies"<br>
+    <strong>答案：four</strong></div>
+    <div class="explain"><strong>讲解：</strong>have their home base = resident（驻场的）。四家驻场团体：澳大利亚歌剧团、芭蕾舞团、悉尼剧团、悉尼交响乐团。数字 four 是 ONE WORD，符合要求。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> A large _______ at the foot of a wide staircase
+    <div class="trace"><strong>原文对应：</strong>⑧段："There is a sizeable outdoor <strong>forecourt</strong> at the foot of the steps"<br>
+    <strong>答案：forecourt</strong></div>
+    <div class="explain"><strong>讲解：</strong>a large = a sizeable outdoor。at the foot of a wide staircase = at the foot of the steps（台阶底部）。forecourt（前庭）是一个合成词：fore（前）+ court（庭院）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Openings made the _______ visible from foyers
+    <div class="trace"><strong>原文对应：</strong>⑨段："enabled theatre patrons to see the <strong>harbour</strong> for the first time from the theatre foyers"<br>
+    <strong>答案：harbour</strong></div>
+    <div class="explain"><strong>讲解：</strong>Openings = nine large glass openings（新柱廊的玻璃开口）。made visible = enabled... to see。from foyers = from the theatre foyers。柱廊改造后，观众第一次能从门厅看到悉尼港。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">竞赛与灵感</div>
+  <table class="vocab-table">
+    <tr><td class="en">competition <span class="ipa">/ˌkɒmpəˈtɪʃn/</span> <span class="pos">n.</span></td><td class="cn">竞赛</td></tr>
+    <tr><td class="en">relatively <span class="ipa">/ˈrelətɪvli/</span> <span class="pos">adv.</span></td><td class="cn">相对地</td></tr>
+    <tr><td class="en">outstanding <span class="ipa">/aʊtˈstændɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">出类拔萃的</td></tr>
+    <tr><td class="en">maritime <span class="ipa">/ˈmærɪtaɪm/</span> <span class="pos">adj.</span></td><td class="cn">海事的</td></tr>
+    <tr><td class="en">inspiration <span class="ipa">/ˌɪnspəˈreɪʃn/</span> <span class="pos">n.</span></td><td class="cn">灵感</td></tr>
+    <tr><td class="en">billowing <span class="ipa">/ˈbɪləʊɪŋ/</span> <span class="pos">adj.</span></td><td class="cn">鼓动的</td></tr>
+    <tr><td class="en">horizontal <span class="ipa">/ˌhɒrɪˈzɒntl/</span> <span class="pos">adj.</span></td><td class="cn">水平的</td></tr>
+  </table>
+
+  <div class="vocab-group">建设与技术</div>
+  <table class="vocab-table">
+    <tr><td class="en">amended <span class="ipa">/əˈmendɪd/</span> <span class="pos">v.</span></td><td class="cn">修改</td></tr>
+    <tr><td class="en">innovative <span class="ipa">/ˈɪnəveɪtɪv/</span> <span class="pos">adj.</span></td><td class="cn">创新的</td></tr>
+    <tr><td class="en">computer-aided <span class="pos">adj.</span></td><td class="cn">计算机辅助的</td></tr>
+    <tr><td class="en">manufactured <span class="ipa">/ˌmænjuˈfæktʃəd/</span> <span class="pos">v.</span></td><td class="cn">制造</td></tr>
+    <tr><td class="en">ceramic <span class="ipa">/səˈræmɪk/</span> <span class="pos">adj.</span></td><td class="cn">陶瓷的</td></tr>
+    <tr><td class="en">clad <span class="ipa">/klæd/</span> <span class="pos">v.</span></td><td class="cn">覆盖</td></tr>
+    <tr><td class="en">quarried <span class="ipa">/ˈkwɒrid/</span> <span class="pos">v.</span></td><td class="cn">开采</td></tr>
+  </table>
+
+  <div class="vocab-group">挫折与抗争</div>
+  <table class="vocab-table">
+    <tr><td class="en">spectacular <span class="ipa">/spekˈtækjələ(r)/</span> <span class="pos">adj.</span></td><td class="cn">壮观的</td></tr>
+    <tr><td class="en">overruns <span class="ipa">/ˈəʊvərʌnz/</span> <span class="pos">n.</span></td><td class="cn">超支</td></tr>
+    <tr><td class="en">criticism <span class="ipa">/ˈkrɪtɪsɪzəm/</span> <span class="pos">n.</span></td><td class="cn">批评</td></tr>
+    <tr><td class="en">withdraw <span class="ipa">/wɪðˈdrɔː/</span> <span class="pos">v.</span></td><td class="cn">退出</td></tr>
+    <tr><td class="en">reinstated <span class="ipa">/ˌriːɪnˈsteɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">恢复职务</td></tr>
+    <tr><td class="en">re-engaged <span class="ipa">/ˌriːɪnˈɡeɪdʒd/</span> <span class="pos">v.</span></td><td class="cn">重新聘请</td></tr>
+  </table>
+
+  <div class="vocab-group">建筑与场地</div>
+  <table class="vocab-table">
+    <tr><td class="en">reputation <span class="ipa">/ˌrepjuˈteɪʃn/</span> <span class="pos">n.</span></td><td class="cn">声誉</td></tr>
+    <tr><td class="en">symbol <span class="ipa">/ˈsɪmbl/</span> <span class="pos">n.</span></td><td class="cn">象征</td></tr>
+    <tr><td class="en">monumental <span class="ipa">/ˌmɒnjuˈmentl/</span> <span class="pos">adj.</span></td><td class="cn">宏伟的</td></tr>
+    <tr><td class="en">piers <span class="ipa">/pɪəz/</span> <span class="pos">n.</span></td><td class="cn">墩</td></tr>
+    <tr><td class="en">venues <span class="ipa">/ˈvenjuːz/</span> <span class="pos">n.</span></td><td class="cn">场馆</td></tr>
+    <tr><td class="en">busiest <span class="ipa">/ˈbɪziɪst/</span> <span class="pos">adj.</span></td><td class="cn">最繁忙的</td></tr>
+    <tr><td class="en">resident <span class="ipa">/ˈrezɪdənt/</span> <span class="pos">adj.</span></td><td class="cn">驻场的</td></tr>
+    <tr><td class="en">prestigious <span class="ipa">/preˈstɪdʒəs/</span> <span class="pos">adj.</span></td><td class="cn">有声望的</td></tr>
+    <tr><td class="en">acoustics <span class="ipa">/əˈkuːstɪks/</span> <span class="pos">n.</span></td><td class="cn">声学效果</td></tr>
+    <tr><td class="en">forecourt <span class="ipa">/ˈfɔːkɔːt/</span> <span class="pos">n.</span></td><td class="cn">前庭</td></tr>
+  </table>
+
+  <div class="vocab-group">后期改造</div>
+  <table class="vocab-table">
+    <tr><td class="en">colonnade <span class="ipa">/ˌkɒləˈneɪd/</span> <span class="pos">n.</span></td><td class="cn">柱廊</td></tr>
+    <tr><td class="en">harbour <span class="ipa">/ˈhɑːbə(r)/</span> <span class="pos">n.</span></td><td class="cn">海港</td></tr>
+    <tr><td class="en">foyers <span class="ipa">/ˈfɔɪeɪz/</span> <span class="pos">n.</span></td><td class="cn">门厅</td></tr>
+    <tr><td class="en">heritage <span class="ipa">/ˈherɪtɪdʒ/</span> <span class="pos">n.</span></td><td class="cn">遗产</td></tr>
+    <tr><td class="en">inclusion <span class="ipa">/ɪnˈkluːʒn/</span> <span class="pos">n.</span></td><td class="cn">列入</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

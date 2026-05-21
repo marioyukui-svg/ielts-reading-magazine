@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucy · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 30 期</div>
+  <div class="main-title">What Lucy Taught Us</div>
+  <div class="main-sub">露西教我们的事</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    一块肘骨碎片，引出320万年前最完整的早期人类。<br>
+    她脑子和猩猩一样大，但已经会直立走路。<br>
+    她12岁就成年了——和现代人不一样，她的童年很短。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 发现</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> In 1974, <span class="hl-en">palaeoanthropologist</span> Donald Johanson spotted a small piece of bone in the Afar region of Ethiopia. He recognised it came from the elbow of a human <span class="hl-en">ancestor</span>.</div>
+    <div class="bilingual-cn">1974年，<span class="hl-cn">古人类学家</span>约翰逊在埃塞俄比亚阿法尔地区发现了一小块骨头。他认出它来自人类<span class="hl-cn">祖先</span>的肘部。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">"As I looked up the slopes, I saw bits of the skull, a chunk of jaw, a couple of <span class="hl-en">vertebrae</span>," says Johanson.</div>
+    <div class="bilingual-cn">"我往坡上看，看到了头骨碎片、一块下颌骨、几块<span class="hl-cn">椎骨</span>，"约翰逊说。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 意义</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> The <span class="hl-en">sediments</span> at the site were known to be 3.5 million years old. It was the most ancient early human ever found.</div>
+    <div class="bilingual-cn">该地点的<span class="hl-cn">沉积物</span>已知有350万年历史。这是有史以来发现的最古老的早期人类。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Later it became apparent that 40% of the <span class="hl-en">skeleton</span> had been preserved—the most complete ever found.</div>
+    <div class="bilingual-cn">后来发现40%的<span class="hl-cn">骨架</span>被保存了下来——是有史以来最完整的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 命名</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> At the campsite that night, Johanson played a Beatles song called "Lucy in the Sky with Diamonds". As the skeleton was thought to be female due to its size, someone suggested calling it Lucy.</div>
+    <div class="bilingual-cn">当晚在营地，约翰逊播放了披头士的歌《露西在缀满钻石的天空》。由于骨架大小被认为是女性，有人建议叫它露西。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The name stuck and "all of a sudden, she became a person." The discussion was <span class="hl-en">dominated</span> by questions: how old was she, did she have children, and might she be our direct ancestor?</div>
+    <div class="bilingual-cn">这个名字被保留了下来，"突然间，她变成了一个人。"讨论被各种问题<span class="hl-cn">主导</span>：她多大？她有孩子吗？她是我们的直系祖先吗？</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 身体特征</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> Lucy had an incredible combination of <span class="hl-en">primitive</span> and derived features. Her skull and jaws were more ape-like, and her <span class="hl-en">braincase</span> was no bigger than that of a chimpanzee.</div>
+    <div class="bilingual-cn">露西拥有惊人的原始与衍生特征的组合。她的头骨和下颌更像猿类，<span class="hl-cn">脑颅</span>不比黑猩猩的大。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 直立行走</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> It was apparent that Lucy walked upright. The shape and positioning of her <span class="hl-en">pelvis</span> reflected a fully upright <span class="hl-en">gait</span>.</div>
+    <div class="bilingual-cn">露西显然是直立行走的。她的<span class="hl-cn">骨盆</span>形状和位置反映了完全的直立<span class="hl-cn">步态</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Lucy strengthened the idea that walking was one of the <span class="hl-en">selective</span> pressures driving human evolution. Early humans did not need bigger brains to take defining steps away from apes. Extra <span class="hl-en">brainpower</span> only came over a million years later.</div>
+    <div class="bilingual-cn">露西强化了一个观点：行走是驱动人类进化的<span class="hl-cn">选择</span>压力之一。早期人类不需要更大的大脑就能迈出与猿类分离的决定性步伐。额外的<span class="hl-cn">脑力</span>在100多万年后才出现。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 树上与地面</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> Lucy spent time up in the trees. It may be that upright walking evolved as a way to walk along <span class="hl-en">branches</span> that would otherwise be too flexible.</div>
+    <div class="bilingual-cn">露西会在树上活动。直立行走可能是在树上演化出来的一种在<span class="hl-cn">树枝</span>上行走的方式，否则树枝太软无法行走。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Hunting for food may have been the real reason for heading to the <span class="hl-en">ground</span>.</div>
+    <div class="bilingual-cn">寻找食物可能是走向<span class="hl-cn">地面</span>的真正原因。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 饮食变化</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Studies of food remains trapped on preserved human <span class="hl-en">teeth</span> indicate that several species were expanding their diet around 3.5 million years ago. Instead of mostly eating <span class="hl-en">fruit</span> from trees, they began to include grasses and possibly meat.</div>
+    <div class="bilingual-cn">对保存在人类<span class="hl-cn">牙齿</span>上食物残渣的研究表明，约350万年前几个物种正在扩展它们的食谱。它们不再主要吃树上的<span class="hl-cn">水果</span>，而是开始吃草和可能的肉类。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Fossilised crocodile and turtle <span class="hl-en">eggs</span> were found near her skeleton, suggesting that Lucy may have died while foraging for them.</div>
+    <div class="bilingual-cn">在她的骨架附近发现了鳄鱼和龟的<span class="hl-cn">蛋</span>化石，表明露西可能是在寻找它们时死亡的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 工具使用</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> In 2010, archaeologists uncovered animal <span class="hl-en">bones</span> with scratches that seem to have been made by stone tools. This suggests that Lucy and her relatives used stone tools to eat meat.</div>
+    <div class="bilingual-cn">2010年，考古学家发现了带有刮痕的动物<span class="hl-cn">骨头</span>，这些刮痕似乎是由石器造成的。这表明露西和她的亲戚使用石器来吃肉。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">There have since been heated <span class="hl-en">debates</span> over whether or not the marks were really made by tools.</div>
+    <div class="bilingual-cn">此后对于这些痕迹是否真的是工具造成的，一直存在激烈的<span class="hl-cn">争论</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑨段 · 童年与大脑</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑨</span> Lucy's <span class="hl-en">childhood</span> was much briefer than ours. We know that Lucy was a full-grown adult because she had wisdom teeth and her bones had fused. Unlike modern humans, she grew to full size very quickly, and the time of death was when she was around 12 years old.</div>
+    <div class="bilingual-cn">露西的<span class="hl-cn">童年</span>比我们的短暂得多。我们知道露西是完全成年个体，因为她有智齿、骨骼已经愈合。与现代人不同，她很快长到成年体型，死亡时大约12岁。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A recent study of a 3-year-old early human suggested that their <span class="hl-en">brains</span> matured much earlier than ours do.</div>
+    <div class="bilingual-cn">一项对3岁早期人类的研究表明，他们的<span class="hl-cn">大脑</span>成熟得比我们早得多。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">ancestor <span class="ipa">/ˈænsestə(r)/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 祖先</p>
+  <div class="word-use">
+    "Johanson recognised the bone came from the elbow of a human <strong>ancestor</strong>."<br>
+    <span class="cn">约翰逊认出这块骨头来自人类祖先的肘部。</span>
+  </div>
+  <p>an（前）+ cester（走）= 走在我们前面的人。Lucy 属于早期人类祖先的一支。形容词 ancestral（祖先的）。反义词 descendant（后代）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a person who lived long before us → "My ancestors came from China."</p>
+  </div>
+  <div class="gen-quote">你知道你的 ancestors 来自哪里吗？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">skeleton <span class="ipa">/ˈskelɪtn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 骨架、骨骼</p>
+  <div class="word-use">
+    "40% of the <strong>skeleton</strong> had been preserved—the most complete ever found."<br>
+    <span class="cn">40%的骨架被保存下来——是有史以来最完整的。</span>
+  </div>
+  <p>Lucy 的骨架保留了40%，这在320万年前的化石中是极其罕见的。通常骨骼会随时间分解，但 Lucy 被迅速掩埋，得以保存。形容词 skeletal（骨骼的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">the bones of a body → "The skeleton of a dinosaur was found in the desert."</p>
+  </div>
+  <div class="gen-quote">你觉得发现了 skeleton 之后，科学家怎么判断它有多少岁？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">primitive <span class="ipa">/ˈprɪmətɪv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 原始的、早期的</p>
+  <div class="word-use">
+    "Lucy had a combination of <strong>primitive</strong> and derived features."<br>
+    <span class="cn">露西拥有原始与衍生特征的组合。</span>
+  </div>
+  <p>primit（第一/最初）+ ive = 最初的。Lucy 既有 primitive features（像猿的头骨和大脑），也有 derived features（像人的骨盆和直立行走）。这个组合让她如此独特。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">simple and from early times → "Primitive tools were made of stone and bone."</p>
+  </div>
+  <div class="gen-quote">你觉得 primitive 一定是"不好"的吗？和"简单"有什么区别？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">gait <span class="ipa">/ɡeɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 步态、行走方式</p>
+  <div class="word-use">
+    "The shape and positioning of her pelvis reflected a fully upright <strong>gait</strong>."<br>
+    <span class="cn">她骨盆的形状和位置反映了完全的直立步态。</span>
+  </div>
+  <p>gait = 一个人走路的方式。Lucy 的 gait 是 bipedal（两足直立）——这是她最关键的 derived feature。从骨盆的形状，科学家能判断出她是像人一样走路，还是像猿一样用四肢。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">the way someone walks → "He walked with a slow, steady gait."</p>
+  </div>
+  <div class="gen-quote">你能从 gait 认出你的朋友吗？每个人走路的姿势不同。</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">debate <span class="ipa">/dɪˈbeɪt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词/动词 · 争论、辩论</p>
+  <div class="word-use">
+    "There have since been heated <strong>debates</strong> over whether the marks were really made by tools."<br>
+    <span class="cn">此后对于这些痕迹是否真的是工具造成的，一直存在激烈的争论。</span>
+  </div>
+  <p>de（向下）+ bate（打）= 打嘴仗。科学中的 debate 是好事——不同观点推动研究前进。Lucy 的骨头上的刮痕是不是石器造成的？这个 debate 持续至今。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">discussion with different opinions → "There was a debate about which movie was better."</p>
+  </div>
+  <div class="gen-quote">你有过 debate 吗？比如和朋友争论哪部电影更好看？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">化石研究的关键词</div>
+
+  <p>这篇文章涉及了古人类学的不同研究方法：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">sediments</strong> — 沉积物：通过地层判断化石年龄</p>
+    <p><strong style="color:#5a7a4a;">skeleton</strong> — 骨架：骨骼结构揭示运动方式</p>
+    <p><strong style="color:#5a7a4a;">pelvis</strong> — 骨盆：判断直立行走的关键</p>
+    <p><strong style="color:#5a7a4a;">braincase</strong> — 脑颅：测量大脑大小</p>
+    <p><strong style="color:#5a7a4a;">teeth</strong> — 牙齿：分析饮食结构</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">dirt layers / bones / hip bone / skull / teeth</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">从猿到人的关键变化</div>
+
+  <p>Lucy 展示了几个人类进化的关键节点：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">branches → ground</strong> — 从树上到地面</p>
+    <p><strong style="color:#5a7a4a;">fruit → meat</strong> — 从素食到杂食</p>
+    <p><strong style="color:#5a7a4a;">no tools → stone tools</strong> — 从无工具到使用石器</p>
+    <p><strong style="color:#5a7a4a;">short childhood → long childhood</strong> — 从快速成熟到漫长的童年</p>
+    <p><strong style="color:#5a7a4a;">small brain → big brain</strong> — 从小脑到大脑</p>
+  </div>
+
+  <p>这些转变不是同时发生的。Lucy 已经会直立行走了，但大脑还是猩猩大小——说明walking先于thinking。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">trees to land / fruit to meat / no tools to tools / fast growing to slow growing / small brain to big brain</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · Straight away, he recognised that... 立刻认出……</h4>
+    <p><strong>原文：</strong>"Straight away, he recognised that it came from the elbow of a human ancestor."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Straight away + 主语 + recognised that + 识别结果</p>
+    <p>"straight away" = 立刻/马上。约翰逊看到一小块骨头就立刻认出它是人类祖先的肘部——说明他非常专业，也说明这块骨头的特征非常明显。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Straight away, the experienced teacher recognised that the student had a natural talent for mathematics."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · The name stuck and "all of a sudden, she became a person"</h4>
+    <p><strong>原文：</strong>"The name stuck and, all of a sudden, she became a person."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The name stuck and, all of a sudden, + 主语 + became + 新身份</p>
+    <p>"the name stuck" = 这个名字被保留了下来。"all of a sudden" = 突然间。给化石起名字让这个320万年前的骨架从一个科学标本变成了"一个person"。这个名字（Lucy）来自一首歌——这个细节让整个故事格外有人情味。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The nickname stuck and, all of a sudden, the quiet new student became known as the class clown."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · It was immediately apparent that... 显而易见……</h4>
+    <p><strong>原文：</strong>"It was immediately apparent that Lucy walked upright."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It was immediately apparent that + 观察结论</p>
+    <p>"it was immediately apparent that..." = 立刻就显而易见了。科学家通过 Lucy 的骨盆形状就判断出她是直立行走的——不需要看完整的骨架。后面的句子解释了为什么：骨盆的形状和位置反映了直立步态。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It was immediately apparent that the painting was a fake, even to an untrained eye."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · Early humans did not need bigger brains to take defining steps away from apes</h4>
+    <p><strong>原文：</strong>"Early humans did not need bigger brains to take defining steps away from apes."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 主语 + did not need + 事物A + to + 动作B</p>
+    <p>这句话推翻了"大脑变大才让人和猿分开"的常见认知。Lucy 的脑子和猩猩一样大，但她已经会直立行走了——所以"迈出决定性步伐"（take defining steps，一语双关：既是"步伐"也是"进步"）靠的不是大脑。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Successful startups did not need huge funding to take defining steps toward changing their industry."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · Instead of..., they began to... 不再是……而是开始……</h4>
+    <p><strong>原文：</strong>"Instead of mostly eating fruit from trees, they began to include grasses and possibly meat."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Instead of + 旧习惯 + 主语 + began to + 新做法</p>
+    <p>"Instead of... they began to..." 是一个对比结构，描述饮食习惯的根本改变。从 fruit（树上果实）到 grasses and meat（草和肉）——这个转变可能促使早期人类更多地在地面活动，从而推动了直立行走的演化。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Instead of spending all their free time on social media, they began to explore outdoor activities."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–5 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> Donald Johanson was uncertain about the nature of the elbow bone he found.
+    <div class="trace"><strong>原文对应：</strong>①段："Straight away, he recognised that it came from the elbow of a human ancestor"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>uncertain × 。他 straight away（立刻）就认出了这是人类祖先的肘部——非常确定。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Several bones were found by Donald Johanson at the same site.
+    <div class="trace"><strong>原文对应：</strong>①段："bits of the skull, a chunk of jaw, a couple of vertebrae"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>several bones = bits of skull, jaw, vertebrae。约翰逊在同一地点发现了多块骨头。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> The experts realised the importance of the discovery.
+    <div class="trace"><strong>原文对应：</strong>②段："It was immediately obvious that the skeleton was a significant find"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>realised the importance = it was immediately obvious it was significant。因为该地层的沉积物已知有350万年历史。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> It was the upper part of the skeleton that had suffered the least damage.
+    <div class="trace"><strong>原文对应：</strong>②段只说40%的骨架被保存了，未说明哪部分保存得最好。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章提到了骨架的完整度（40%），但没有说上半部分比下半部分保存得更好。upper part / least damage 这些信息原文没有。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> The skeleton's measurements helped Johanson's team to decide if it was male or female.
+    <div class="trace"><strong>原文对应：</strong>③段："the skeleton was thought to be female <strong>due to its size</strong>"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>measurements = size。骨架较小 → 判断为女性。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 6–13 · 笔记填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> upright movement possibly started among the ______ of trees
+    <div class="trace"><strong>原文对应：</strong>⑥段："upright walking evolved in the trees, as a way to walk along <strong>branches</strong>"<br>
+    <strong>答案：branches</strong></div>
+    <div class="explain"><strong>讲解：</strong>among the branches of trees = 在树枝间。直立行走可能是在树上沿树枝行走时演化出来的。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> probably moved to the ______ in search of food
+    <div class="trace"><strong>原文对应：</strong>⑥段："Hunting for food may have been the real reason for heading to the <strong>ground</strong>"<br>
+    <strong>答案：ground</strong></div>
+    <div class="explain"><strong>讲解：</strong>moved to the ground = heading to the ground。为了寻找食物（狩猎），早期人类开始到地面上活动。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> analysis of food in the ______ of early human skeletons
+    <div class="trace"><strong>原文对应：</strong>⑦段："Studies of the remains of food trapped on preserved human <strong>teeth</strong>"<br>
+    <strong>答案：teeth</strong></div>
+    <div class="explain"><strong>讲解：</strong>通过牙齿上残留的食物残渣来分析古人类的饮食。注意原文说的是"teeth"。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> meat and grasses were substituted for ______
+    <div class="trace"><strong>原文对应：</strong>⑦段："Instead of mostly eating <strong>fruit</strong> from trees, they began to include grasses and possibly meat"<br>
+    <strong>答案：fruit</strong></div>
+    <div class="explain"><strong>讲解：</strong>substituted for = instead of。它们的食谱从水果（fruit）转变为草类和肉类。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> ______ that were located close to Lucy suggest these were also part of her diet
+    <div class="trace"><strong>原文对应：</strong>⑦段："Fossilised crocodile and turtle <strong>eggs</strong> were found near her skeleton"<br>
+    <strong>答案：eggs</strong></div>
+    <div class="explain"><strong>讲解：</strong>located close to = found near。鳄鱼和龟的蛋（eggs）化石在露西骨架附近被发现，暗示她可能以这些蛋为食。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> ______ that were found had marks on them, possibly made by tools
+    <div class="trace"><strong>原文对应：</strong>⑧段："uncovered animal <strong>bones</strong> with scratches that seem to have been made by stone tools"<br>
+    <strong>答案：bones</strong></div>
+    <div class="explain"><strong>讲解：</strong>有刮痕的动物骨头（bones）表明早期人类可能已经使用石器来切肉。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> modern-day humans have a longer ______ than Lucy did
+    <div class="trace"><strong>原文对应：</strong>⑨段："Lucy's <strong>childhood</strong> was much briefer than ours"<br>
+    <strong>答案：childhood</strong></div>
+    <div class="explain"><strong>讲解：</strong>longer childhood = much briefer than ours。原文直接说露西的童年比我们的短暂得多，所以现代人拥有更长的童年。她12岁时骨架已经完全成熟（有智齿、骨骼愈合），说明她发育速度比现代人快很多。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> the ______ of modern-day humans appear to develop later than Lucy's did
+    <div class="trace"><strong>原文对应：</strong>⑨段："their <strong>brains</strong> matured much earlier than ours do"<br>
+    <strong>答案：brains</strong></div>
+    <div class="explain"><strong>讲解：</strong>develop later = matured later。早期人类的大脑比现代人的大脑成熟得更早。现代人的大脑需要更长时间发育——这可能和我们需要学习更多东西有关。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">发现与命名</div>
+  <table class="vocab-table">
+    <tr><td class="en">palaeoanthropologist <span class="ipa">/ˌpæliəʊˌænθrəˈpɒlədʒɪst/</span> <span class="pos">n.</span></td><td class="cn">古人类学家</td></tr>
+    <tr><td class="en">ancestor <span class="ipa">/ˈænsestə(r)/</span> <span class="pos">n.</span></td><td class="cn">祖先</td></tr>
+    <tr><td class="en">vertebrae <span class="ipa">/ˈvɜːtɪbriː/</span> <span class="pos">n.</span></td><td class="cn">椎骨</td></tr>
+    <tr><td class="en">sediments <span class="ipa">/ˈsedɪmənts/</span> <span class="pos">n.</span></td><td class="cn">沉积物</td></tr>
+    <tr><td class="en">skeleton <span class="ipa">/ˈskelɪtn/</span> <span class="pos">n.</span></td><td class="cn">骨架</td></tr>
+    <tr><td class="en">dominated <span class="ipa">/ˈdɒmɪneɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">主导</td></tr>
+    <tr><td class="en">combination <span class="ipa">/ˌkɒmbɪˈneɪʃn/</span> <span class="pos">n.</span></td><td class="cn">组合</td></tr>
+    <tr><td class="en">preserved <span class="ipa">/prɪˈzɜːvd/</span> <span class="pos">v.</span></td><td class="cn">保存</td></tr>
+    <tr><td class="en">ancient <span class="ipa">/ˈeɪnʃənt/</span> <span class="pos">adj.</span></td><td class="cn">古老的</td></tr>
+    <tr><td class="en">evolved <span class="ipa">/ɪˈvɒlvd/</span> <span class="pos">v.</span></td><td class="cn">演化</td></tr>
+    <tr><td class="en">matured <span class="ipa">/məˈtʃʊəd/</span> <span class="pos">v.</span></td><td class="cn">成熟</td></tr>
+    <tr><td class="en">suggested <span class="ipa">/səˈdʒestɪd/</span> <span class="pos">v.</span></td><td class="cn">表明</td></tr>
+    <tr><td class="en">foraging <span class="ipa">/ˈfɒrɪdʒɪŋ/</span> <span class="pos">v.</span></td><td class="cn">觅食</td></tr>
+    <tr><td class="en">spotted <span class="ipa">/ˈspɒtɪd/</span> <span class="pos">v.</span></td><td class="cn">发现</td></tr>
+    <tr><td class="en">traits <span class="ipa">/treɪts/</span> <span class="pos">n.</span></td><td class="cn">特征</td></tr>
+  </table>
+
+  <div class="vocab-group">身体特征</div>
+  <table class="vocab-table">
+    <tr><td class="en">primitive <span class="ipa">/ˈprɪmətɪv/</span> <span class="pos">adj.</span></td><td class="cn">原始的</td></tr>
+    <tr><td class="en">braincase <span class="ipa">/ˈbreɪnkeɪs/</span> <span class="pos">n.</span></td><td class="cn">脑颅</td></tr>
+    <tr><td class="en">pelvis <span class="ipa">/ˈpelvɪs/</span> <span class="pos">n.</span></td><td class="cn">骨盆</td></tr>
+    <tr><td class="en">gait <span class="ipa">/ɡeɪt/</span> <span class="pos">n.</span></td><td class="cn">步态</td></tr>
+    <tr><td class="en">selective <span class="ipa">/sɪˈlektɪv/</span> <span class="pos">adj.</span></td><td class="cn">选择的</td></tr>
+    <tr><td class="en">brainpower <span class="ipa">/ˈbreɪnpaʊə(r)/</span> <span class="pos">n.</span></td><td class="cn">脑力</td></tr>
+  </table>
+
+  <div class="vocab-group">行为与饮食</div>
+  <table class="vocab-table">
+    <tr><td class="en">branches <span class="ipa">/ˈbrɑːntʃɪz/</span> <span class="pos">n.</span></td><td class="cn">树枝</td></tr>
+    <tr><td class="en">ground <span class="ipa">/ɡraʊnd/</span> <span class="pos">n.</span></td><td class="cn">地面</td></tr>
+    <tr><td class="en">teeth <span class="ipa">/tiːθ/</span> <span class="pos">n.</span></td><td class="cn">牙齿</td></tr>
+    <tr><td class="en">fruit <span class="ipa">/fruːt/</span> <span class="pos">n.</span></td><td class="cn">水果</td></tr>
+    <tr><td class="en">eggs <span class="ipa">/eɡz/</span> <span class="pos">n.</span></td><td class="cn">蛋</td></tr>
+    <tr><td class="en">bones <span class="ipa">/bəʊnz/</span> <span class="pos">n.</span></td><td class="cn">骨头</td></tr>
+    <tr><td class="en">debates <span class="ipa">/dɪˈbeɪts/</span> <span class="pos">n.</span></td><td class="cn">争论</td></tr>
+  </table>
+
+  <div class="vocab-group">发育</div>
+  <table class="vocab-table">
+    <tr><td class="en">childhood <span class="ipa">/ˈtʃaɪldhʊd/</span> <span class="pos">n.</span></td><td class="cn">童年</td></tr>
+    <tr><td class="en">brains <span class="ipa">/breɪnz/</span> <span class="pos">n.</span></td><td class="cn">大脑</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beatrix Potter · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 21 期</div>
+  <div class="main-title">Beatrix Potter</div>
+  <div class="main-sub">比特丽克斯·波特</div>
+  <div class="badge">雅思阅读 · 难度 低</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    她从小自己跟自己玩，写只有自己能看懂的日记。<br>
+    她想当科学家，因为性别被拒，于是去画了一只兔子。<br>
+    彼得兔畅销百年，她用版税买下四千英亩——送给了整个英国。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 畅销作家</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> Beatrix Potter is one of the <span class="hl-en">best-selling</span> children's authors of all time. Her books have never been out of print.</div>
+    <div class="bilingual-cn">波特是有史以来最<span class="hl-cn">畅销</span>的儿童作家之一。她的书从未绝版过。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> <span class="hl-en">Generations</span> of children have enjoyed her stories, all of which <span class="hl-en">celebrate</span> the English way of life and <span class="hl-en">rural</span> <span class="hl-en">landscape</span> through the <span class="hl-en">adventures</span> of animals.</div>
+    <div class="bilingual-cn">一代又一代的孩子喜欢她的故事，这些故事通过动物的<span class="hl-cn">冒险</span>颂扬英国的生活方式和<span class="hl-cn">乡村</span><span class="hl-cn">风景</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 童年</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> Born into a <span class="hl-en">comfortable</span> middle-class family in London in 1866, Potter spent much of her early life in her own company.</div>
+    <div class="bilingual-cn">1866年出生于伦敦一个<span class="hl-cn">舒适</span>的中产阶级家庭，波特的早年生活大多独自度过。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">She was <span class="hl-en">educated</span> at home by a <span class="hl-en">governess</span> and rarely saw her brother, who was sent to <span class="hl-en">boarding school</span>.</div>
+    <div class="bilingual-cn">她由家庭<span class="hl-cn">女教师</span>在家<span class="hl-cn">教育</span>，很少见到被送去<span class="hl-cn">寄宿学校</span>的哥哥。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Having little social contact with children of her own age, Potter was drawn into a private world of writing. When she was 15, she began to keep a <span class="hl-en">diary</span> written in a secret <span class="hl-en">code</span> of her own invention.</div>
+    <div class="bilingual-cn">由于很少与同龄孩子社交接触，波特被吸引进了写作的私人世界。15岁时她开始用自己发明的秘密<span class="hl-cn">密码</span>写<span class="hl-cn">日记</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It was not until 15 years after her death that the code was <span class="hl-en">cracked</span>. To the outside world she seemed shy, but in her diary she was <span class="hl-en">critical</span> of the work of several <span class="hl-en">contemporary</span> artists.</div>
+    <div class="bilingual-cn">直到她去世15年后，密码才被<span class="hl-cn">破解</span>。在外人看来她似乎害羞，但在日记中她对几位<span class="hl-cn">同时代</span>艺术家的作品持<span class="hl-cn">批评</span>态度。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 艺术天赋与科学兴趣</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> Potter was a naturally <span class="hl-en">gifted</span> artist. She looked after many animals and sketched them <span class="hl-en">constantly</span>, gradually improving her work by sketching in <span class="hl-en">museums</span>.</div>
+    <div class="bilingual-cn">波特是天生有<span class="hl-cn">天赋</span>的艺术家。她照顾许多动物并<span class="hl-cn">不断地</span>画它们，通过在<span class="hl-cn">博物馆</span>写生逐步提高。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">She was also interested in natural history. She had an <span class="hl-en">ambition</span> to develop this scientific interest, but she was <span class="hl-en">rejected</span> by the Royal Botanic Gardens because of her <span class="hl-en">gender</span>.</div>
+    <div class="bilingual-cn">她还对自然史感兴趣。她有发展这种科学兴趣的<span class="hl-cn">抱负</span>，但因<span class="hl-cn">性别</span>被皇家植物园<span class="hl-cn">拒绝</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Nevertheless, she won respect for her contribution to <span class="hl-en">mycology</span>, the study of <span class="hl-en">fungi</span>.</div>
+    <div class="bilingual-cn">尽管如此，她因对<span class="hl-cn">真菌学</span>（<span class="hl-cn">真菌</span>研究）的贡献赢得了尊重。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 拒绝婚姻安排</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> When Potter was in her early twenties, her parents tried to arrange a husband for her. Many suitable <span class="hl-en">suitors</span> were found; however, Potter <span class="hl-en">turned them down</span>.</div>
+    <div class="bilingual-cn">波特二十出头时，父母试图为她安排婚事。找到了许多合适的<span class="hl-cn">求婚者</span>，但波特一一<span class="hl-cn">拒绝了</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Fiercely <span class="hl-en">independent</span>, she disliked the idea of being tied to a <span class="hl-en">domestic</span> life consisting mostly of staying at home and raising children.</div>
+    <div class="bilingual-cn">她极度<span class="hl-cn">独立</span>，不喜欢被束缚在主要由待在家和带孩子组成的<span class="hl-cn">家庭</span>生活中。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Thus—unusually for British women of the period—she remained single and lived in her parents' home.</div>
+    <div class="bilingual-cn">因此——在当时的英国女性中很不寻常——她一直单身住在父母家。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 彼得兔的出版</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> For several years Potter tried to get her first book, <em>The Tale of Peter Rabbit</em>, published. She <span class="hl-en">persevered</span>, and eventually Frederick Warne & Co. accepted it.</div>
+    <div class="bilingual-cn">几年来，波特一直试图让第一本书《彼得兔的故事》出版。她<span class="hl-cn">坚持</span>不懈，最终沃恩公司接受了它。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">It was finally <span class="hl-en">published</span> in 1902, though the publishers did not expect it to sell many copies. The project was given to the youngest brother, Norman Warne, as his first <span class="hl-en">assignment</span>—essentially a test.</div>
+    <div class="bilingual-cn">它最终于1902年<span class="hl-cn">出版</span>，尽管出版商并不指望它卖得多好。这个项目被交给公司最小的弟弟诺曼·沃恩作为他的第一个<span class="hl-cn">任务</span>——本质上是一次考验。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">He worked closely with Potter. It was Norman who <span class="hl-en">insisted</span> that each illustration should be in colour, while Potter insisted the book remain small enough for children to hold easily.</div>
+    <div class="bilingual-cn">他与波特密切合作。正是诺曼<span class="hl-cn">坚持</span>每幅插图都应是彩色的，而波特坚持书要小到方便孩子拿。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 爱情与悲剧</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> The relationship <span class="hl-en">blossomed</span>, and they became <span class="hl-en">engaged</span>. However, Potter's parents <span class="hl-en">disapproved</span> because of his <span class="hl-en">occupation</span>. They <span class="hl-en">relented</span> only on condition that the couple live apart for six months.</div>
+    <div class="bilingual-cn">两人的关系<span class="hl-cn">发展</span>，他们<span class="hl-cn">订婚</span>了。但波特的父母因他的<span class="hl-cn">职业</span>而<span class="hl-cn">反对</span>。他们最终<span class="hl-cn">让步</span>了，条件是两人分开住六个月。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tragically, before the wedding could take place, Warne developed <span class="hl-en">pernicious</span> anaemia and passed away. Potter was <span class="hl-en">devastated</span>.</div>
+    <div class="bilingual-cn">悲剧的是，在婚礼之前，沃恩患上了恶性贫血症去世了。波特<span class="hl-cn">崩溃</span>了。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 湖区与新生活</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> After Warne's death, Potter moved to the Lake District and bought a small farm. She busied herself writing more books, but failing eyesight forced her to stop.</div>
+    <div class="bilingual-cn">沃恩去世后，波特搬到湖区买了一个小农场。她忙于写更多的书，但视力衰退迫使她停了下来。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Instead, she devoted herself to breeding sheep and helping to conserve farms. Thanks to the <span class="hl-en">proceeds</span> from her books and a later <span class="hl-en">inheritance</span>, Potter was able to buy many working farms.</div>
+    <div class="bilingual-cn">取而代之，她致力于养羊和帮助保护农场。得益于书的<span class="hl-cn">收益</span>和后来的<span class="hl-cn">遗产</span>，波特买下了许多经营中的农场。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">On her death she left more than 4,000 acres to the National Trust, an organisation that protects the countryside. As a result, her beloved landscape is now <span class="hl-en">accessible</span> to <span class="hl-en">countless</span> visitors.</div>
+    <div class="bilingual-cn">她去世时将超过4000英亩的土地留给了英国国家信托。因此，她心爱的风景现在<span class="hl-cn">无数</span>游客都能<span class="hl-cn">进入</span>。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">governess <span class="ipa">/ˈɡʌvənəs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 家庭女教师</p>
+  <div class="word-use">
+    "She was educated at home by a <strong>governess</strong>."<br>
+    <span class="cn">她由家庭女教师在家教育。</span>
+  </div>
+  <p>govern（管理/统治）+ ess（女性后缀）= 负责管理孩子教育的女性。在维多利亚时代的英国，中上层家庭常请 governess 在家教女儿。注意 governess 和 teacher 的区别：governess 住在家里，不仅教书还负责礼仪和品格教育。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a private teacher at home → "In the old days, rich families had governesses for their children."</p>
+  </div>
+  <div class="gen-quote">你觉得在家被 governess 教好，还是去学校好？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">code <span class="ipa">/kəʊd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 密码、代码</p>
+  <div class="word-use">
+    "She began to keep a diary written in a secret <strong>code</strong> of her own invention."<br>
+    <span class="cn">她开始用自己发明的秘密密码写日记。</span>
+  </div>
+  <p>code 是"把信息变成只有知道规则的人才能看懂的形式"。波特发明了自己的密码写日记——连她自己后来读起来都费劲。这个词还有其它意思：道德准则（code of conduct）、法律法典（legal code）、计算机代码（computer code）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a secret way of writing → "We used a code where A=1, B=2 to send secret messages."</p>
+  </div>
+  <div class="gen-quote">你编过 code 吗？比如用数字代替字母来传秘密消息？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">rejected <span class="ipa">/rɪˈdʒektɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 拒绝、不录取</p>
+  <div class="word-use">
+    "She tried to enrol at the Royal Botanic Gardens but was <strong>rejected</strong> because of her gender."<br>
+    <span class="cn">她试图进入皇家植物园，但因性别被拒绝。</span>
+  </div>
+  <p>re（向后）+ ject（扔）= 被扔回来。波特想当科学家，但因为她是女性，被拒绝了。有意思的是，被科学界拒绝后，她转向儿童文学——反而获得了更大的成功。名词 rejection。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not accepted → "His application was rejected because it was incomplete."</p>
+  </div>
+  <div class="gen-quote">你被 reject 过吗？比如申请什么没成功？后来怎么样了？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">independent <span class="ipa">/ˌɪndɪˈpendənt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 独立的</p>
+  <div class="word-use">
+    "Fiercely <strong>independent</strong>, she disliked the idea of being tied to a domestic life."<br>
+    <span class="cn">她极度独立，不喜欢被束缚在家庭生活中。</span>
+  </div>
+  <p>in（不）+ dependent（依赖的）= 不依赖别人的。波特拒绝了父母安排的婚姻，选择单身和写作——这在维多利亚时代的英国非常罕见。名词 independence（独立）。fiercely independent = 极其独立（fiercely 原意"凶猛的"，这里加强语气）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">able to do things by yourself → "She learned to be independent at a young age."</p>
+  </div>
+  <div class="gen-quote">你觉得你够 independent 吗？比如能自己做饭？自己安排学习？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">accessible <span class="ipa">/əkˈsesəbl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 可进入的、可接近的</p>
+  <div class="word-use">
+    "Her beloved landscape is now <strong>accessible</strong> to countless visitors."<br>
+    <span class="cn">她心爱的风景现在无数游客都能进入。</span>
+  </div>
+  <p>access（进入/接近）+ ible（能够）= 能够接近的。波特把4000英亩土地捐给 National Trust，确保这些土地永远对公众开放。accessible 有两种用法：① physically accessible（物理上可到达），② information accessible（信息上可获取）。反义词 inaccessible。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">easy to reach or use → "The park is accessible by bus."</p>
+  </div>
+  <div class="gen-quote">你住的地方附近有没有 accessible 的自然景观？走路就能到的？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">波特的人生关键词</div>
+
+  <p>这篇文章像一部微缩传记——波特的几个身份可以在这些关键词中找到：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">governess</strong> — 家庭教师：她接受教育的方式</p>
+    <p><strong style="color:#5a7a4a;">diary / code</strong> — 日记/密码：她表达自我的方式</p>
+    <p><strong style="color:#5a7a4a;">gifted</strong> — 有天赋的：她的艺术才能</p>
+    <p><strong style="color:#5a7a4a;">ambition</strong> — 抱负：她想当科学家</p>
+    <p><strong style="color:#5a7a4a;">rejected</strong> — 被拒绝：因为性别被拒</p>
+    <p><strong style="color:#5a7a4a;">persevered</strong> — 坚持：最终出版了彼得兔</p>
+  </div>
+
+  <p>从 rejected 到 persevered——波特的故事就是一个"被拒后坚持"的故事。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">home teacher / secret writing / super talented / big dream / turned away / never gave up</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">遗产与保护</div>
+
+  <p>波特晚年和去世后的故事：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">proceeds</strong> — 收益：卖书的钱</p>
+    <p><strong style="color:#5a7a4a;">inheritance</strong> — 遗产：继承的财产</p>
+    <p><strong style="color:#5a7a4a;">conservation</strong> — 保护：她致力于保护农场</p>
+    <p><strong style="color:#5a7a4a;">National Trust</strong> — 英国国家信托：保护自然和历史遗产的组织</p>
+    <p><strong style="color:#5a7a4a;">accessible</strong> — 可进入的：向公众开放</p>
+    <p><strong style="color:#5a7a4a;">countless</strong> — 无数的：受益的游客数量</p>
+  </div>
+
+  <p>波特的故事有一个美好的结局——她的书赚的钱最终用来保护了她最爱的英国乡村风景，让 countless visitors 能够 accessible。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">money from books / money from family / keeping things safe / open to everyone / too many to count</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · Having little social contact with..., she was drawn into...</h4>
+    <p><strong>原文：</strong>"Having little social contact with children of her own age, Potter was drawn into a private world of writing."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Having little + 名词 + 主语 + be drawn into + 结果</p>
+    <p>"Having little..." 是现在分词短语作原因状语——因为很少和同龄人接触，所以被吸引到了写作世界。"drawn into" 有一种"被拉进去"的感觉，暗示这不是主动选择，而是环境使然。整个句子简洁地解释了波特成为作家的起因。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Having little exposure to nature in the city, she was drawn into a world of books about forests and animals."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · It was not until... that... 直到……才……</h4>
+    <p><strong>原文：</strong>"It was not until 15 years after her death that the code was cracked."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It was not until + 时间点 + that + 事件发生</p>
+    <p>"not until" 强调"等了好久才发生"。密码是波特15岁发明的，她77岁去世，去世后15年才被破解——也就是说密码藏了大约77年。后面"Even Beatrix herself found it difficult to understand"——连自己都读不懂，更显得这个密码的厉害。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It was not until years later that the true value of her work was recognised."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · They relented only on condition that...</h4>
+    <p><strong>原文：</strong>"They relented only on condition that the couple live apart for six months to give Potter time to reconsider."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A relented only on condition that + 条件</p>
+    <p>"relent" = 让步/心软。父母一开始 disapproved（反对），后来 relented（让步），但加了条件。"on condition that" 引出一个条件从句，注意从句用了虚拟语气（live 而非 lived），表示"尚未发生的假设情况"。这个结构常用于合同和协议中。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Her parents relented only on condition that she finish her studies first before getting married."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · Tragically, before... could take place, ... passed away.</h4>
+    <p><strong>原文：</strong>"Tragically, before the wedding could take place, Warne developed pernicious anaemia and passed away."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Tragically, before + 事件 + could + 动词, + 悲剧发生</p>
+    <p>"before... could..." 强调"还没来得及……就……"。副词 Tragically 放在句首，直接定下了整个句子的情感基调。pernicious anaemia（恶性贫血）在19世纪是不治之症。波特 "was devastated"——一句话写尽了失去爱人的痛苦。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Tragically, before the project could be completed, the lead researcher passed away."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · Thanks to... Potter was able to...</h4>
+    <p><strong>原文：</strong>"Thanks to the proceeds from her successful books and a later inheritance, Potter was able to buy many working farms."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Thanks to + 原因 + 主语 + was able to + 结果</p>
+    <p>"Thanks to" = 多亏了/因为有。两个并列的来源：proceeds（书的收益）+ inheritance（继承的遗产）。working farms = 经营中的农场（不是休闲用的，是真正在运转的农场）。波特用童话赚来的钱买了真实的土地——实现了从虚构世界到真实世界的跨越。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Thanks to a scholarship and part-time work, she was able to finish her university education."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–6 · 笔记填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> She received lessons at home from a ______.
+    <div class="trace"><strong>原文对应：</strong>②段："educated at home by a <strong>governess</strong>"<br>
+    <strong>答案：governess</strong></div>
+    <div class="explain"><strong>讲解：</strong>received lessons at home from = educated at home by。维多利亚时代中上层家庭常请家庭女教师在家教女儿。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> She wrote in her ______ in code.
+    <div class="trace"><strong>原文对应：</strong>②段："keep a <strong>diary</strong> written in a secret code"<br>
+    <strong>答案：diary</strong></div>
+    <div class="explain"><strong>讲解：</strong>wrote in her diary in code = keep a diary written in a secret code。波特15岁时开始用自己发明的密码写日记。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> She disliked the work of some ______ of the time.
+    <div class="trace"><strong>原文对应：</strong>②段："critical of the work of several contemporary <strong>artists</strong>"<br>
+    <strong>答案：artists</strong></div>
+    <div class="explain"><strong>讲解：</strong>disliked = was critical of。some artists of the time = several contemporary artists。外表害羞的波特在日记里对同时代艺术家可没留情面。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> She practised drawing things she saw when she visited ______.
+    <div class="trace"><strong>原文对应：</strong>③段："improving her work by sketching in <strong>museums</strong>"<br>
+    <strong>答案：museums</strong></div>
+    <div class="explain"><strong>讲解：</strong>practised drawing things she saw = sketching。visited museums = in museums。她在博物馆里对着标本和展品写生来提高绘画技巧。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> Her ______ to have a career in natural history was not realised.
+    <div class="trace"><strong>原文对应：</strong>③段："she had an <strong>ambition</strong> to develop this scientific interest... she was rejected"<br>
+    <strong>答案：ambition</strong></div>
+    <div class="explain"><strong>讲解：</strong>to have a career in natural history was not realised = had an ambition but was rejected。她的科学抱负因为性别原因没能实现。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> Her illustrations were recognised as assisting research into ______.
+    <div class="trace"><strong>原文对应：</strong>③段："her contribution to <strong>mycology</strong>, the study of fungi"<br>
+    <strong>答案：mycology</strong></div>
+    <div class="explain"><strong>讲解：</strong>assisting research into = contribution to。mycology = 真菌学。波特虽未被科学界正式接纳，但她的真菌插画为真菌学研究做出了贡献，赢得了尊重。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> The life of a typical married woman at that time appealed to Potter.
+    <div class="trace"><strong>原文对应：</strong>④段："she disliked the idea of being tied to a domestic life"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>appealed to her（吸引她）× 。她"disliked"（不喜欢）家庭生活，拒绝了所有求婚者，选择单身。题干意思与原文完全相反。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> Potter's publishers insisted on changing the title of her first book.
+    <div class="trace"><strong>原文对应：</strong>⑤段提到出版过程，但未提及改书名。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说了出版商接受《彼得兔的故事》，诺曼坚持用彩色插图，波特坚持书要小——但根本没提书名是否改过。insisted on changing the title 这个信息原文没有。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> The publishers doubted whether Potter's first book would be successful.
+    <div class="trace"><strong>原文对应：</strong>⑤段："the publishers did not <strong>expect</strong> it to sell many copies"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>doubted whether it would be successful = did not expect it to sell many copies。出版商没指望它卖得好，把项目交给诺曼作为"测试"。结果年底就卖出了28,000册。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Norman Warne suggested Potter include black-and-white illustrations in her first book.
+    <div class="trace"><strong>原文对应：</strong>⑤段："It was Norman who insisted each illustration should be in <strong>colour</strong>"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>black-and-white × 。Norman insisted on colour（彩色），不是黑白。题干说反了。<br>
+    <strong>陷阱提示：</strong>注意黑白（black-and-white）和彩色（colour）的方向相反。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> At first, Potter's parents disapproved of Norman Warne as a potential husband.
+    <div class="trace"><strong>原文对应：</strong>⑥段："Potter's parents <strong>disapproved</strong> because of his occupation"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>at first = at first（开头的"however"表示转折）。因为 Warne 是"trade"（商人/出版商），在维多利亚时代的中上层阶级看来不算体面的职业。他们后来让步了 but only on condition。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Potter continued writing children's books until her death.
+    <div class="trace"><strong>原文对应：</strong>⑦段："failing eyesight eventually forced her to <strong>stop</strong> writing children's books"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>continued until her death × 。她因视力衰退而被迫停止写作（forced her to stop），所以并不是写到去世。之后她转而养羊和从事土地保护。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Potter's gift to the National Trust was the largest in recent times.
+    <div class="trace"><strong>原文对应：</strong>⑦段："left more than 4,000 acres"——只说了面积，未与其他捐赠比较大小。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>largest in recent times × 。文章说捐赠了4000多英亩，但没说这是近年最大的一笔捐赠。不能因为"很大"就推断"最大"。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">作家成就</div>
+  <table class="vocab-table">
+    <tr><td class="en">best-selling <span class="pos">adj.</span></td><td class="cn">最畅销的</td></tr>
+    <tr><td class="en">generations <span class="ipa">/ˌdʒenəˈreɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">世代</td></tr>
+    <tr><td class="en">celebrate <span class="ipa">/ˈselɪbreɪt/</span> <span class="pos">v.</span></td><td class="cn">颂扬</td></tr>
+    <tr><td class="en">rural <span class="ipa">/ˈrʊərəl/</span> <span class="pos">adj.</span></td><td class="cn">乡村的</td></tr>
+    <tr><td class="en">landscape <span class="ipa">/ˈlændskeɪp/</span> <span class="pos">n.</span></td><td class="cn">风景</td></tr>
+    <tr><td class="en">adventures <span class="ipa">/ədˈventʃəz/</span> <span class="pos">n.</span></td><td class="cn">冒险</td></tr>
+  </table>
+
+  <div class="vocab-group">童年与教育</div>
+  <table class="vocab-table">
+    <tr><td class="en">comfortable <span class="ipa">/ˈkʌmftəbl/</span> <span class="pos">adj.</span></td><td class="cn">舒适的</td></tr>
+    <tr><td class="en">educated <span class="ipa">/ˈedʒukeɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">教育</td></tr>
+    <tr><td class="en">governess <span class="ipa">/ˈɡʌvənəs/</span> <span class="pos">n.</span></td><td class="cn">家庭女教师</td></tr>
+    <tr><td class="en">boarding school <span class="pos">phr.</span></td><td class="cn">寄宿学校</td></tr>
+    <tr><td class="en">diary <span class="ipa">/ˈdaɪəri/</span> <span class="pos">n.</span></td><td class="cn">日记</td></tr>
+    <tr><td class="en">code <span class="ipa">/kəʊd/</span> <span class="pos">n.</span></td><td class="cn">密码</td></tr>
+    <tr><td class="en">cracked <span class="ipa">/krækt/</span> <span class="pos">v.</span></td><td class="cn">破解</td></tr>
+    <tr><td class="en">critical <span class="ipa">/ˈkrɪtɪkl/</span> <span class="pos">adj.</span></td><td class="cn">批评的</td></tr>
+    <tr><td class="en">contemporary <span class="ipa">/kənˈtemprəri/</span> <span class="pos">adj.</span></td><td class="cn">同时代的</td></tr>
+  </table>
+
+  <div class="vocab-group">艺术与科学</div>
+  <table class="vocab-table">
+    <tr><td class="en">gifted <span class="ipa">/ˈɡɪftɪd/</span> <span class="pos">adj.</span></td><td class="cn">有天赋的</td></tr>
+    <tr><td class="en">constantly <span class="ipa">/ˈkɒnstəntli/</span> <span class="pos">adv.</span></td><td class="cn">不断地</td></tr>
+    <tr><td class="en">museums <span class="ipa">/mjuˈziːəmz/</span> <span class="pos">n.</span></td><td class="cn">博物馆</td></tr>
+    <tr><td class="en">ambition <span class="ipa">/æmˈbɪʃn/</span> <span class="pos">n.</span></td><td class="cn">抱负</td></tr>
+    <tr><td class="en">rejected <span class="ipa">/rɪˈdʒektɪd/</span> <span class="pos">v.</span></td><td class="cn">拒绝</td></tr>
+    <tr><td class="en">gender <span class="ipa">/ˈdʒendə(r)/</span> <span class="pos">n.</span></td><td class="cn">性别</td></tr>
+    <tr><td class="en">mycology <span class="ipa">/maɪˈkɒlədʒi/</span> <span class="pos">n.</span></td><td class="cn">真菌学</td></tr>
+    <tr><td class="en">fungi <span class="ipa">/ˈfʌŋɡaɪ/</span> <span class="pos">n.</span></td><td class="cn">真菌</td></tr>
+  </table>
+
+  <div class="vocab-group">独立与爱情</div>
+  <table class="vocab-table">
+    <tr><td class="en">suitors <span class="ipa">/ˈsuːtəz/</span> <span class="pos">n.</span></td><td class="cn">求婚者</td></tr>
+    <tr><td class="en">turned down <span class="pos">phr.</span></td><td class="cn">拒绝</td></tr>
+    <tr><td class="en">independent <span class="ipa">/ˌɪndɪˈpendənt/</span> <span class="pos">adj.</span></td><td class="cn">独立的</td></tr>
+    <tr><td class="en">domestic <span class="ipa">/dəˈmestɪk/</span> <span class="pos">adj.</span></td><td class="cn">家庭的</td></tr>
+    <tr><td class="en">persevered <span class="ipa">/ˌpɜːsɪˈvɪəd/</span> <span class="pos">v.</span></td><td class="cn">坚持</td></tr>
+    <tr><td class="en">published <span class="ipa">/ˈpʌblɪʃt/</span> <span class="pos">v.</span></td><td class="cn">出版</td></tr>
+    <tr><td class="en">assignment <span class="ipa">/əˈsaɪnmənt/</span> <span class="pos">n.</span></td><td class="cn">任务</td></tr>
+    <tr><td class="en">insisted <span class="ipa">/ɪnˈsɪstɪd/</span> <span class="pos">v.</span></td><td class="cn">坚持</td></tr>
+    <tr><td class="en">blossomed <span class="ipa">/ˈblɒsəmd/</span> <span class="pos">v.</span></td><td class="cn">发展、开花</td></tr>
+    <tr><td class="en">engaged <span class="ipa">/ɪnˈɡeɪdʒd/</span> <span class="pos">adj.</span></td><td class="cn">订婚的</td></tr>
+    <tr><td class="en">disapproved <span class="ipa">/ˌdɪsəˈpruːvd/</span> <span class="pos">v.</span></td><td class="cn">反对</td></tr>
+    <tr><td class="en">occupation <span class="ipa">/ˌɒkjuˈpeɪʃn/</span> <span class="pos">n.</span></td><td class="cn">职业</td></tr>
+    <tr><td class="en">relented <span class="ipa">/rɪˈlentɪd/</span> <span class="pos">v.</span></td><td class="cn">让步</td></tr>
+    <tr><td class="en">devastated <span class="ipa">/ˈdevəsteɪtɪd/</span> <span class="pos">adj.</span></td><td class="cn">崩溃的</td></tr>
+  </table>
+
+  <div class="vocab-group">遗产与保护</div>
+  <table class="vocab-table">
+    <tr><td class="en">proceeds <span class="ipa">/ˈprəʊsiːdz/</span> <span class="pos">n.</span></td><td class="cn">收益</td></tr>
+    <tr><td class="en">inheritance <span class="ipa">/ɪnˈherɪtəns/</span> <span class="pos">n.</span></td><td class="cn">遗产</td></tr>
+    <tr><td class="en">accessible <span class="ipa">/əkˈsesəbl/</span> <span class="pos">adj.</span></td><td class="cn">可进入的</td></tr>
+    <tr><td class="en">countless <span class="ipa">/ˈkaʊntləs/</span> <span class="pos">adj.</span></td><td class="cn">无数的</td></tr>
+    <tr><td class="en">pernicious <span class="ipa">/pəˈnɪʃəs/</span> <span class="pos">adj.</span></td><td class="cn">恶性的</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

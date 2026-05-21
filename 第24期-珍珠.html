@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearls · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 24 期</div>
+  <div class="main-title">Pearls</div>
+  <div class="main-sub">珍珠</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    一粒沙子进了牡蛎，几年后出来一颗宝石。<br>
+    但只有5%能成为珠宝，剩下的不是歪的就是死了的。<br>
+    波斯湾最好的珍珠，毁于石油泄漏。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">A段 · 珍珠的历史与传说</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">A</span> Long known as the "Queen of Gems", pearls possess a history and <span class="hl-en">allure</span> far beyond what today's wearer may recognize.</div>
+    <div class="bilingual-cn">长久以来被称为"宝石女王"的珍珠，其历史和<span class="hl-cn">魅力</span>远超今日佩戴者的认知。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A natural pearl necklace was a treasure of almost <span class="hl-en">incomparable</span> value—the most expensive jewelry in the world.</div>
+    <div class="bilingual-cn">一串天然珍珠项链是价值几乎<span class="hl-cn">无可比拟</span>的珍宝——世界上最昂贵的珠宝。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Before cultured pearls in the early 1900s, natural pearls were reserved almost <span class="hl-en">exclusively</span> for the noble and very rich.</div>
+    <div class="bilingual-cn">在20世纪初养殖珍珠出现之前，天然珍珠几乎<span class="hl-cn">专门</span>保留给贵族和巨富。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Ancient Egyptians treasured pearls and were buried with their pearl collections. In the Orient and Persian Empire, pearls were <span class="hl-en">ground</span> into costly powders to cure diseases and used as <span class="hl-en">aphrodisiacs</span>.</div>
+    <div class="bilingual-cn">古埃及人珍视珍珠，随葬珍珠收藏。在东方和波斯帝国，珍珠被磨成昂贵的粉末治病，还用作<span class="hl-cn">催情剂</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">B段 · 三种珍珠</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">B</span> Pearls usually fall into three categories—natural, cultured and <span class="hl-en">simulated</span> pearls.</div>
+    <div class="bilingual-cn">珍珠通常分为三类——天然、养殖和<span class="hl-cn">仿制</span>珍珠。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">A natural pearl forms when an <span class="hl-en">irritant</span>, such as a piece of sand, works its way into an oyster. As a defense mechanism, the <span class="hl-en">mollusk</span> <span class="hl-en">secretes</span> a fluid to coat the irritant, layer upon layer, until a lustrous pearl is formed.</div>
+    <div class="bilingual-cn">天然珍珠形成于沙粒等刺激物进入牡蛎时。<span class="hl-cn">软体动物</span>作为防御机制<span class="hl-cn">分泌</span>液体包裹刺激物，一层又一层，直到有光泽的珍珠形成。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The only difference between natural and cultured pearls is that the irritant is a surgically implanted bead or piece of shell called Mother of Pearl. The resulting core is much larger than in a natural pearl.</div>
+    <div class="bilingual-cn">天然和养殖珍珠的唯一区别在于，刺激物是手术植入的珠子或贝壳片（称为珍珠母）。产生的核心比天然珍珠大得多。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Imitation pearls are different. A glass bead is dipped into a solution made from fish scales. This coating is thin and may eventually wear off.</div>
+    <div class="bilingual-cn">仿制珍珠则不同。玻璃珠浸入鱼鳞制成的溶液中。涂层很薄，最终会磨损。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">C段 · 养殖的困难</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">C</span> Regardless of the method, the process usually takes several years. Mussels must reach mature age—up to 3 years—and then be implanted or naturally receive an irritant. Once in place, it can take up to another 3 years for the pearl to reach full size.</div>
+    <div class="bilingual-cn">无论哪种方法，这个过程通常需要数年。贻贝必须达到成熟年龄——最多3年——然后植入或自然接收刺激物。一旦到位，珍珠还需要最多3年才能长成。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Often, the irritant may be rejected, the pearl will be terribly <span class="hl-en">misshapen</span>, or the oyster may simply <span class="hl-en">die</span> from disease or other <span class="hl-en">complications</span>.</div>
+    <div class="bilingual-cn">通常，刺激物可能被排斥，珍珠会严重<span class="hl-cn">畸形</span>，或者牡蛎可能死于疾病或其他<span class="hl-cn">并发症</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">By the end of a 5 to 10 year cycle, only 50% of the oysters survive. Of the pearls produced, only approximately 5% are of a quality <span class="hl-en">substantial</span> enough for top jewelry makers.</div>
+    <div class="bilingual-cn">在一个5到10年的周期结束时，只有50%的牡蛎存活。产生的珍珠中，只有大约5%质量足够<span class="hl-cn">优良</span>，能用于顶级珠宝制作。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">D段 · 价值判断</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">D</span> <span class="hl-en">Luster</span> and <span class="hl-en">size</span> are generally considered the two main factors. Luster depends on the fineness and evenness of the layers. The deeper the glow, the more perfect the shape and surface, the more <span class="hl-en">valuable</span> they are.</div>
+    <div class="bilingual-cn">光泽和大小通常被认为是两个主要因素。光泽取决于层的精细度和均匀度。光泽越深、形状和表面越完美，就越有价值。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Size has to do with the age of the oyster and the location. The South Sea waters of Australia tend to produce the larger pearls, probably because the water is supplied with rich <span class="hl-en">nutrients</span> from the ocean floor.</div>
+    <div class="bilingual-cn">大小与牡蛎的年龄和位置有关。澳大利亚的南海水域往往产出较大的珍珠，可能是因为沿海水域有来自海底的丰富<span class="hl-cn">营养</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">E段 · 真伪鉴别</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">E</span> Cultured pearls are less <span class="hl-en">valuable</span> than natural pearls, whereas imitation pearls have almost no value. One way to determine whether a pearl is cultured or natural is to have a gem lab perform an <span class="hl-en">X-ray</span> of the pearl.</div>
+    <div class="bilingual-cn">养殖珍珠不如天然珍珠有价值，而仿制珍珠几乎毫无价值。判断珍珠是养殖还是天然的一种方法是让宝石实验室对珍珠进行<span class="hl-cn">X光</span>检查。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">If the X-ray reveals a <span class="hl-en">nucleus</span>, it is likely a cultured pearl. If no nucleus is present but irregular dark spots indicating a cavity are visible, it is also likely a cultured freshwater pearl.</div>
+    <div class="bilingual-cn">如果X光显示有核，很可能是养殖珍珠。如果没有核但可见不规则暗点（表示空腔），也很可能是养殖淡水珍珠。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Among cultured pearls, Akoya pearls from <span class="hl-en">Japan</span> are some of the most lustrous. Although imitation pearls look the part, they do not have the same weight or smoothness, and their luster will dim greatly.</div>
+    <div class="bilingual-cn">在养殖珍珠中，来自<span class="hl-cn">日本</span>的Akoya珍珠是最有光泽的之一。仿制珍珠虽然看起来像，但没有同样的重量或光滑度，光泽也会明显暗淡。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">F段 · 历史产地</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">F</span> Historically, the world's best pearls came from the Persian Gulf, especially around what is now <span class="hl-en">Bahrain</span>. The pearls were naturally created and collected by breath-hold divers.</div>
+    <div class="bilingual-cn">历史上，世界上最好的珍珠来自波斯湾，尤其是现在的<span class="hl-cn">巴林</span>周边。这些珍珠是天然形成的，由屏气潜水员采集。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Unfortunately, the natural pearl industry of the Persian Gulf ended <span class="hl-en">abruptly</span> in the early 1930s with the discovery of large <span class="hl-en">deposits</span> of oil. The water pollution from spilled oil and <span class="hl-en">overfishing</span> of oysters essentially ruined the <span class="hl-en">pristine</span> waters.</div>
+    <div class="bilingual-cn">不幸的是，波斯湾的天然珍珠产业在1930年代初随着大油田的发现而戛然而止。石油泄漏和过度捕捞牡蛎导致的水污染基本上毁掉了<span class="hl-cn"> pristine</span>的水域。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Nowadays, the largest stock of natural pearls probably resides in <span class="hl-en">India</span>. Traditional pearl fishing is still practiced on a small scale there.</div>
+    <div class="bilingual-cn">如今，最大的天然珍珠库存可能在<span class="hl-cn">印度</span>。传统珍珠捕捞在那里仍以小规模进行。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">G段 · 颜色与现代产地</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">G</span> Pearls come in many colours: white, cream, pink, silver, black, and gold. A deep lustrous black pearl is one of the rarest finds, usually only found in the South Sea near <span class="hl-en">Australia</span>.</div>
+    <div class="bilingual-cn">珍珠有多种颜色：白色、奶油色、粉色、银色、黑色和金色。深色有光泽的黑珍珠是最稀有的发现之一，通常只在澳大利亚附近的南海发现。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Nowadays, pearls <span class="hl-en">predominantly</span> come from Japan, Australia, Indonesia, Myanmar, China, India, the Philippines, and Tahiti. <span class="hl-en">Japan</span> controls roughly 80% of the world pearl market, with Australia and China coming in second and third.</div>
+    <div class="bilingual-cn">如今，珍珠主要来自日本、澳大利亚、印度尼西亚、缅甸、中国、印度、菲律宾和塔希提。<span class="hl-cn">日本</span>控制着世界珍珠市场约80%的份额，澳大利亚和中国分列第二和第三。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">allure <span class="ipa">/əˈlʊə(r)/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 魅力、诱惑力</p>
+  <div class="word-use">
+    "Pearls possess a history and <strong>allure</strong> far beyond what today's wearer may recognize."<br>
+    <span class="cn">珍珠的历史和魅力远超今日佩戴者的认知。</span>
+  </div>
+  <p>allure = 一种迷人的吸引力，比 attraction 更强烈、更神秘。动词 allure（诱惑/吸引）。形容词 alluring（迷人的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">special attraction → "The allure of the beach was too strong to resist."</p>
+  </div>
+  <div class="gen-quote">什么东西对你有 allure？大海？游乐园？还是手机？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">secrete <span class="ipa">/sɪˈkriːt/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 分泌</p>
+  <div class="word-use">
+    "The mollusk <strong>secretes</strong> a fluid to coat the irritant, layer upon layer, until a pearl is formed."<br>
+    <span class="cn">软体动物分泌液体包裹刺激物，一层又一层，直到珍珠形成。</span>
+  </div>
+  <p>secrete 是两个不同的词：①分泌（生物学术语，文中用法），②隐藏/藏匿。名词 secretion（分泌物）。注意和 secret（秘密）拼写相近但读音不同。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">give out a liquid → "The snail secretes a slimy trail as it moves."</p>
+  </div>
+  <div class="gen-quote">你知道还有什么动物 secrete 东西？比如蜗牛？蜘蛛？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">misshapen <span class="ipa">/ˌmɪsˈʃeɪpən/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 畸形的</p>
+  <div class="word-use">
+    "The irritant may be rejected, or the pearl will be terribly <strong>misshapen</strong>."<br>
+    <span class="cn">刺激物可能被排斥，或者珍珠会严重畸形。</span>
+  </div>
+  <p>mis（错误）+ shape（形状）+ en = 形状出错了。95%的珍珠都不够好——大部分是长得歪的、颜色不对的、或者有瑕疵的。只有5%能进珠宝店。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">not properly shaped → "The potatoes were misshapen but still tasty."</p>
+  </div>
+  <div class="gen-quote">你有没有见过 misshapen 的东西？比如长歪的胡萝卜？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">pristine <span class="ipa">/ˈprɪstiːn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 ·  pristine、未受破坏的</p>
+  <div class="word-use">
+    "Oil spills and overfishing ruined the <strong>pristine</strong> waters of the Gulf that once produced pearls."<br>
+    <span class="cn">石油泄漏和过度捕捞毁掉了曾经产出珍珠的波斯湾的 pristine 水域。</span>
+  </div>
+  <p>pristine = 原始的、未被人类破坏的、纯净的。文中描述波斯湾在石油发现之前的状态—— pristine waters（纯净的水域）。石油泄漏后，这种 pristine 状态永远消失了。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">pure and untouched → "The island's beaches were pristine and beautiful."</p>
+  </div>
+  <div class="gen-quote">你去过最 pristine 的地方是哪里？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">substantial <span class="ipa">/səbˈstænʃl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 实质性的、大量的</p>
+  <div class="word-use">
+    "Only approximately 5% of pearls are of a quality <strong>substantial</strong> enough for top jewelry makers."<br>
+    <span class="cn">只有大约5%的珍珠质量足够优良，能用于顶级珠宝制作。</span>
+  </div>
+  <p>substance（物质/实质）+ ial = 有实质的。文中 substantial enough = 质量足够好/足够有分量。这个词有多种用法：substantial amount（大量）、substantial evidence（实质性证据）、substantial meal（丰盛的一餐）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">large or important → "They made a substantial donation to the school."</p>
+  </div>
+  <div class="gen-quote">你做过最 substantial 的事是什么？比如完成了一个大项目？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">珍珠的分类</div>
+
+  <p>三种珍珠的区别：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">natural</strong> — 天然：刺激物自然进入，完全自然形成</p>
+    <p><strong style="color:#5a7a4a;">cultured</strong> — 养殖：人为植入核，其余和天然一样</p>
+    <p><strong style="color:#5a7a4a;">simulated / imitation</strong> — 仿制：玻璃珠+鱼鳞涂层，不是真珍珠</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">nature-made / people-made / fake</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">珍珠产业地理</div>
+
+  <p>这篇文章涉及多个国家，注意区分它们的角色：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">Persia / Bahrain</strong> — 历史上最好的天然珍珠产地（波斯湾）</p>
+    <p><strong style="color:#5a7a4a;">Australia</strong> — 南海大珍珠</p>
+    <p><strong style="color:#5a7a4a;">Japan</strong> — 控制80%市场，Akoya最亮</p>
+    <p><strong style="color:#5a7a4a;">India</strong> — 目前最大的天然珍珠库存</p>
+    <p><strong style="color:#5a7a4a;">Mallorca (Spain)</strong> — 仿制珍珠</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">best history / biggest / most / remaining / fake</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · As a <span class="hl-en">defense mechanism</span>, the mollusk secretes... until...</h4>
+    <p><strong>原文：</strong>"As a defense mechanism, the mollusk secretes a fluid to coat the irritant. <span class="hl-en">Layer upon layer</span> of this coating is deposited on the irritant until a lustrous pearl is formed."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> As a defense mechanism + 主语 + 动作 + until + 结果</p>
+    <p>一个生物学过程的描述：目的是防御（defense mechanism），过程是分泌（secretes），结果是珍珠（pearl）。"layer upon layer" 强调是一层一层慢慢积累的——一颗珍珠的形成需要数年。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "As a defense mechanism, the hedgehog curls into a ball, exposing its sharp spines until the predator gives up."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · The deeper the glow, the more perfect the shape... the more valuable...</h4>
+    <p><strong>原文：</strong>"The deeper the glow, the more perfect the shape and surface, the more valuable they are."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The + 比较级 + the + 比较级（越……越……）</p>
+    <p>三个并列的"the + 比较级"结构：the deeper（光泽越深）→ the more perfect（形状越完美）→ the more valuable（越有价值）。像链条一样，一个条件触发下一个结果。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The more you practice, the more confident you become, the better your performance."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · Unfortunately... ended abruptly with the discovery of...</h4>
+    <p><strong>原文：</strong>"Unfortunately, the natural pearl industry of the Persian Gulf ended abruptly in the early 1930s with the discovery of large deposits of oil."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Unfortunately + 产业 + ended abruptly + with + 原因</p>
+    <p>"ended abruptly" = 戛然而止。原因不是战争也不是天灾，而是"发现了石油"——看似好事（石油财富）却摧毁了另一种财富（珍珠产业）。这是一种 ironic contrast（反讽对比）。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Unfortunately, the traditional fishing industry ended abruptly with the construction of the dam."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · The only difference between A and B is that...</h4>
+    <p><strong>原文：</strong>"The only difference between natural pearls and cultured pearls is that the irritant is a surgically implanted bead or piece of shell called Mother of Pearl."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The only difference between A and B is that + 区别点</p>
+    <p>明确说明"A和B的唯一区别是什么"。这个结构在学术写作中非常精准——告诉读者两个事物几乎一样，只在某一个点上不同。注意"only"加强了"就这么一个区别"的语气。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The only difference between the two models is that the newer version has a better camera."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · The resulting core is much larger than...</h4>
+    <p><strong>原文：</strong>"The resulting core is much larger than in a natural pearl."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> The resulting + 名词 + is + 比较级 + than + 参照物</p>
+    <p>"resulting" = 由此产生的。养殖珍珠因为人为植入了一个较大的核，所以最终的核心（核+珍珠层）比天然珍珠大。这个差别就是 X-ray 能鉴别真伪的原因。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The resulting structure is much stronger than the original design."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–4 · 段落匹配</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> difficulties in the cultivation process
+    <div class="trace"><strong>答案：C</strong> C段：刺激物可能被排斥、珍珠畸形、牡蛎死亡、仅50%存活、5%达标。<br></div>
+    <div class="explain"><strong>讲解：</strong>difficulties in cultivation = 养殖过程中的困难。C段列出了多重困难：被排斥(rejected)、畸形(misshapen)、死亡(die)、存活率仅50%、达标率仅5%。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> causes affecting the size of natural pearls
+    <div class="trace"><strong>答案：D</strong> D段："Size has to do with the age of the oyster and the location"<br></div>
+    <div class="explain"><strong>讲解：</strong>causes affecting size = 影响大小的因素。D段说大小取决于两个因素：牡蛎的年龄和地理位置（澳大利亚南海产大珍珠）。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> ancient customs around pearls
+    <div class="trace"><strong>答案：A</strong> A段：埃及人随葬珍珠、波斯人磨粉治病、用作催情剂。<br></div>
+    <div class="explain"><strong>讲解：</strong>ancient customs = 古代习俗。A段描述了古埃及、东方和波斯帝国关于珍珠的多种古老用法。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> distinctions between cultured pearls and natural ones
+    <div class="trace"><strong>答案：B</strong> B段："The only difference between natural and cultured pearls is that the irritant is a surgically implanted bead"<br></div>
+    <div class="explain"><strong>讲解：</strong>distinctions = differences。B段解释了天然和养殖珍珠的唯一区别（刺激物是自然进入还是人为植入）。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 5–10 · 摘要填空（选国家）</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">Choose from A–K. A America / B Philippines / C Australia / D Bahrain / E China / F Japan / G India / H Egypt / I Myanmar / J Persia / K Mallorca</p>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> throughout history, people in _____ used pearls for medicine and philtres.
+    <div class="trace"><strong>原文对应：</strong>A段："In the <strong>Orient and Persian Empire</strong>, pearls were ground into costly powders to cure diseases... with possible aphrodisiac uses"<br>
+    <strong>答案：J</strong> Persia</div>
+    <div class="explain"><strong>讲解：</strong>medicine = cure diseases。philtres（春药）= aphrodisiac uses。波斯帝国将珍珠磨粉入药和作催情剂。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> _____ owns the reputation for its imitation pearl industry.
+    <div class="trace"><strong>原文对应：</strong>B段："The island of <strong>Mallorca</strong> in Spain is known for its imitation pearl industry"<br>
+    <strong>答案：K</strong> Mallorca</div>
+    <div class="explain"><strong>讲解：</strong>owns the reputation = is known for。西班牙马略卡岛以仿制珍珠闻名。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> The country _____ usually produces the larger pearls due to the favourable environment.
+    <div class="trace"><strong>原文对应：</strong>D段："The South Sea waters of <strong>Australia</strong> tend to produce the larger pearls"<br>
+    <strong>答案：C</strong> Australia</div>
+    <div class="explain"><strong>讲解：</strong>larger pearls = 更大的珍珠。澳大利亚南海水域因海底营养丰富而产出大珍珠。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> the nation of _____ manufactures some of the most glistening cultured pearls.
+    <div class="trace"><strong>原文对应：</strong>E段："Akoya pearls from <strong>Japan</strong> are some of the most lustrous"<br>
+    <strong>答案：F</strong> Japan</div>
+    <div class="explain"><strong>讲解：</strong>most glistening = most lustrous。日本的Akoya珍珠是光泽最好的养殖珍珠之一。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> In the past, the country _____ in the Persian Gulf produced the world's best pearls.
+    <div class="trace"><strong>原文对应：</strong>F段："The world's best pearls came from the Persian Gulf, especially around what is now <strong>Bahrain</strong>"<br>
+    <strong>答案：D</strong> Bahrain</div>
+    <div class="explain"><strong>讲解：</strong>in the Persian Gulf = 波斯湾。巴林历史上产出世界上最好的珍珠，但1930年代因石油发现而终结。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> At present, the major remaining suppliers of natural pearls are in _____.
+    <div class="trace"><strong>原文对应：</strong>F段："Nowadays, the largest stock of natural pearls probably resides in <strong>India</strong>"<br>
+    <strong>答案：G</strong> India</div>
+    <div class="explain"><strong>讲解：</strong>major remaining suppliers = largest stock。印度目前拥有最大的天然珍珠库存。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 11–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> A cultured pearl's centre is often significantly larger than that in a natural pearl.
+    <div class="trace"><strong>原文对应：</strong>B段："The resulting core is <strong>much larger</strong> than in a natural pearl"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>centre = core。significantly larger = much larger。养殖珍珠的核心（人为植入的核）比天然珍珠大得多。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Imitation pearls are usually the same price as natural ones.
+    <div class="trace"><strong>原文对应：</strong>E段："imitation pearls have <strong>almost no value</strong>"而天然珍珠极为昂贵。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>same price × 。仿制珍珠几乎毫无价值（almost no value），而天然珍珠极其昂贵——价格天差地别。题干说"same price"与原文明显矛盾。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Akoya pearls from Japan glow more deeply than South Sea pearls from Australia.
+    <div class="trace"><strong>原文对应：</strong>E段说日本Akoya"most lustrous"；D段说澳大利亚南海水域产"larger pearls"——但未直接比较光泽深浅。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>glow more deeply = 光泽更深。文章说Akoya是最有光泽的（lustrous）养殖珍珠之一，也说了澳大利亚产大珍珠，但从未直接比较两者的光泽深浅。不能因为Akoya"最亮"就推断它比澳大利亚的珍珠"更亮"——因为没有直接对比。<br>
+    <strong>陷阱提示：</strong>遇到两样东西分别有不同优点时（一个有光泽、一个大），不要自行推断一个优于另一个的同一属性。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">珍珠的价值</div>
+  <table class="vocab-table">
+    <tr><td class="en">allure <span class="ipa">/əˈlʊə(r)/</span> <span class="pos">n.</span></td><td class="cn">魅力</td></tr>
+    <tr><td class="en">incomparable <span class="ipa">/ɪnˈkɒmpərəbl/</span> <span class="pos">adj.</span></td><td class="cn">无可比拟的</td></tr>
+    <tr><td class="en">exclusively <span class="ipa">/ɪkˈskluːsɪvli/</span> <span class="pos">adv.</span></td><td class="cn">专门地</td></tr>
+    <tr><td class="en">rare <span class="ipa">/reə(r)/</span> <span class="pos">adj.</span></td><td class="cn">稀有的</td></tr>
+    <tr><td class="en">expensive <span class="ipa">/ɪkˈspensɪv/</span> <span class="pos">adj.</span></td><td class="cn">昂贵的</td></tr>
+    <tr><td class="en">noble <span class="ipa">/ˈnəʊbl/</span> <span class="pos">n.</span></td><td class="cn">贵族</td></tr>
+    <tr><td class="en">ground <span class="ipa">/ɡraʊnd/</span> <span class="pos">v.</span></td><td class="cn">磨碎</td></tr>
+    <tr><td class="en">comprised <span class="ipa">/kəmˈpraɪzd/</span> <span class="pos">v.</span></td><td class="cn">组成</td></tr>
+    <tr><td class="en">aphrodisiacs <span class="ipa">/ˌæfrəˈdɪziæks/</span> <span class="pos">n.</span></td><td class="cn">催情剂</td></tr>
+    <tr><td class="en">substantial <span class="ipa">/səbˈstænʃl/</span> <span class="pos">adj.</span></td><td class="cn">大量的、优良的</td></tr>
+  </table>
+
+  <div class="vocab-group">形成过程</div>
+  <table class="vocab-table">
+    <tr><td class="en">simulated <span class="ipa">/ˈsɪmjuleɪtɪd/</span> <span class="pos">adj.</span></td><td class="cn">仿制的</td></tr>
+    <tr><td class="en">mollusk <span class="ipa">/ˈmɒləsk/</span> <span class="pos">n.</span></td><td class="cn">软体动物</td></tr>
+    <tr><td class="en">secretes <span class="ipa">/sɪˈkriːts/</span> <span class="pos">v.</span></td><td class="cn">分泌</td></tr>
+    <tr><td class="en">irritant <span class="ipa">/ˈɪrɪtənt/</span> <span class="pos">n.</span></td><td class="cn">刺激物</td></tr>
+    <tr><td class="en">defense mechanism <span class="pos">phr.</span></td><td class="cn">防御机制</td></tr>
+    <tr><td class="en">layer upon layer <span class="pos">phr.</span></td><td class="cn">一层又一层</td></tr>
+    <tr><td class="en">misshapen <span class="ipa">/ˌmɪsˈʃeɪpən/</span> <span class="pos">adj.</span></td><td class="cn">畸形的</td></tr>
+    <tr><td class="en">complications <span class="ipa">/ˌkɒmplɪˈkeɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">并发症</td></tr>
+    <tr><td class="en">die <span class="ipa">/daɪ/</span> <span class="pos">v.</span></td><td class="cn">死亡</td></tr>
+  </table>
+
+  <div class="vocab-group">鉴别与质量</div>
+  <table class="vocab-table">
+    <tr><td class="en">nutrients <span class="ipa">/ˈnjuːtriənts/</span> <span class="pos">n.</span></td><td class="cn">营养</td></tr>
+    <tr><td class="en">luster <span class="ipa">/ˈlʌstə(r)/</span> <span class="pos">n.</span></td><td class="cn">光泽</td></tr>
+    <tr><td class="en">size <span class="ipa">/saɪz/</span> <span class="pos">n.</span></td><td class="cn">大小</td></tr>
+    <tr><td class="en">valuable <span class="ipa">/ˈvæljuəbl/</span> <span class="pos">adj.</span></td><td class="cn">有价值的</td></tr>
+    <tr><td class="en">nucleus <span class="ipa">/ˈnjuːkliəs/</span> <span class="pos">n.</span></td><td class="cn">核</td></tr>
+    <tr><td class="en">X-ray <span class="ipa">/ˈeks reɪ/</span> <span class="pos">n.</span></td><td class="cn">X光</td></tr>
+    <tr><td class="en">Japan <span class="ipa">/dʒəˈpæn/</span> <span class="pos">n.</span></td><td class="cn">日本</td></tr>
+  </table>
+
+  <div class="vocab-group">产地</div>
+  <table class="vocab-table">
+    <tr><td class="en">Bahrain <span class="ipa">/bɑːˈreɪn/</span> <span class="pos">n.</span></td><td class="cn">巴林</td></tr>
+    <tr><td class="en">pristine <span class="ipa">/ˈprɪstiːn/</span> <span class="pos">adj.</span></td><td class="cn">纯净的</td></tr>
+    <tr><td class="en">abruptly <span class="ipa">/əˈbrʌptli/</span> <span class="pos">adv.</span></td><td class="cn">突然地</td></tr>
+    <tr><td class="en">deposits <span class="ipa">/dɪˈpɒzɪts/</span> <span class="pos">n.</span></td><td class="cn">矿床</td></tr>
+    <tr><td class="en">overfishing <span class="ipa">/ˌəʊvəˈfɪʃɪŋ/</span> <span class="pos">n.</span></td><td class="cn">过度捕捞</td></tr>
+    <tr><td class="en">predominantly <span class="ipa">/prɪˈdɒmɪnəntli/</span> <span class="pos">adv.</span></td><td class="cn">主要地</td></tr>
+    <tr><td class="en">India <span class="ipa">/ˈɪndiə/</span> <span class="pos">n.</span></td><td class="cn">印度</td></tr>
+    <tr><td class="en">Australia <span class="ipa">/ɒˈstreɪliə/</span> <span class="pos">n.</span></td><td class="cn">澳大利亚</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triumph of the City · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 28 期</div>
+  <div class="main-title">Triumph of the City</div>
+  <div class="main-sub">城市的胜利</div>
+  <div class="badge">雅思阅读 · 难度 中</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    城里又挤又脏，但穷人来这里是为了变富。<br>
+    巴黎差点变成博物馆，郊区才是真正的灾难。<br>
+    住在乡村碳足迹更大——环保主义者该住到市中心去。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 城市是最好的希望</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> More than half the global population already live in urban areas, and every month, five million more flood into cities.</div>
+    <div class="bilingual-cn">全球超过一半人口已居住在城市区域，每月还有500万人涌入城市。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The crowds and poverty may <span class="hl-en">horrify</span> us. They shouldn't, says Glaeser; they are signs of growth, energy and <span class="hl-en">aspiration</span>. Cities are our best and brightest hope.</div>
+    <div class="bilingual-cn">拥挤和贫困可能让我们<span class="hl-cn">震惊</span>。但格莱泽说，不必如此；它们是增长、活力和<span class="hl-cn">抱负</span>的标志。城市是我们最好、最光明的希望。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 城市的历史阻力</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> This idea has had more than two hundred years of <span class="hl-en">resistance</span>. The Romantic poets turned away from cities to celebrate nature.</div>
+    <div class="bilingual-cn">这个观念遭遇了两百多年的<span class="hl-cn">阻力</span>。浪漫主义诗人转向远离城市，颂扬自然。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">In 19th-century America, Thoreau <span class="hl-en">retreated</span> to the wilderness, and convinced generations that cities were bad and nature was good.</div>
+    <div class="bilingual-cn">在19世纪的美国，梭罗<span class="hl-cn">退隐</span>到荒野，让几代人相信城市是坏的、自然是好的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 工业城市的转型</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> The early industrial cities were dirty—they lacked efficient waste-disposal systems—and <span class="hl-en">disease</span> spread rapidly. But they were <span class="hl-en">profitable</span>, and there were enormous commercial <span class="hl-en">incentives</span> to make them work, as well as <span class="hl-en">political</span> ones.</div>
+    <div class="bilingual-cn">早期工业城市很脏——缺乏有效的废物处理系统——<span class="hl-cn">疾病</span>迅速蔓延。但它们是盈利的，有巨大的商业<span class="hl-cn">激励</span>和政治<span class="hl-cn">激励</span>让它们运转。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Napoleon III gave Baron Haussmann unrestricted power to turn the slum-infested city of Paris into one of the <span class="hl-en">wonders</span> of the modern world.</div>
+    <div class="bilingual-cn">拿破仑三世给了奥斯曼男爵不受限制的权力，将充满贫民窟的巴黎变为现代世界的奇迹之一。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Paris, New York and other cities developed because they were truly effective markets of ideas and <span class="hl-en">innovation</span>.</div>
+    <div class="bilingual-cn">巴黎、纽约和其他城市之所以发展，是因为它们是真正有效的思想和<span class="hl-cn">创新</span>市场。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 城市贫困不可怕</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> For these reasons, we should not be so upset by urban poverty. The poor flock to cities in the hope of becoming <span class="hl-en">richer</span> (which, by and large, they do).</div>
+    <div class="bilingual-cn">基于这些原因，我们不必为城市贫困如此不安。穷人涌入城市，希望变得<span class="hl-cn">更富</span>（总体来说，他们确实如此）。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">They also <span class="hl-en">reinvigorate</span> the <span class="hl-en">economy</span> of the city. It is folly to drive them away by forcing property prices to soar with unreasonable planning <span class="hl-en">regulations</span>.</div>
+    <div class="bilingual-cn">他们还<span class="hl-cn">重振</span>了城市的<span class="hl-cn">经济</span>。通过不合理的规划<span class="hl-cn">规定</span>推高房价来赶走他们是愚蠢的。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 问题在哪里</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> It can go wrong. The heart of Paris is turning into a <span class="hl-en">museum</span> because of the desire to preserve Haussmann's boulevards.</div>
+    <div class="bilingual-cn">事情也可能出错。巴黎市中心正在变成一座<span class="hl-cn">博物馆</span>，因为人们想要保留奥斯曼的林荫大道。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Glaeser argues that the French made a mistake in establishing a huge high-rise commercial development—La Défense—on the <span class="hl-en">outskirts</span> of the city, rather than turning central Montparnasse into a new commercial district.</div>
+    <div class="bilingual-cn">格莱泽认为，法国人在城市<span class="hl-cn">郊区</span>建立大型高层商业区（拉德芳斯）是个错误，而不是把市中心的蒙帕纳斯变成新的商业区。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Mumbai could save itself from <span class="hl-en">sprawl</span> by relaxing the rules on the height of new constructions.</div>
+    <div class="bilingual-cn">孟买可以通过放宽新建筑高度规定来避免无序<span class="hl-cn">扩张</span>。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 郊区的灾难</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> In America, it is the suburbs that have proved to be the real disaster. By under-taxing petrol and imposing tight planning restrictions on inner cities that drove up <span class="hl-en">property</span> prices, the government made flight to the suburbs inevitable for the middle classes.</div>
+    <div class="bilingual-cn">在美国，被证明是真正灾难的恰恰是郊区。通过对汽油征税不足和对内城区施加严格控制——推高了<span class="hl-cn">房地产</span>价格——政府使得中产阶级逃往郊区成为必然。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 郊区为何低效</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> Nothing is more inefficient than a suburb. Suburbanites mingle less, and lose the face-to-face <span class="hl-en">contact</span> that makes urbanites more creative.</div>
+    <div class="bilingual-cn">没有什么比郊区更低效了。郊区居民交流更少，失去了让城市人更具创造力的面对面<span class="hl-cn">接触</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Every aspect of life involves more <span class="hl-en">consumption</span>. This leads to the strongest argument in favour of cities—they are good for the environment. To live in the country or suburbs is to have a vastly larger carbon footprint than any urbanite.</div>
+    <div class="bilingual-cn">生活的每个方面都涉及更多的<span class="hl-cn">消费</span>。这引出了支持城市的最有力论点——它们对环境有益。住在乡村或郊区的碳足迹比任何城市居民都大得多。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 书评结语</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> This is a <span class="hl-en">tremendous</span> book, not least because you will find yourself constantly seeking reasons to disagree.</div>
+    <div class="bilingual-cn">这是一本<span class="hl-cn">了不起</span>的书，尤其是因为你会发现自己不断在找理由来反驳它。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">If you hate the city and get moist-eyed at the thought of the country, one way or another, Glaeser is the man you will have to take on.</div>
+    <div class="bilingual-cn">如果你讨厌城市、一想到乡村就眼眶湿润，那么无论如何，格莱泽就是你不得不面对的人。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">aspiration <span class="ipa">/ˌæspəˈreɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 抱负、渴望</p>
+  <div class="word-use">
+    "The crowds and poverty are signs of growth, energy and <strong>aspiration</strong>."<br>
+    <span class="cn">拥挤和贫困是增长、活力和抱负的标志。</span>
+  </div>
+  <p>a（向）+ spir（呼吸）+ ation = 渴望呼吸 = 强烈的愿望。动词 aspire（渴望/有志于）。aspiration 比 hope 更强烈——不仅仅是希望，而是有目标、有志向的渴望。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">a strong wish to achieve something → "She has aspirations to become a doctor."</p>
+  </div>
+  <div class="gen-quote">你的 aspiration 是什么？想成为什么样的人？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">incentive <span class="ipa">/ɪnˈsentɪv/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 激励、动力</p>
+  <div class="word-use">
+    "There were enormous commercial <strong>incentives</strong> to make them work, as well as political ones."<br>
+    <span class="cn">有巨大的商业激励和政治激励让它们运转。</span>
+  </div>
+  <p>incentive = 让人想做某事的东西（通常是金钱或利益）。商业 incentive 是赚钱，政治 incentive 是政绩。注意区分 incentive 和 motivation——incentive 来自外部（奖金），motivation 来自内部（兴趣）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">something that encourages you → "The promise of a reward was a great incentive."</p>
+  </div>
+  <div class="gen-quote">什么 incentive 能让你更努力学习？好成绩？奖励？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">innovation <span class="ipa">/ˌɪnəˈveɪʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 创新</p>
+  <div class="word-use">
+    "Cities developed because they were effective markets of ideas and <strong>innovation</strong>."<br>
+    <span class="cn">城市之所以发展，是因为它们是有效的思想和创新市场。</span>
+  </div>
+  <p>in（进入）+ nov（新）+ ation = 引入新东西。城市的核心价值之一是让人们聚集在一起交流思想、互相激发——这就是 innovation 的来源。动词 innovate，形容词 innovative（创新的）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">new ideas or methods → "The smartphone was a major innovation in communication."</p>
+  </div>
+  <div class="gen-quote">你觉得城市里更容易 innovation 还是乡村？为什么？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">consumption <span class="ipa">/kənˈsʌmpʃn/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 消费、消耗</p>
+  <div class="word-use">
+    "Every aspect of life involves more <strong>consumption</strong>. To live in the suburbs is to have a vastly larger carbon footprint."<br>
+    <span class="cn">生活的每个方面都涉及更多的消费。住在郊区的碳足迹大得多。</span>
+  </div>
+  <p>con（完全）+ sum（拿取）+ ption = 用光。这里是文章最有颠覆性的论点：郊区看起来更环保，但实际上 suburb 的每一件事——供暖、开车——都需要更多 consumption。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">using things up → "Reducing energy consumption helps the environment."</p>
+  </div>
+  <div class="gen-quote">你觉得你的消费习惯环保吗？每天用多少电？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">tremendous <span class="ipa">/trəˈmendəs/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 巨大的、了不起的</p>
+  <div class="word-use">
+    "This is a <strong>tremendous</strong> book, not least because you will find yourself constantly seeking reasons to disagree."<br>
+    <span class="cn">这是一本了不起的书，尤其是因为你会发现自己不断在找理由反驳它。</span>
+  </div>
+  <p>trem（颤抖）+ endous = 让人发抖的。比"very good"或"excellent"更强烈。书评用 tremendous 来评价——一本让你想反驳它的书，恰恰是好书，因为它迫使你思考。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very great or impressive → "She did a tremendous job organising the event."</p>
+  </div>
+  <div class="gen-quote">你做过什么 tremendous 的事？或者看过什么让你想反驳的书？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">城市问题词汇</div>
+
+  <p>文章讨论了城市的各种问题：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">disease</strong> — 疾病：早期城市卫生差</p>
+    <p><strong style="color:#5a7a4a;">poverty</strong> — 贫困：城市贫民窟</p>
+    <p><strong style="color:#5a7a4a;">sprawl</strong> — 无序扩张：孟买的城市蔓延</p>
+    <p><strong style="color:#5a7a4a;">property prices</strong> — 房价：规划导致的高房价</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">getting sick / being poor / spreading out / expensive homes</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">赞成城市的核心论点</div>
+
+  <p>格莱泽为什么认为城市好：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">aspiration</strong> — 抱负：穷人进城是为了更好的生活</p>
+    <p><strong style="color:#5a7a4a;">innovation</strong> — 创新：城市是思想和创意的市场</p>
+    <p><strong style="color:#5a7a4a;">reinvigorate</strong> — 重振：穷人带动城市经济</p>
+    <p><strong style="color:#5a7a4a;">contact</strong> — 接触：面对面的交流激发创造力</p>
+    <p><strong style="color:#5a7a4a;">consumption</strong> — 消费：城市更环保（碳足迹更小）</p>
+  </div>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">dreams / new ideas / fresh energy / talking to people / greener living</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · They shouldn't, says Glaeser; they are signs of...</h4>
+    <p><strong>原文：</strong>"The crowds and poverty of some of these modern cities may horrify us. They shouldn't, says Glaeser; they are signs of growth, energy and aspiration."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> 现象 + may horrify us + . + They shouldn't, says 作者 + ; + they are signs of + 正面含义</p>
+    <p>先说出大众的感受（may horrify us），然后直接纠正（They shouldn't）。插入 "says Glaeser" 标明这是作者的观点。"signs of growth, energy and aspiration" 三个并列的正向词直接重新定义了"拥挤和贫困"的含义。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The constant changes in technology may frustrate us. They shouldn't, says the expert; they are signs of progress, opportunity and innovation."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · either... or... 两种路径</h4>
+    <p><strong>原文：</strong>"Their transformation could be achieved at a stroke... Or the transformation could be done by trial and error."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Either + 方式A + . + Or + 方式B + .</p>
+    <p>两种城市改造路径：巴黎的"at a stroke"（一下子完成——奥斯曼大改造），和纽约的"trial and error"（试错——走走停停的渐进发展）。两种方式都成功了，说明城市本身的生命力很强。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The problem could be solved by a radical new law. Or it could be solved by gradual trial and error."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · It is folly to... by... 做……是愚蠢的</h4>
+    <p><strong>原文：</strong>"It is folly to drive them away by forcing property prices to soar with unreasonable planning regulations."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> It is folly to + 效果 + by + 手段</p>
+    <p>"It is folly to..." = 做……是愚蠢的。比 "It is a mistake to..." 语气更强。后面用 by forcing... with... 两层因果——通过不合理规划推高房价 → 赶走穷人。一句话就把逻辑链说清楚了。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "It is folly to discourage young talent by making education unaffordably expensive."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · Nothing is more... than... 没有什么比……更……</h4>
+    <p><strong>原文：</strong>"Nothing is more inefficient than a suburb."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Nothing is more + 形容词 + than + 事物</p>
+    <p>最高级的否定式表达——用"没有什么比……更……"来强调某事物的极端性。not least because 在结尾处也很妙：这书了不起的部分原因是你总想反驳它。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Nothing is more frustrating than trying to solve a problem with incomplete information."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · If you..., one way or another, ... is the man you will have to take on</h4>
+    <p><strong>原文：</strong>"If you hate the city and get moist-eyed at the thought of the country, one way or another, Glaeser is the man you will have to take on."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> If you + 立场A + 情感B + one way or another + 人物 + is the... you will have to take on</p>
+    <p>书评最后的挑战式结语——"如果你……，那么你就得面对……"。"moist-eyed"（眼眶湿润）很形象，"take on"（面对/挑战）有"较量"的意味。这句话给读者留下一个开放结局：你同意他还是反对他？</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "If you believe that technology is making us lonelier, one way or another, this author is the man you will have to take on."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–8 · 笔记填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> early cities problems: dirt, _______
+    <div class="trace"><strong>原文对应：</strong>③段："dirty... and <strong>disease</strong> spread rapidly"<br>
+    <strong>答案：disease</strong></div>
+    <div class="explain"><strong>讲解：</strong>早期城市两个问题：脏和疾病蔓延。ONE WORD ONLY。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> commercial and _______ reasons for improving them
+    <div class="trace"><strong>原文对应：</strong>③段："commercial incentives... as well as <strong>political</strong> ones"<br>
+    <strong>答案：political</strong></div>
+    <div class="explain"><strong>讲解：</strong>改善早期城市有两个动力：商业（赚钱）和政治（政绩）。注意题干中的 and 连接，原文的 as well as。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> poor people generally get _______
+    <div class="trace"><strong>原文对应：</strong>④段："in the hope of becoming <strong>richer</strong> (which, by and large, they do)"<br>
+    <strong>答案：richer</strong></div>
+    <div class="explain"><strong>讲解：</strong>穷人涌入城市，总体来说确实变得更富（richer）。这是格莱泽的核心论点之一：城市贫困不是问题，因为贫困是暂时的。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> help to develop the urban _______
+    <div class="trace"><strong>原文对应：</strong>④段："reinvigorate the <strong>economy</strong> of the city"<br>
+    <strong>答案：economy</strong></div>
+    <div class="explain"><strong>讲解：</strong>穷人不仅自己变富，还重振了城市的经济。develop = reinvigorate。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> the centre of Paris is becoming a _______
+    <div class="trace"><strong>原文对应：</strong>⑤段："turning into a <strong>museum</strong>"<br>
+    <strong>答案：museum</strong></div>
+    <div class="explain"><strong>讲解：</strong>因为过度保护奥斯曼的林荫大道，巴黎市中心快变成博物馆了——美但停滞不前。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> high _______ prices in inner cities
+    <div class="trace"><strong>原文对应：</strong>⑥段："drove up the cost of <strong>property</strong>"<br>
+    <strong>答案：property</strong></div>
+    <div class="explain"><strong>讲解：</strong>对内城区的严格规划控制推高了房价（property prices），导致中产阶级被迫搬到郊区。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> less personal _______
+    <div class="trace"><strong>原文对应：</strong>⑦段："mingle less, and lose the face-to-face <strong>contact</strong>"<br>
+    <strong>答案：contact</strong></div>
+    <div class="explain"><strong>讲解：</strong>郊区居民缺少面对面接触（contact），这是城市人更有创造力的原因之一。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> increased _______ of resources
+    <div class="trace"><strong>原文对应：</strong>⑦段："Every aspect of life involves more <strong>consumption</strong>"<br>
+    <strong>答案：consumption</strong></div>
+    <div class="explain"><strong>讲解：</strong>郊区生活的方方面面都涉及更多的资源消耗（consumption）。注意题干说的是"increased consumption of resources"。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 9–13 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> Glaeser believes that congestion and poverty in some modern cities indicate serious problems.
+    <div class="trace"><strong>原文对应：</strong>①段："They shouldn't, says Glaeser; they are signs of growth, energy and aspiration"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>indicate serious problems × 。格莱泽正好相反——他认为这些是"growth, energy and aspiration"的标志，不是严重问题。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> The writer Henry David Thoreau discussed the ideas of the Romantic poets in his work.
+    <div class="trace"><strong>原文对应：</strong>②段分别提到浪漫主义诗人和梭罗，但没说梭罗在作品中讨论了浪漫主义诗人的思想。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章说了浪漫主义诗人和梭罗都对城市持批评态度，但两者是并列关系——没有说梭罗在自己的作品中讨论了浪漫主义诗人的思想。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Emperor Napoleon III was influenced by the complaints of poor people living in Paris.
+    <div class="trace"><strong>原文对应：</strong>③段说拿破仑三世给了奥斯曼改造巴黎的权力，但未提及他是否受穷人抱怨的影响。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章只说拿破仑三世授权改造"slum-infested"（贫民窟遍布的）巴黎，但没说他这么做的动机是听到了穷人的抱怨。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> Strict planning regulations may be beneficial for a city's development.
+    <div class="trace"><strong>原文对应：</strong>④段称不合理的规划规定为"folly"（愚蠢），⑤段说孟买应"relaxing the rules"——暗示严格规划有害。<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>may be beneficial × 。格莱泽认为严格的（不合理的）规划规定抬高了房价、赶走了穷人、导致了郊区化。multiple 处都持批判态度。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> Glaeser argues that the location of commercial development at La Défense was a bad idea.
+    <div class="trace"><strong>原文对应：</strong>⑤段："the French made a <strong>mistake</strong> in establishing... La Défense... Far better... to have turned Montparnasse into a new commercial district"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>bad idea = made a mistake。格莱泽认为拉德芳斯建在郊区错了，应该在市中心蒙帕纳斯搞商业开发。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">城市的价值</div>
+  <table class="vocab-table">
+    <tr><td class="en">horrify <span class="ipa">/ˈhɒrɪfaɪ/</span> <span class="pos">v.</span></td><td class="cn">使震惊</td></tr>
+    <tr><td class="en">aspiration <span class="ipa">/ˌæspəˈreɪʃn/</span> <span class="pos">n.</span></td><td class="cn">抱负</td></tr>
+    <tr><td class="en">resistance <span class="ipa">/rɪˈzɪstəns/</span> <span class="pos">n.</span></td><td class="cn">阻力</td></tr>
+    <tr><td class="en">retreated <span class="ipa">/rɪˈtriːtɪd/</span> <span class="pos">v.</span></td><td class="cn">退隐</td></tr>
+    <tr><td class="en">innovation <span class="ipa">/ˌɪnəˈveɪʃn/</span> <span class="pos">n.</span></td><td class="cn">创新</td></tr>
+    <tr><td class="en">reinvigorate <span class="ipa">/ˌriːɪnˈvɪɡəreɪt/</span> <span class="pos">v.</span></td><td class="cn">重振</td></tr>
+    <tr><td class="en">waste-disposal <span class="pos">n.</span></td><td class="cn">废物处理</td></tr>
+    <tr><td class="en">profitable <span class="ipa">/ˈprɒfɪtəbl/</span> <span class="pos">adj.</span></td><td class="cn">盈利的</td></tr>
+    <tr><td class="en">flock <span class="ipa">/flɒk/</span> <span class="pos">v.</span></td><td class="cn">涌入</td></tr>
+    <tr><td class="en">wonders <span class="ipa">/ˈwʌndəz/</span> <span class="pos">n.</span></td><td class="cn">奇迹</td></tr>
+    <tr><td class="en">tremendous <span class="ipa">/trəˈmendəs/</span> <span class="pos">adj.</span></td><td class="cn">了不起的</td></tr>
+  </table>
+
+  <div class="vocab-group">城市问题</div>
+  <table class="vocab-table">
+    <tr><td class="en">disease <span class="ipa">/dɪˈziːz/</span> <span class="pos">n.</span></td><td class="cn">疾病</td></tr>
+    <tr><td class="en">incentives <span class="ipa">/ɪnˈsentɪvz/</span> <span class="pos">n.</span></td><td class="cn">激励</td></tr>
+    <tr><td class="en">political <span class="ipa">/pəˈlɪtɪkl/</span> <span class="pos">adj.</span></td><td class="cn">政治的</td></tr>
+    <tr><td class="en">regulations <span class="ipa">/ˌreɡjuˈleɪʃnz/</span> <span class="pos">n.</span></td><td class="cn">规定</td></tr>
+    <tr><td class="en">museum <span class="ipa">/mjuˈziːəm/</span> <span class="pos">n.</span></td><td class="cn">博物馆</td></tr>
+    <tr><td class="en">outskirts <span class="ipa">/ˈaʊtskɜːts/</span> <span class="pos">n.</span></td><td class="cn">郊区</td></tr>
+    <tr><td class="en">sprawl <span class="ipa">/sprɔːl/</span> <span class="pos">n.</span></td><td class="cn">无序扩张</td></tr>
+    <tr><td class="en">property <span class="ipa">/ˈprɒpəti/</span> <span class="pos">n.</span></td><td class="cn">房地产</td></tr>
+  </table>
+
+  <div class="vocab-group">郊区 vs 城市</div>
+  <table class="vocab-table">
+    <tr><td class="en">contact <span class="ipa">/ˈkɒntækt/</span> <span class="pos">n.</span></td><td class="cn">接触</td></tr>
+    <tr><td class="en">consumption <span class="ipa">/kənˈsʌmpʃn/</span> <span class="pos">n.</span></td><td class="cn">消费、消耗</td></tr>
+    <tr><td class="en">richer <span class="ipa">/ˈrɪtʃə(r)/</span> <span class="pos">adj.</span></td><td class="cn">更富的</td></tr>
+    <tr><td class="en">economy <span class="ipa">/ɪˈkɒnəmi/</span> <span class="pos">n.</span></td><td class="cn">经济</td></tr>
+    <tr><td class="en">waste-disposal <span class="pos">n.</span></td><td class="cn">废物处理</td></tr>
+    <tr><td class="en">profitable <span class="ipa">/ˈprɒfɪtəbl/</span> <span class="pos">adj.</span></td><td class="cn">盈利的</td></tr>
+    <tr><td class="en">flock <span class="ipa">/flɒk/</span> <span class="pos">v.</span></td><td class="cn">涌入</td></tr>
+    <tr><td class="en">wonders <span class="ipa">/ˈwʌndəz/</span> <span class="pos">n.</span></td><td class="cn">奇迹</td></tr>
+    <tr><td class="en">sprawl <span class="ipa">/sprɔːl/</span> <span class="pos">n.</span></td><td class="cn">无序扩张</td></tr>
+    <tr><td class="en">property <span class="ipa">/ˈprɒpəti/</span> <span class="pos">n.</span></td><td class="cn">房地产</td></tr>
+    <tr><td class="en">inevitable <span class="ipa">/ɪnˈevɪtəbl/</span> <span class="pos">adj.</span></td><td class="cn">不可避免的</td></tr>
+  </table>
+</div>
+
+</body>
+</html>

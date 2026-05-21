@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clipper Races · 松弛的雅思英语课</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Serif SC", "Times New Roman", Georgia, serif;
+    background: #f5f0e8; color: #3a3228; line-height: 1.8;
+    max-width: 210mm; margin: 0 auto; padding: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  @media print {
+    body { background: white; }
+    .page { page-break-after: always; padding: 14mm 16mm; }
+    .page:last-child { page-break-after: auto; }
+  }
+  @media screen {
+    body { padding: 20px 0 60px; }
+    .page { padding: 40px 36px; max-width: 660px; margin: 0 auto 20px; background: white; box-shadow: 0 1px 8px rgba(0,0,0,0.04); border-radius: 2px; }
+  }
+  h1 { font-size: 24px; font-weight: 400; letter-spacing: 2px; margin-bottom: 6px; }
+  h2 { font-size: 20px; font-weight: 400; letter-spacing: 1px; margin-bottom: 14px; }
+  h2 .section-num { font-size: 11px; color: #8a9a7a; letter-spacing: 2px; display: block; margin-bottom: 2px; }
+  p { margin: 6px 0; }
+  .cn { color: #6a5a4a; font-size: 13px; }
+  hr { border: none; border-top: 1px solid #e0d8cc; margin: 14px 0; }
+  .cover { text-align: center; padding-top: 50px; }
+  .cover .issue { font-size: 10px; color: #8a9a7a; letter-spacing: 3px; margin-bottom: 40px; }
+  .cover .main-title { font-size: 30px; color: #3a3228; font-weight: 400; letter-spacing: 3px; line-height: 1.2; margin-bottom: 8px; }
+  .cover .main-sub { font-size: 16px; color: #6a7a5a; font-weight: 300; letter-spacing: 1px; margin-bottom: 30px; }
+  .cover .badge { display: inline-block; font-size: 10px; color: #8a9a7a; border: 1px solid #d0c8b8; padding: 3px 14px; border-radius: 20px; letter-spacing: 1px; margin-bottom: 24px; }
+  .cover .divider { color: #c0b8a8; font-size: 16px; margin-bottom: 24px; letter-spacing: 6px; }
+  .cover .brand { font-size: 11px; color: #a09888; letter-spacing: 2px; margin-top: 20px; }
+  .bilingual-row { display: flex; gap: 20px; padding: 6px 0; border-bottom: 1px solid #edebe7; align-items: flex-start; }
+  .bilingual-row:last-child { border-bottom: none; }
+  .bilingual-en { flex: 1.15; font-size: 13px; line-height: 1.85; }
+  .bilingual-cn { flex: 1; font-size: 12.8px; line-height: 1.85; color: #6a5a4a; }
+  .para-tag { display: inline-block; background: #dce4d4; color: #4a5a3a; font-size: 10px; font-weight: 600; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 3px; }
+  .hl-en { color: #3a7a2a; font-weight: 500; }
+  .hl-cn { color: #8a6a2a; font-weight: 500; }
+  .word-big { font-size: 22px; color: #2a3a5a; font-weight: 500; margin: 4px 0 2px; }
+  .word-use { background: #f0ece6; padding: 8px 14px; border-radius: 8px; margin: 8px 0; font-size: 13.5px; line-height: 1.7; }
+  .gen-quote { font-size: 13px; color: #8a7a6a; font-style: italic; margin: 8px 0; }
+  .ipa { font-size: 13px; color: #999080; font-weight: 400; margin-left: 6px; }
+  .card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 12px 16px; margin: 10px 0; background: #faf8f5; }
+  .card h4 { font-size: 13px; color: #5a7a4a; font-weight: 500; margin-bottom: 4px; }
+  .card p { font-size: 13px; }
+  .q-card { border: 1px solid #e0d8cc; border-radius: 8px; padding: 10px 14px; margin: 8px 0; background: #faf8f5; }
+  .q-card .q-label { font-size: 10px; color: white; background: #5a7a4a; padding: 1px 8px; border-radius: 10px; display: inline-block; margin-right: 6px; letter-spacing: 1px; }
+  .q-card .trace { font-size: 12px; color: #7a6a5a; margin-top: 4px; padding-left: 12px; border-left: 2px solid #d0c8b8; }
+  .q-card .explain { font-size: 12.5px; color: #5a4a3a; margin-top: 6px; padding: 6px 10px; background: #f4f0ea; border-radius: 6px; line-height: 1.7; }
+  .vocab-table { width: 100%; border-collapse: collapse; margin: 6px 0 14px; }
+  .vocab-table td { padding: 4px 4px; border-bottom: 1px solid #edebe7; font-size: 13px; }
+  .vocab-table .en { color: #3a3228; width: 60%; }
+  .vocab-table .ipa { color: #999080; font-size: 12px; font-weight: 400; }
+  .vocab-table .pos { color: #b0a898; font-size: 11px; margin-left: 2px; font-weight: 400; }
+  .vocab-table .cn { color: #6a5a4a; text-align: right; width: 40%; }
+  .vocab-group { font-size: 12px; color: #5a7a4a; letter-spacing: 2px; margin: 14px 0 4px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="issue">松弛的雅思英语课 · 第 16 期</div>
+  <div class="main-title">The Clipper Races</div>
+  <div class="main-sub">飞剪船竞赛</div>
+  <div class="badge">雅思阅读 · 难度 中低</div>
+  <div class="divider">✦ ✦ ✦</div>
+  <p style="font-size:14px;color:#7a6a5a;max-width:400px;margin:0 auto;line-height:1.7;">
+    东印度公司的巨船两年跑一趟，谁先到谁赚钱。<br>
+    美国人造了细长的飞剪船，把时间剪去一大半。<br>
+    从中国到伦敦，40个水手不眠不休——不是为了钱，是为了赢。
+  </p>
+  <hr style="margin-top:30px;">
+  <p class="brand">PenguinBear English · 张老师</p>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">读</span>
+    原文对照
+  </h2>
+  <p class="cn" style="font-size:13px;">左英右中，慢慢读。高亮的词是这期要养的。</p>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">①段 · 东印度公司的垄断时代</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">①</span> During the 17th and 18th centuries, the British East India Company had the <span class="hl-en">monopoly</span> on trade with China and India.</div>
+    <div class="bilingual-cn">在17和18世纪，英国东印度公司垄断了与印度和中国的贸易。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">This meant that because no <span class="hl-en">rival</span> could legally import tea, the company was rarely in a hurry.</div>
+    <div class="bilingual-cn">这意味着因为没有<span class="hl-cn">竞争对手</span>能合法进口茶叶，公司很少着急。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Instead, its priority was to minimise costs by carrying as much as possible, so its ships—East Indiamen—were <span class="hl-en">enormous</span>, strong and very slow.</div>
+    <div class="bilingual-cn">相反，它的首要任务是通过多装货来降低成本，所以它的船——东印度商船——<span class="hl-cn">巨大</span>、坚固但非常慢。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">②段 · 漫长的航程</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">②</span> The trading pattern meant the East Indiamen set sail from Britain in January, sailed round the Cape of Good Hope, and arrived in China in September.</div>
+    <div class="bilingual-cn">贸易模式是东印度商船1月从英国出发，绕过好望角，9月抵达中国。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">There they loaded tea, set off again, and aimed to arrive back by the following September—so even with <span class="hl-en">favourable</span> conditions, the <span class="hl-en">round trip</span> lasted almost two years.</div>
+    <div class="bilingual-cn">在那里装茶后再出发，目标是次年9月返回——所以即使条件<span class="hl-cn">有利</span>，<span class="hl-cn">往返</span>也几乎需要两年。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">③段 · 垄断终结，竞赛开始</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">③</span> By 1834 the company had lost its trading <span class="hl-en">monopolies</span>, and tea had become a <span class="hl-en">freely traded</span> item.</div>
+    <div class="bilingual-cn">到1834年，公司失去了贸易<span class="hl-cn">垄断</span>，茶叶成为<span class="hl-cn">自由贸易</span>商品。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Having no more use for its great ships, the company sold them off, and many were bought by merchants who continued to plough the seas.</div>
+    <div class="bilingual-cn">公司不再需要这些大船，将它们出售，许多被商人买下继续在海上航行。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Now that tea could be traded freely, a few smart sailors realised that whoever brought each new harvest to Britain first <span class="hl-en">stood to make</span> the most money.</div>
+    <div class="bilingual-cn">既然茶叶可以自由贸易，一些聪明的水手意识到：谁先把新茶运到英国，谁就<span class="hl-cn">有可能赚到</span>最多的钱。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">④段 · 新鲜茶叶的诱惑</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">④</span> If you were home first, you could sell your tea before competitors even arrived. Consumers believed that the fresher and earlier-picked the tea, the better the drink.</div>
+    <div class="bilingual-cn">如果你先到家，你可以在竞争对手到达之前就卖掉茶叶。消费者认为茶叶越新鲜、采摘越早，味道越好。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Tea traders now needed faster, <span class="hl-en">sleeker</span> ships to bring their <span class="hl-en">precious</span> <span class="hl-en">cargo</span> back.</div>
+    <div class="bilingual-cn">茶商现在需要更快、更<span class="hl-cn">流线</span>的船运回他们<span class="hl-cn">珍贵</span>的<span class="hl-cn">货物</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Nevertheless, this idea only caught on slowly; while the 1840s saw faster ships launched, many remained satisfied with the slow but reliable East Indiamen.</div>
+    <div class="bilingual-cn">然而，这个想法普及得很慢——虽然1840年代有了更快的船，但许多人仍然满足于慢但可靠的东印度商船。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑤段 · 飞剪船的诞生</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑤</span> It was the Americans who <span class="hl-en">pioneered</span> the first clipper ships. These vessels were fast and <span class="hl-en">slender</span>, with a narrow <span class="hl-en">hull</span> and masses of <span class="hl-en">sails</span> on tall masts.</div>
+    <div class="bilingual-cn">美国人<span class="hl-cn">开创</span>了第一批飞剪船。这些船快而<span class="hl-cn">细长</span>，<span class="hl-cn">船体</span>狭窄，高桅杆上挂满了<span class="hl-cn">帆</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">They earned their name from the way they 'clipped off' journey time.</div>
+    <div class="bilingual-cn">它们的名字来源于"剪掉"航行时间的方式。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">British merchants resolved to build their own clippers, and the first British tea clipper was built in 1850.</div>
+    <div class="bilingual-cn">英国商人决心建造自己的飞剪船，第一艘英国飞剪船建于1850年。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">British clippers had a narrower <span class="hl-en">beam</span> than their American <span class="hl-en">equivalents</span>, making them less powerful during <span class="hl-en">storms</span> but faster in calmer weather.</div>
+    <div class="bilingual-cn">英国飞剪船的<span class="hl-cn">船宽</span>比美国<span class="hl-cn">同行</span>更窄，在<span class="hl-cn">风暴</span>中力量较弱，但在风平浪静时更快。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑥段 · 英美对抗</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑥</span> There was a great spirit of competition, but to begin with the Americans had the edge. Then in 1851, a British shipowner built the <span class="hl-en">aptly</span> named clipper <em>Challenger</em> with the intention of beating the Americans.</div>
+    <div class="bilingual-cn">竞争精神高涨，但一开始美国人占优势。1851年，英国船主建造了名字<span class="hl-cn">恰如其分</span>的飞剪船 <em>Challenger</em>（挑战者号），意在击败美国人。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Loaded with tea, <em>Challenger</em> left China at the same time as the American clipper <em>Challenge</em>. Large sums were bet on which would complete the journey first.</div>
+    <div class="bilingual-cn">装满茶叶后 <em>Challenger</em> 和美国飞剪船 <em>Challenge</em> 同时离开中国。人们押下重金赌谁先完成航程。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The British ship beat its rival to London by two days, amid much <span class="hl-en">jubilation</span>. From then on, such international races grew in popularity.</div>
+    <div class="bilingual-cn">英国船以两天优势击败对手抵达伦敦，<span class="hl-cn">欢欣鼓舞</span>。从此，这种国际竞赛越来越受欢迎。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑦段 · 新港口与更大的竞争</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑦</span> After 1855, American participation gradually stopped, but the competitive spirit continued. It was really <span class="hl-en">ignited</span> when new <span class="hl-en">ports</span> were opened up for trade in China, including Foochow, which was much closer to the tea-producing areas.</div>
+    <div class="bilingual-cn">1855年后美国逐渐退出，但竞争精神继续。新<span class="hl-cn">港口</span>的开放真正<span class="hl-cn">点燃</span>了竞争，包括福州——离茶叶产区近得多。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">The clippers could set off in late May or early June—sometimes not even taking time to fill out the official <span class="hl-en">paperwork</span>—racing back whatever the difficulties.</div>
+    <div class="bilingual-cn">飞剪船可以在5月底或6月初出发——有时甚至来不及填写官方<span class="hl-cn">文书</span>——不顾一切地往回赶。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑧段 · 归途路线</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑧</span> They sped down through the South China Sea and into the Indian Ocean, raced round the Cape of Good Hope, then north across the Atlantic, past the Azores, through the English Channel and into the <span class="hl-en">estuary</span> of the Thames.</div>
+    <div class="bilingual-cn">它们飞速穿过南海、进入印度洋，绕过好望角，然后北上横跨大西洋，经过亚速尔群岛，穿过英吉利海峡，进入泰晤士河<span class="hl-cn">河口</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Once there, they would be <span class="hl-en">towed</span> by <span class="hl-en">tugs</span> up the river and into the docks.</div>
+    <div class="bilingual-cn">到了之后，它们被<span class="hl-cn">拖船</span><span class="hl-cn">拖</span>上河流进入码头。</div>
+  </div>
+
+  <div style="height:4px;background:#e8e2d8;margin:6px 0 10px;"></div>
+  <p style="font-size:12px;color:#8a7a6a;margin-bottom:6px;">⑨段 · 金钱与荣誉</p>
+  <div class="bilingual-row">
+    <div class="bilingual-en"><span class="para-tag">⑨</span> The cargo of the winning ship could earn a <span class="hl-en">premium</span> of up to sixpence per pound—so the captain and crew were <span class="hl-en">rewarded</span> by the owners.</div>
+    <div class="bilingual-cn">获胜船只的货物可获得每磅高达六便士的<span class="hl-cn">溢价</span>——所以船长和船员会得到货主的<span class="hl-cn">奖赏</span>。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">But the races were about more than just <span class="hl-en">money</span>: the crews were expert sailors, proud of their ships, and they delighted in competing.</div>
+    <div class="bilingual-cn">但竞赛不仅仅是关于<span class="hl-cn">钱</span>：船员们是专业水手，为自己的船骄傲，乐于竞争。</div>
+  </div>
+  <div class="bilingual-row">
+    <div class="bilingual-en">Without their <span class="hl-en">enthusiasm</span>, the races would never have happened, since getting home fast required the crew to be totally <span class="hl-en">dedicated</span> and to sacrifice much of their rest.</div>
+    <div class="bilingual-cn">没有他们的<span class="hl-cn">热情</span>，比赛不可能发生，因为快速返航需要船员完全<span class="hl-cn">投入</span>并牺牲大量休息时间。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词</span>
+    慢慢养
+  </h2>
+  <p class="cn" style="font-size:13px;">不背，先认识。每个词都在原文里见过面了，现在慢慢聊一聊。</p>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ①</div>
+  <div class="word-big">monopoly <span class="ipa">/məˈnɒpəli/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 垄断、独占</p>
+  <div class="word-use">
+    "The British East India Company had the <strong>monopoly</strong> on trade with China and India."<br>
+    <span class="cn">英国东印度公司垄断了与印度和中国的贸易。</span>
+  </div>
+  <p>mono（单一）+ poly（销售）= 独家销售。文中 monopoly → monopolies（复数）。拥有 monopoly 就可以控制价格、不急不慢。反义词 competition（竞争）。动词 monopolise（垄断）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">only one seller → "The company had a monopoly on the local bus service."</p>
+  </div>
+  <div class="gen-quote">你知道有什么 monopoly 吗？比如某个地方只有一家电信公司？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ②</div>
+  <div class="word-big">pioneered <span class="ipa">/ˌpaɪəˈnɪəd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">动词 · 开创、率先</p>
+  <div class="word-use">
+    "It was the Americans who <strong>pioneered</strong> the first clipper ships."<br>
+    <span class="cn">是美国人开创了第一批飞剪船。</span>
+  </div>
+  <p>pioneer（开拓者/先锋）+ ed = 作为先锋做了某事。名词 pioneer（先驱）。文中美国人 pioneer 了飞剪船，英国人是"resolved to build their own"（决心自己造）。一个"率先"，一个"追赶"。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">be the first to do something → "The Wright brothers pioneered human flight."</p>
+  </div>
+  <div class="gen-quote">你觉得谁 pioneer 了智能手机？苹果？还是其他人？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ③</div>
+  <div class="word-big">rival <span class="ipa">/ˈraɪvl/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 竞争对手</p>
+  <div class="word-use">
+    "No <strong>rival</strong> could legally import tea from China."<br>
+    <span class="cn">没有竞争对手能合法进口茶叶。</span>
+  </div>
+  <p>rival 来自拉丁语"同一条河的人"——共用一条河的两岸居民，自然成为竞争者。比 competitor 语气更强，带有"势均力敌"的意味。文中 riva l→ rivalry（竞争关系）：英美之间的 rival y。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">someone you compete against → "The two schools are long-time rivals in sports."</p>
+  </div>
+  <div class="gen-quote">你有没有一个 rival？比如总是和你比成绩的同学？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ④</div>
+  <div class="word-big">premium <span class="ipa">/ˈpriːmiəm/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">名词 · 溢价、额外费用</p>
+  <div class="word-use">
+    "The cargo of the winning ship could earn a <strong>premium</strong> of up to sixpence per pound."<br>
+    <span class="cn">获胜船只的货物可获得每磅高达六便士的溢价。</span>
+  </div>
+  <p>premium = 在市场价之上额外加的钱。先到港的茶叶可以卖得更贵，这个差价就是 premium。at a premium = 以高价。也常用于保险（保险费）。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">extra money for something special → "Organic food often sells at a premium."</p>
+  </div>
+  <div class="gen-quote">什么东西你会愿意付 premium？更好的座位？更快的快递？</div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑤</div>
+  <div class="word-big">dedicated <span class="ipa">/ˈdedɪkeɪtɪd/</span></div>
+  <p style="font-size:13px;color:#7a6a5a;margin-bottom:6px;">形容词 · 投入的、专注的</p>
+  <div class="word-use">
+    "Getting home as fast as possible required the crew to be totally <strong>dedicated</strong> and to sacrifice much of their rest."<br>
+    <span class="cn">快速返航需要船员完全投入并牺牲大量休息时间。</span>
+  </div>
+  <p>dedicate（奉献）+ ed = 全身心投入的。dedicated to = 致力于……。文中船员 sacrifices their rest（牺牲休息），说明 dedicated 的程度——不睡觉也要赢。名词 dedication。</p>
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">very committed → "She is a dedicated student who studies every day."</p>
+  </div>
+  <div class="gen-quote">你做过什么 dedicated 的事？比如为了比赛每天练习？</div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑥ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">船舶相关词汇</div>
+
+  <p>这篇文章充满了航海词，知道这些就能想象飞剪船的样子：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">hull</strong> — 船体：船的主体结构</p>
+    <p><strong style="color:#5a7a4a;">beam</strong> — 船宽：船的横向宽度</p>
+    <p><strong style="color:#5a7a4a;">masts</strong> — 桅杆：挂帆的柱子</p>
+    <p><strong style="color:#5a7a4a;">sails</strong> — 帆：用风力的"发动机"</p>
+    <p><strong style="color:#5a7a4a;">estuary</strong> — 河口：河流入海口</p>
+    <p><strong style="color:#5a7a4a;">tugs</strong> — 拖船：牵引大船的小船</p>
+  </div>
+
+  <p>英国飞剪船 beam 更窄 → 风暴中表现差，但风平浪静时更快。这就是英国船的设计取舍。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">body of the ship / width / poles for sails / cloth that catches wind / river mouth / small pull-boats</p>
+  </div>
+
+  <div style="margin:10px 0;"></div>
+
+  <div style="margin:6px 0 4px;font-size:11px;color:#8a9a7a;letter-spacing:1px;">词 ⑦ · 一组</div>
+  <div style="font-size:15px;color:#3a3228;font-weight:500;margin-bottom:8px;">贸易与竞争词汇</div>
+
+  <p>从垄断到自由贸易到竞赛，这些词是经济变迁的线索：</p>
+
+  <div style="margin:10px 0;padding:6px 12px;background:#f0ece6;border-radius:6px;">
+    <p><strong style="color:#5a7a4a;">monopoly</strong> — 垄断：一家独大</p>
+    <p><strong style="color:#5a7a4a;">freely traded</strong> — 自由贸易：开放竞争</p>
+    <p><strong style="color:#5a7a4a;">rival / rivalry</strong> — 对手/竞争关系</p>
+    <p><strong style="color:#5a7a4a;">stood to make</strong> — 有可能赚到：预期收益</p>
+    <p><strong style="color:#5a7a4a;">premium</strong> — 溢价：先到的优势</p>
+    <p><strong style="color:#5a7a4a;">rewarded</strong> — 奖赏：对速度的奖励</p>
+  </div>
+
+  <p>一条清晰的线索：垄断→不着急→大船→慢；自由贸易→着急→快船→竞赛→溢价。</p>
+
+  <div style="background:#f0ece6;padding:6px 12px;border-radius:6px;margin:6px 0;">
+    <p style="font-size:12px;color:#5a4a3a;"><strong>小朋友可以用的简单词：</strong></p>
+    <p style="font-size:14px;color:#3a5a2a;">only one seller / anyone can trade / someone to beat / could win / extra money / prize for speed</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">句</span>
+    结构拆解
+  </h2>
+  <p class="cn" style="font-size:13px;">看原文里的好句子，拆开它的骨架。</p>
+
+  <div class="card">
+    <h4>句 ① · This meant that because... + 结果</h4>
+    <p><strong>原文：</strong>"This meant that because no rival could legally import tea or other goods from these countries at this time, the company was rarely in a hurry to transport its merchandise. Instead, its priority was to minimise costs by carrying as much as possible on each ship."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> This meant that because + 原因 + 结果 + Instead + 实际策略</p>
+    <p>"This meant that" 引出一个推导出的结论——前面说了"垄断"，后面推出"不着急"。"because" 解释不着急的原因（没有竞争对手），"instead" 转折到真正的策略（多装货降成本）。三个连接词像推理链条一样把逻辑串起来。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "This meant that because the deadline was flexible, the team was rarely in a hurry to finish. Instead, their priority was to improve the quality as much as possible."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ② · whoever... first stood to make the most money</h4>
+    <p><strong>原文：</strong>"...whoever brought each new harvest of tea to Britain first stood to make the most money."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Whoever + 动词 + 条件 + stood to make + 收益</p>
+    <p>"whoever... first" = 无论谁……最先。这个结构表达了一种竞争机制：赢家通吃。"stood to make" = 处于……的位置有可能获得，比简单的 "could make" 多了一层"预期/前景"的含义。句子虽短但信息密度很高：条件（first）+ 动作（bring）+ 结果（most money）。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Whoever solved the problem first stood to win the prize and the recognition."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ③ · They earned their name from the way that...</h4>
+    <p><strong>原文：</strong>"They earned their name from the way that they 'clipped off' journey time."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A earn its name from the way that + 解释</p>
+    <p>这个结构用来解释一个名字的来源——"从……的方式中得名"。clipper（飞剪船）来自 clip（剪/剪短）——'clipped off' journey time（剪掉了航行时间）。注意文中用过去时 earned，说明这个名字是在实践中获得的。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The 'firefly' earned its name from the way that it flashes light on summer nights."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ④ · Large sums were bet on which would... first</h4>
+    <p><strong>原文：</strong>"Large sums were bet on which would complete the journey first."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> Large sums were bet on + 竞争问题</p>
+    <p>被动语态（were bet）突出了"赌注之大"——不是"谁下注"而是"下了多少钱"。后面 "which would complete the journey first" 是一个间接疑问句（which 引导的名词从句作宾语）。这句话暗示了当时公众对比赛的关注和热情程度。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "Large sums were bet on which team would win the championship."</p>
+  </div>
+
+  <div class="card">
+    <h4>句 ⑤ · The races were about more than just...: the crews...</h4>
+    <p><strong>原文：</strong>"But the races were about more than just money: the crews were expert sailors, proud of their ships, and they delighted in competing against each other."</p>
+    <hr style="margin:4px 0;">
+    <p><strong>骨架：</strong> A is about more than just + 表面动机 + : + 真正原因</p>
+    <p>冒号后面的内容解释了"更多"的是什么。三个并列：expert sailors（能力强）、proud of their ships（荣誉感）、delighted in competing（竞技乐趣）。后面紧接着 "Without their enthusiasm, the races would never have happened" ——用虚拟语气强调 enthusiasm 是不可或缺的条件。</p>
+    <p style="color:#5a7a4a;font-size:13px;"><em>你也可以写：</em> "The project was about more than just profit: the team were passionate about the cause and believed in making a difference."</p>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">题</span>
+    慢慢做
+  </h2>
+  <p class="cn" style="font-size:13px;">题目和答案都在下面，先自己做，再对照看讲解。</p>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 1–6 · TRUE / FALSE / NOT GIVEN</p>
+
+  <div class="q-card">
+    <span class="q-label">Q1</span> In the 17th and 18th centuries, the British East India Company faced a lot of competition.
+    <div class="trace"><strong>原文对应：</strong>①段："had the monopoly on trade... no rival could legally import"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>faced a lot of competition × 。monopoly（垄断）和 no rival（没有竞争对手）说明根本没有竞争。题干意思与原文完全相反。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q2</span> Before 1800, cargo size was the most important consideration for the East India Company.
+    <div class="trace"><strong>原文对应：</strong>①段："its priority was to minimise costs by carrying as much as possible"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>most important consideration = priority。cargo size = carrying as much as possible。因为垄断不需要快，多装货才能降低成本。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q3</span> At best, voyages of the East Indiamen to China and back took nearly two years to complete.
+    <div class="trace"><strong>原文对应：</strong>②段："even with favourable sailing conditions, the round trip lasted almost two years"<br>
+    <strong>答案：TRUE</strong></div>
+    <div class="explain"><strong>讲解：</strong>at best = even with favourable conditions。took nearly two years = lasted almost two years。最顺利的情况下也要差不多两年。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q4</span> Before 1834, voyages to and from China were considered to be highly dangerous.
+    <div class="trace"><strong>原文对应：</strong>②段只说"if anything went wrong it could take a lot longer"，未提到"highly dangerous"。<br>
+    <strong>答案：NOT GIVEN</strong></div>
+    <div class="explain"><strong>讲解：</strong>文章提到了航程长、可能出问题，但没有说这些航行被认为是"高度危险的"。出问题≠危险，可能是天气不好、延误等。<br>
+    <strong>陷阱提示：</strong>不要因为"出了事可能更久"就推断"高度危险"——原文没说危险程度。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q5</span> After 1834, the ships which had served the East India Company stopped being used for commercial purposes.
+    <div class="trace"><strong>原文对应：</strong>③段："many were bought by merchants or their captains, who continued to plough the seas"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>stopped being used × 。原文说船被卖掉后，许多被商人和船长买下"继续在海上航行"（continued to plough the seas），并没有停止商业用途。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q6</span> In the 19th century, British drinkers preferred tea made from mature leaves to that made from younger leaves.
+    <div class="trace"><strong>原文对应：</strong>④段："consumers believed that the fresher and earlier-picked the tea, the better"<br>
+    <strong>答案：FALSE</strong></div>
+    <div class="explain"><strong>讲解：</strong>preferred mature leaves × 。原文说消费者认为茶叶越新鲜、采摘越早越好（earlier-picked）。early-picked = younger leaves，mature leaves（成熟叶）是相反的。所以题干与原文矛盾。<br>
+    <strong>陷阱提示：</strong>mature（成熟的）vs early-picked（早采的）方向相反。雅思中常见的反义陷阱。</div>
+  </div>
+
+  <hr style="margin:10px 0;">
+
+  <p style="font-size:12px;color:#8a9a7a;letter-spacing:1px;margin:14px 0 8px;">Questions 7–13 · 笔记填空</p>
+  <p style="font-size:12px;color:#6a5a4a;margin-bottom:4px;">ONE WORD ONLY from the passage.</p>
+
+  <div class="q-card">
+    <span class="q-label">Q7</span> The ships were remarkable for the number of __________ they had.
+    <div class="trace"><strong>原文对应：</strong>⑤段："masses of <strong>sails</strong> on tall masts"<br>
+    <strong>答案：sails</strong></div>
+    <div class="explain"><strong>讲解：</strong>remarkable for the number of = masses of。飞剪船的特点是帆多——"masses of sails"（大量船帆），高桅杆提供了挂更多帆的空间。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q8</span> The performance of British tea clippers was particularly affected when there were __________ at sea.
+    <div class="trace"><strong>原文对应：</strong>⑤段："less powerful during <strong>storms</strong>"<br>
+    <strong>答案：storms</strong></div>
+    <div class="explain"><strong>讲解：</strong>particularly affected = less powerful。英国飞剪船的 beam（船宽）更窄，所以在风暴中力量较弱，但无风时更快。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q9</span> It was in a ship called __________ that the British first competed successfully against the Americans.
+    <div class="trace"><strong>原文对应：</strong>⑥段："built the aptly named clipper <strong>Challenger</strong>... beat its rival to London by two days"<br>
+    <strong>答案：Challenger</strong></div>
+    <div class="explain"><strong>讲解：</strong>first competed successfully = beat its rival by two days。船名 Challenger（挑战者号），名副其实——它就是冲着挑战美国船去的。注意首字母大写。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q10</span> Competition increased when additional Chinese trading __________ were established.
+    <div class="trace"><strong>原文对应：</strong>⑦段："new <strong>ports</strong> were opened up for trade in China"<br>
+    <strong>答案：ports</strong></div>
+    <div class="explain"><strong>讲解：</strong>additional = new。established = were opened up。新港口（如福州）的开放让飞剪船可以从离产区更近的地方出发，大大缩短了时间。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q11</span> Merchants were occasionally in such a hurry that they failed to complete the __________ before leaving China.
+    <div class="trace"><strong>原文对应：</strong>⑦段："sometimes not even taking time to fill out the official <strong>paperwork</strong>"<br>
+    <strong>答案：paperwork</strong></div>
+    <div class="explain"><strong>讲解：</strong>failed to complete = not even taking time to fill out。paperwork = official paperwork（官方文书）。为了抢时间，连文书都不填了——说明竞争有多激烈。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q12</span> At the end of their journey, the ships needed the help of __________.
+    <div class="trace"><strong>原文对应：</strong>⑧段："they would be towed by <strong>tugs</strong> up the river"<br>
+    <strong>答案：tugs</strong></div>
+    <div class="explain"><strong>讲解：</strong>needed the help of = would be towed by。tugs（拖船）把它们拖进码头。</div>
+  </div>
+
+  <div class="q-card">
+    <span class="q-label">Q13</span> The crews were motivated by both __________ and their enthusiasm for the competition.
+    <div class="trace"><strong>原文对应：</strong>⑨段："the races were about more than just <strong>money</strong>: the crews... delighted in competing"<br>
+    <strong>答案：money</strong></div>
+    <div class="explain"><strong>讲解：</strong>both X and their enthusiasm = about more than just money。船员被两种力量驱动：金钱奖励（premium）和竞赛热情（enthusiasm）。注意原文不是直接说"both money and enthusiasm"，而是说"more than just money" + 转折引出 enthusiasm。这是典型的"不止A，还有B"结构。</div>
+  </div>
+</div>
+
+<div class="page">
+  <h2>
+    <span class="section-num">词汇表</span>
+    文章高亮词汇
+  </h2>
+
+  <div class="vocab-group">垄断与贸易</div>
+  <table class="vocab-table">
+    <tr><td class="en">monopoly <span class="ipa">/məˈnɒpəli/</span> <span class="pos">n.</span></td><td class="cn">垄断</td></tr>
+    <tr><td class="en">monopolies <span class="ipa">/məˈnɒpəliz/</span> <span class="pos">n.</span></td><td class="cn">垄断（复数）</td></tr>
+    <tr><td class="en">rival <span class="ipa">/ˈraɪvl/</span> <span class="pos">n.</span></td><td class="cn">竞争对手</td></tr>
+    <tr><td class="en">enormous <span class="ipa">/ɪˈnɔːməs/</span> <span class="pos">adj.</span></td><td class="cn">巨大的</td></tr>
+    <tr><td class="en">freely traded <span class="pos">phr.</span></td><td class="cn">自由贸易的</td></tr>
+    <tr><td class="en">stood to make <span class="pos">phr.</span></td><td class="cn">有可能赚到</td></tr>
+    <tr><td class="en">premium <span class="ipa">/ˈpriːmiəm/</span> <span class="pos">n.</span></td><td class="cn">溢价</td></tr>
+  </table>
+
+  <div class="vocab-group">航行与路线</div>
+  <table class="vocab-table">
+    <tr><td class="en">favourable <span class="ipa">/ˈfeɪvərəbl/</span> <span class="pos">adj.</span></td><td class="cn">有利的</td></tr>
+    <tr><td class="en">round trip <span class="pos">phr.</span></td><td class="cn">往返</td></tr>
+    <tr><td class="en">sleeker <span class="ipa">/ˈsliːkə(r)/</span> <span class="pos">adj.</span></td><td class="cn">更流线的</td></tr>
+    <tr><td class="en">precious <span class="ipa">/ˈpreʃəs/</span> <span class="pos">adj.</span></td><td class="cn">珍贵的</td></tr>
+    <tr><td class="en">cargo <span class="ipa">/ˈkɑːɡəʊ/</span> <span class="pos">n.</span></td><td class="cn">货物</td></tr>
+    <tr><td class="en">ports <span class="ipa">/pɔːts/</span> <span class="pos">n.</span></td><td class="cn">港口</td></tr>
+    <tr><td class="en">paperwork <span class="ipa">/ˈpeɪpəwɜːk/</span> <span class="pos">n.</span></td><td class="cn">文书</td></tr>
+    <tr><td class="en">estuary <span class="ipa">/ˈestʃuəri/</span> <span class="pos">n.</span></td><td class="cn">河口</td></tr>
+  </table>
+
+  <div class="vocab-group">船舶构造</div>
+  <table class="vocab-table">
+    <tr><td class="en">pioneered <span class="ipa">/ˌpaɪəˈnɪəd/</span> <span class="pos">v.</span></td><td class="cn">开创</td></tr>
+    <tr><td class="en">slender <span class="ipa">/ˈslendə(r)/</span> <span class="pos">adj.</span></td><td class="cn">细长的</td></tr>
+    <tr><td class="en">hull <span class="ipa">/hʌl/</span> <span class="pos">n.</span></td><td class="cn">船体</td></tr>
+    <tr><td class="en">sails <span class="ipa">/seɪlz/</span> <span class="pos">n.</span></td><td class="cn">帆</td></tr>
+    <tr><td class="en">beam <span class="ipa">/biːm/</span> <span class="pos">n.</span></td><td class="cn">船宽</td></tr>
+    <tr><td class="en">equivalents <span class="ipa">/ɪˈkwɪvələnts/</span> <span class="pos">n.</span></td><td class="cn">同行、对应物</td></tr>
+    <tr><td class="en">storms <span class="ipa">/stɔːmz/</span> <span class="pos">n.</span></td><td class="cn">风暴</td></tr>
+    <tr><td class="en">towed <span class="ipa">/təʊd/</span> <span class="pos">v.</span></td><td class="cn">拖曳</td></tr>
+    <tr><td class="en">tugs <span class="ipa">/tʌɡz/</span> <span class="pos">n.</span></td><td class="cn">拖船</td></tr>
+  </table>
+
+  <div class="vocab-group">竞赛与精神</div>
+  <table class="vocab-table">
+    <tr><td class="en">aptly <span class="ipa">/ˈæptli/</span> <span class="pos">adv.</span></td><td class="cn">恰如其分地</td></tr>
+    <tr><td class="en">jubilation <span class="ipa">/ˌdʒuːbɪˈleɪʃn/</span> <span class="pos">n.</span></td><td class="cn">欢欣鼓舞</td></tr>
+    <tr><td class="en">ignited <span class="ipa">/ɪɡˈnaɪtɪd/</span> <span class="pos">v.</span></td><td class="cn">点燃</td></tr>
+    <tr><td class="en">rewarded <span class="ipa">/rɪˈwɔːdɪd/</span> <span class="pos">v.</span></td><td class="cn">奖赏</td></tr>
+    <tr><td class="en">money <span class="ipa">/ˈmʌni/</span> <span class="pos">n.</span></td><td class="cn">金钱</td></tr>
+    <tr><td class="en">enthusiasm <span class="ipa">/ɪnˈθjuːziæzəm/</span> <span class="pos">n.</span></td><td class="cn">热情</td></tr>
+    <tr><td class="en">dedicated <span class="ipa">/ˈdedɪkeɪtɪd/</span> <span class="pos">adj.</span></td><td class="cn">投入的</td></tr>
+  </table>
+</div>
+
+</body>
+</html>
