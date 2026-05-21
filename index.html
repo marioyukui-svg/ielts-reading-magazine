@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>松弛的雅思英语课 · 全50期</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans SC', 'PingFang SC', -apple-system, sans-serif;
+  background: #f5f0e8;
+  color: #2c2c2c;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ===== Header ===== */
+.header {
+  background: linear-gradient(135deg, #1a2634 0%, #2c3e50 50%, #34495e 100%);
+  color: #f0ede8;
+  padding: 80px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -40%; left: -20%;
+  width: 70%; height: 80%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.04) 0%, transparent 70%);
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -30%; right: -15%;
+  width: 60%; height: 70%;
+  background: radial-gradient(ellipse, rgba(255,255,255,0.03) 0%, transparent 70%);
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  position: relative;
+  margin-bottom: 12px;
+}
+.header h1 em { font-style: italic; color: #c9a96e; }
+.header p {
+  font-size: 16px;
+  font-weight: 300;
+  color: #b8c6d4;
+  max-width: 500px;
+  margin: 0 auto;
+  position: relative;
+  line-height: 1.7;
+}
+.header .badge {
+  display: inline-block;
+  font-size: 12px;
+  color: #c9a96e;
+  border: 1px solid #c9a96e;
+  padding: 4px 18px;
+  border-radius: 20px;
+  letter-spacing: 2px;
+  margin-top: 24px;
+  position: relative;
+}
+
+/* ===== Stats Bar ===== */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 48px;
+  padding: 24px;
+  background: #fff;
+  border-bottom: 1px solid #e0d8cc;
+  flex-wrap: wrap;
+}
+.stat-item { text-align: center; }
+.stat-item .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: #1a2634;
+  font-weight: 600;
+}
+.stat-item .label {
+  font-size: 12px;
+  color: #888;
+  letter-spacing: 2px;
+  margin-top: 2px;
+  text-transform: uppercase;
+}
+
+/* ===== Filters ===== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 24px;
+  background: #fff;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 6px 16px;
+  border: 1px solid #d0c8b8;
+  border-radius: 20px;
+  background: #fff;
+  color: #6a5a4a;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: inherit;
+}
+.filter-btn:hover { border-color: #c9a96e; color: #c9a96e; }
+.filter-btn.active {
+  background: #1a2634;
+  color: #fff;
+  border-color: #1a2634;
+}
+
+/* ===== Grid ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 32px 24px 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== Card ===== */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,.05);
+  transition: transform .2s, box-shadow .2s;
+  cursor: pointer;
+  border: 1px solid #eae5de;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(0,0,0,.1);
+}
+.card-top {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  padding: 20px 22px;
+  position: relative;
+}
+.card-top .issue-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 400;
+  opacity: .15;
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  color: #1a2634;
+}
+.card-top .topic-icon {
+  font-size: 32px;
+  margin-right: 14px;
+}
+.card-top .topic-info { flex: 1; }
+.card-top .topic-info .en {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: #1a2634;
+  font-weight: 600;
+  display: block;
+  line-height: 1.2;
+}
+.card-top .topic-info .cn {
+  font-size: 12px;
+  color: #888;
+  margin-top: 3px;
+  display: block;
+}
+.card-body {
+  padding: 0 22px 18px;
+}
+.card-body .desc {
+  font-size: 13px;
+  color: #6a5a4a;
+  line-height: 1.6;
+}
+.card-footer {
+  padding: 10px 22px;
+  border-top: 1px solid #f0ede8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #a09888;
+}
+.card-footer .tag {
+  font-size: 10px;
+  padding: 2px 10px;
+  border-radius: 10px;
+  letter-spacing: 1px;
+}
+.tag-easy { background: #eef4e8; color: #5a7a4a; }
+.tag-medium { background: #f4f0e0; color: #8a7a4a; }
+.tag-hard { background: #f4e4e0; color: #8a5a4a; }
+
+/* ===== Color themes ===== */
+.theme-nature .card-top { background: linear-gradient(135deg, #e8f0e4, #d4e4cc); }
+.theme-history .card-top { background: linear-gradient(135deg, #e4e0d8, #d4c8b8); }
+.theme-science .card-top { background: linear-gradient(135deg, #dce4f0, #c8d4e4); }
+.theme-society .card-top { background: linear-gradient(135deg, #f0e8dc, #e4d8c8); }
+.theme-tech .card-top { background: linear-gradient(135deg, #e4e8f0, #d0d8e8); }
+.theme-creature .card-top { background: linear-gradient(135deg, #e8f0e0, #d0e4cc); }
+
+/* ===== Footer ===== */
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: #a09888;
+  font-size: 13px;
+  border-top: 1px solid #e0d8cc;
+}
+.footer a { color: #c9a96e; text-decoration: none; }
+
+/* ===== Responsive ===== */
+@media (max-width: 640px) {
+  .header h1 { font-size: 28px; }
+  .stats { gap: 24px; }
+  .grid { grid-template-columns: 1fr; padding: 20px 16px 40px; }
+}
+
+/* ===== Smooth scroll ===== */
+html { scroll-behavior: smooth; }
+
+/* ===== Back to top ===== */
+.back-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #1a2634;
+  color: #f0ede8;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .3s;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.back-top.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>松弛的雅思英语课<br><em>·</em></h1>
+  <p>逐句精读雅思阅读原文 · 逐词拆解词汇结构 · 逐题分析答题思路<br>50期杂志式学习材料，陪你慢慢养英语</p>
+  <div class="badge">PENGUINBEAR ENGLISH · 张老师</div>
+</div>
+
+<div class="stats">
+  <div class="stat-item"><div class="num">50</div><div class="label">期数</div></div>
+  <div class="stat-item"><div class="num">600+</div><div class="label">双语段落</div></div>
+  <div class="stat-item"><div class="num">1500+</div><div class="label">核心词汇</div></div>
+  <div class="stat-item"><div class="num">650</div><div class="label">题目精讲</div></div>
+</div>
+
+<div class="filters" id="filters">
+  <button class="filter-btn active" data-filter="all">全部</button>
+  <button class="filter-btn" data-filter="nature">自然/生态</button>
+  <button class="filter-btn" data-filter="history">历史/文化</button>
+  <button class="filter-btn" data-filter="science">科技/医学</button>
+  <button class="filter-btn" data-filter="society">社会/教育</button>
+  <button class="filter-btn" data-filter="creature">动物/植物</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="footer">
+  <a href="https://github.com/marioyukui-svg/ielts-reading-magazine">GitHub</a> · PenguinBear English · 一路坚持到了第50期 🎉
+</div>
+
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const issues = [
+  {n:1, en:'A Brief History of Tea', cn:'茶叶简史', icon:'🍵', cat:'history', desc:'从神农氏到现代茶文化，一杯茶里的文明史。', tag:'中'},
+  {n:2, en:'The Survivor\'s Story', cn:'幸存者的故事', icon:'🦉', cat:'creature', desc:'猫头鹰——从被误解到被敬畏的夜行猎手。', tag:'中'},
+  {n:3, en:'Advertising Needs Your Attention', cn:'广告需要你的注意', icon:'📺', cat:'society', desc:'广告如何争夺你的注意力？心理学与商业的博弈。', tag:'中'},
+  {n:4, en:'Ambergris', cn:'龙涎香', icon:'🐋', cat:'nature', desc:'鲸鱼的分泌物如何成为价比黄金的香水原料。', tag:'中'},
+  {n:5, en:'Margaret Preston', cn:'玛格丽特·普雷斯顿', icon:'🎨', cat:'history', desc:'澳大利亚现代主义画家如何用艺术重新定义本土文化。', tag:'中'},
+  {n:6, en:'Social Classification', cn:'社会分类', icon:'📊', cat:'society', desc:'人类如何给彼此贴标签——社会分类的心理学。', tag:'中高'},
+  {n:7, en:'Chili Peppers', cn:'辣椒', icon:'🌶️', cat:'history', desc:'一颗辣椒如何征服全球味蕾的传奇历史。', tag:'中'},
+  {n:8, en:'Fishbourne Roman Palace', cn:'菲什伯恩罗马宫殿', icon:'🏛️', cat:'history', desc:'英国最古老的罗马建筑遗迹，埋藏千年的贵族生活。', tag:'中'},
+  {n:9, en:'Listening to the Ocean', cn:'倾听海洋', icon:'🌊', cat:'science', desc:'水听器如何揭示海洋深处的秘密世界。', tag:'中高'},
+  {n:10, en:'Maori Fish Hooks', cn:'毛利鱼钩', icon:'🎣', cat:'history', desc:'新西兰毛利人的鱼钩——工具、艺术与身份认同。', tag:'中'},
+  {n:11, en:'The Drama Project', cn:'戏剧项目', icon:'🎭', cat:'society', desc:'戏剧教育如何改变问题青少年的行为与人生。', tag:'中'},
+  {n:12, en:'Rubber', cn:'橡胶', icon:'🛞', cat:'science', desc:'从亚马逊雨林到工业革命——橡胶的征服史。', tag:'中'},
+  {n:13, en:'Sweet Trouble', cn:'甜蜜的麻烦', icon:'🍬', cat:'history', desc:'糖的诱惑——从奢侈品到健康公敌的转变。', tag:'中'},
+  {n:14, en:'Sydney Opera House', cn:'悉尼歌剧院', icon:'🎵', cat:'history', desc:'一座改变城市命运的建筑——悉尼歌剧院的诞生。', tag:'中'},
+  {n:15, en:'Blockbuster Phenomenon', cn:'大片展现象', icon:'🎬', cat:'society', desc:'好莱坞大片如何改变了全球电影的商业模式。', tag:'中'},
+  {n:16, en:'Clipper Races', cn:'飞剪船竞赛', icon:'⛵', cat:'history', desc:'19世纪最快的帆船——茶叶贸易的竞速传奇。', tag:'中'},
+  {n:17, en:'Silk', cn:'丝绸', icon:'🪡', cat:'history', desc:'一条丝绸之路，编织了东西方文明的故事。', tag:'中'},
+  {n:18, en:'History of Tea', cn:'茶叶的历史', icon:'🍵', cat:'history', desc:'再探茶史——从中国到世界，茶叶如何改变全球。', tag:'中'},
+  {n:19, en:'Potato', cn:'土豆', icon:'🥔', cat:'history', desc:'一颗土豆如何养活（和饿死）了欧洲。', tag:'中'},
+  {n:20, en:'Business Cards', cn:'名片', icon:'📇', cat:'society', desc:'从社交礼仪到身份符号——名片背后的文化密码。', tag:'中'},
+  {n:21, en:'Beatrix Potter', cn:'波特', icon:'🐰', cat:'history', desc:'彼得兔的创作者——被低估的自然科学家。', tag:'中'},
+  {n:22, en:'Yawning', cn:'哈欠', icon:'😮', cat:'science', desc:'为什么打哈欠会传染？关于哈欠的科学解释。', tag:'中'},
+  {n:23, en:'Paper', cn:'纸', icon:'📄', cat:'history', desc:'从竹简到电子屏——纸的发明如何改变了世界。', tag:'中'},
+  {n:24, en:'Pearls', cn:'珍珠', icon:'💎', cat:'nature', desc:'一粒沙如何变成珠宝——珍珠的形成与养殖。', tag:'中'},
+  {n:25, en:'Detective Stories', cn:'侦探小说', icon:'🔍', cat:'history', desc:'从福尔摩斯到现代推理——侦探文学的演变。', tag:'中'},
+  {n:26, en:'Tuatara', cn:'大蜥蜴', icon:'🦎', cat:'creature', desc:'新西兰的活化石——三眼大蜥蜴的生存奇迹。', tag:'中'},
+  {n:27, en:'Thomas Young', cn:'托马斯·杨', icon:'🔬', cat:'science', desc:'通才的典范——从光波到罗塞塔石碑的破译。', tag:'中高'},
+  {n:28, en:'Triumph of the City', cn:'城市的胜利', icon:'🏙️', cat:'society', desc:'为什么城市是人类最伟大的发明。', tag:'中'},
+  {n:29, en:'Thames Tunnel', cn:'泰晤士河隧道', icon:'🚇', cat:'history', desc:'世界上第一条水下隧道的史诗级建造故事。', tag:'中'},
+  {n:30, en:'Lucy', cn:'露西', icon:'🦴', cat:'science', desc:'一具320万年前的人类祖先化石改写了进化史。', tag:'中高'},
+  {n:31, en:'Gilbert', cn:'吉尔伯特', icon:'⚡', cat:'science', desc:'磁学之父威廉·吉尔伯特——科学方法论的先驱。', tag:'中'},
+  {n:32, en:'Timber', cn:'木材', icon:'🌲', cat:'nature', desc:'全球木材产业的挑战与可持续发展之路。', tag:'中'},
+  {n:33, en:'Talbot Park', cn:'塔波特公园', icon:'🏘️', cat:'society', desc:'奥克兰公屋改造——城市更新的社会学实验。', tag:'中'},
+  {n:34, en:'Spider Silk', cn:'蜘蛛丝', icon:'🕸️', cat:'science', desc:'比钢还坚韧的天然材料——蜘蛛丝的科学密码。', tag:'中'},
+  {n:35, en:'Biophilic Design', cn:'亲生物设计', icon:'🌿', cat:'science', desc:'把自然带回建筑——亲生物设计如何改善生活。', tag:'中'},
+  {n:36, en:'Bird Migration', cn:'鸟类迁徙', icon:'🦅', cat:'creature', desc:'万里飞行的导航秘密——鸟类迁徙的科学。', tag:'中'},
+  {n:37, en:'CSR', cn:'企业社会责任', icon:'🏢', cat:'society', desc:'企业盈利与社会责任能否兼得？', tag:'中'},
+  {n:38, en:'Ancient Egyptian Ships', cn:'埃及古船', icon:'🚢', cat:'history', desc:'法老时代的航海技术——古埃及人如何造船。', tag:'中'},
+  {n:39, en:'Deserts', cn:'沙漠', icon:'🏜️', cat:'nature', desc:'沙漠不是荒芜——极端环境中的生态智慧。', tag:'中'},
+  {n:40, en:'Concentration', cn:'专注力', icon:'🧠', cat:'science', desc:'为什么我们越来越难集中注意力？', tag:'中'},
+  {n:41, en:'Bird Intelligence', cn:'鸟类智力', icon:'🐦', cat:'creature', desc:'乌鸦会使用工具、鹳鸟天生会导航——鸟类的聪明才智。', tag:'中'},
+  {n:42, en:'CRSP Database', cn:'CRSP数据库', icon:'📈', cat:'science', desc:'一个电话催生的金融数据库，如何改变了经济学。', tag:'中'},
+  {n:43, en:'Learning from the Romans', cn:'向罗马人学习', icon:'🏗️', cat:'history', desc:'古罗马混凝土泡了2000年海水依然坚固的秘密。', tag:'中'},
+  {n:44, en:'Orientation of Birds', cn:'鸟类的方向感', icon:'🧭', cat:'creature', desc:'三种归巢行为——鸟类才是真正的导航大师。', tag:'中'},
+  {n:45, en:'Playing Soccer', cn:'踢足球', icon:'⚽', cat:'society', desc:'街头足球vs青训足球——两条截然不同的成长路径。', tag:'中'},
+  {n:46, en:'Roller Coaster', cn:'过山车', icon:'🎢', cat:'science', desc:'没有发动机的列车——过山车的物理与历史。', tag:'中'},
+  {n:47, en:'Skyscraper Farming', cn:'摩天大楼农场', icon:'🌾', cat:'science', desc:'一栋20层大楼能养活5万人——垂直农业的潜力。', tag:'中'},
+  {n:48, en:'Waste Disposal', cn:'垃圾焚烧', icon:'♻️', cat:'society', desc:'烧掉还是埋掉？挪威焚烧欧洲垃圾背后的争议。', tag:'中'},
+  {n:49, en:'Surviving City Life', cn:'城市生存记', icon:'🐾', cat:'nature', desc:'悉尼钢筋水泥里的野生动植物生存图鉴。', tag:'中'},
+  {n:50, en:'Conquest of Malaria in Italy', cn:'征服疟疾', icon:'🦟', cat:'science', desc:'从"坏空气"到DDT——意大利如何消灭了千年疾病。', tag:'中高'},
+];
+
+function getTagClass(tag) {
+  if (tag === '低') return 'tag-easy';
+  if (tag === '中高' || tag === '高') return 'tag-hard';
+  return 'tag-medium';
+}
+
+function getTheme(n) {
+  const item = issues.find(i => i.n === n);
+  const cat = item ? item.cat : 'history';
+  const map = { nature:'nature', history:'history', science:'science', society:'society', creature:'creature' };
+  return 'theme-' + (map[cat] || 'history');
+}
+
+function render(filter) {
+  const grid = document.getElementById('grid');
+  const filtered = filter === 'all' ? issues : issues.filter(i => i.cat === filter);
+  grid.innerHTML = filtered.map(item => `
+    <div class="card ${getTheme(item.n)}" onclick="window.location.href='第${item.n}期-${encodeURIComponent(item.cn)}.html'">
+      <div class="card-top">
+        <div class="topic-icon">${item.icon}</div>
+        <div class="topic-info">
+          <span class="en">${item.en}</span>
+          <span class="cn">${item.cn}</span>
+        </div>
+        <div class="issue-num">${String(item.n).padStart(2,'0')}</div>
+      </div>
+      <div class="card-body">
+        <div class="desc">${item.desc}</div>
+      </div>
+      <div class="card-footer">
+        <span>第 ${item.n} 期</span>
+        <span class="tag ${getTagClass(item.tag)}">难度 ${item.tag}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    render(this.dataset.filter);
+  });
+});
+
+// Scroll to top button
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+});
+
+// Initial render
+render('all');
+</script>
+</body>
+</html>
